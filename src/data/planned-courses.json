@@ -1,0 +1,242 @@
+{
+ "generalized_linear_models": {
+  "category": "Foundations",
+  "level": "Beginner",
+  "hook": "One framework behind linear, logistic and count models.",
+  "summary": "Linear and logistic regression look like separate tools. Generalized linear models show they are one idea with different link functions.",
+  "outline": [
+   "The exponential family and why it matters",
+   "Link functions: identity, logit, log",
+   "Fitting by maximum likelihood",
+   "Choosing a model for counts, rates and yes/no outcomes"
+  ]
+ },
+ "feedforward_neural_networks": {
+  "category": "Deep Learning",
+  "level": "Intermediate",
+  "hook": "Layers of simple units that learn their own features.",
+  "summary": "The classic neural network: data moves in one direction through layers. This course would build intuition for what each layer contributes.",
+  "outline": [
+   "From a single neuron to a layer",
+   "Depth, width and representational power",
+   "Forward pass step by step",
+   "Training a small network end to end"
+  ]
+ },
+ "language_models_rnn": {
+  "category": "Language AI",
+  "level": "Intermediate",
+  "hook": "Predicting the next word with a memory.",
+  "summary": "Recurrent language models read text one token at a time and carry a hidden state forward, a stepping stone to modern LLMs.",
+  "outline": [
+   "Hidden state as running memory",
+   "Sampling text from a trained model",
+   "Perplexity as a yardstick",
+   "Where recurrence breaks down"
+  ]
+ },
+ "language_models_transformers": {
+  "category": "Language AI",
+  "level": "Advanced",
+  "hook": "The architecture behind today's large language models.",
+  "summary": "Transformer language models replace recurrence with attention. This course would connect the architecture to training, inference and use.",
+  "outline": [
+   "Decoder-only transformers",
+   "Pretraining and scaling",
+   "Running, prompting and calling LLMs",
+   "Making models smaller and faster"
+  ]
+ },
+ "machine_learning": {
+  "category": "Foundations",
+  "level": "Beginner",
+  "hook": "Teaching computers to improve from examples.",
+  "summary": "The entry point to the whole shelf: what learning from data means, and how supervised and unsupervised methods differ.",
+  "outline": [
+   "What a model, a loss and a dataset are",
+   "Training versus testing",
+   "Supervised versus unsupervised learning",
+   "Overfitting and how to spot it"
+  ]
+ },
+ "supervised_machine_learning": {
+  "category": "Foundations",
+  "level": "Beginner",
+  "hook": "Learn a mapping from labelled examples.",
+  "summary": "Given inputs with known answers, how do we learn to predict new ones? Regression, trees, forests and neural networks all live here.",
+  "outline": [
+   "Regression versus classification",
+   "Linear models and trees",
+   "Ensembles: forests and boosting",
+   "Bias, variance and generalisation"
+  ]
+ },
+ "unsupervised_machine_learning": {
+  "category": "Foundations",
+  "level": "Intermediate",
+  "hook": "Find structure when nobody gave you labels.",
+  "summary": "Clustering and dimensionality reduction reveal groups and shape in raw data.",
+  "outline": [
+   "Clustering families and when to use them",
+   "Dimensionality reduction",
+   "Judging results without ground truth",
+   "Association rules and patterns"
+  ]
+ },
+ "text_preprocessing": {
+  "category": "Language AI",
+  "level": "Beginner",
+  "hook": "Turn messy text into clean model input.",
+  "summary": "Every language system starts by cleaning and chopping text. Small choices here quietly shape everything downstream.",
+  "outline": [
+   "Normalisation and stemming",
+   "Tokenisation strategies",
+   "Token indexing and batching",
+   "Masking and part-of-speech tags"
+  ]
+ },
+ "word_embeddings": {
+  "category": "Language AI",
+  "level": "Intermediate",
+  "hook": "Give every word a position in space.",
+  "summary": "Word embeddings place similar words near each other, so arithmetic on meaning becomes possible.",
+  "outline": [
+   "Why one-hot vectors fall short",
+   "Learning vectors from context",
+   "Word2Vec in practice",
+   "Measuring similarity"
+  ]
+ },
+ "text_embeddings": {
+  "category": "Language AI",
+  "level": "Intermediate",
+  "hook": "Represent whole sentences and documents as vectors.",
+  "summary": "Beyond single words: turn a passage into a vector you can search, compare and cluster.",
+  "outline": [
+   "Bag-of-words and TF-IDF",
+   "The vector space model",
+   "Cosine similarity and retrieval",
+   "From sparse to dense representations"
+  ]
+ },
+ "data_mining": {
+  "category": "Foundations",
+  "level": "Intermediate",
+  "hook": "Dig useful patterns out of large datasets.",
+  "summary": "Data mining ties together preparation, dimensionality, clustering, association rules and time series.",
+  "outline": [
+   "Preparing and normalising data",
+   "The curse of dimensionality",
+   "Clusters, rules and trends",
+   "Time series basics"
+  ]
+ },
+ "natural_language_processing": {
+  "category": "Language AI",
+  "level": "Beginner",
+  "hook": "How machines read, represent and generate language.",
+  "summary": "The map for the language half of SELENE: from raw text to embeddings, classifiers and language models.",
+  "outline": [
+   "Text preprocessing pipeline",
+   "Embeddings",
+   "Classification",
+   "Language models"
+  ]
+ },
+ "long_shortterm_memory_networks": {
+  "category": "Deep Learning",
+  "level": "Advanced",
+  "hook": "Gates that decide what to remember and forget.",
+  "summary": "LSTMs fix the vanishing-gradient problem of plain RNNs with a learned memory cell.",
+  "outline": [
+   "Why plain RNNs forget",
+   "Input, forget and output gates",
+   "The cell state highway",
+   "LSTM versus GRU"
+  ]
+ },
+ "gated_recurrent_unit_networks": {
+  "category": "Deep Learning",
+  "level": "Advanced",
+  "hook": "A leaner recurrent cell with two gates.",
+  "summary": "GRUs keep most of the LSTM's power with fewer parameters and a simpler design.",
+  "outline": [
+   "Update and reset gates",
+   "Comparing with LSTM",
+   "Training tips",
+   "A small sequence task"
+  ]
+ },
+ "nn_optimizers": {
+  "category": "Deep Learning",
+  "level": "Intermediate",
+  "hook": "The update rules that make networks learn.",
+  "summary": "From plain gradient descent to Adam: how each optimizer moves through the loss landscape.",
+  "outline": [
+   "Momentum and adaptive rates",
+   "AdaGrad, RMSProp and Adam",
+   "Choosing learning rates",
+   "Visualising optimizer paths"
+  ]
+ },
+ "nn_layers": {
+  "category": "Deep Learning",
+  "level": "Intermediate",
+  "hook": "The building blocks stacked into networks.",
+  "summary": "Linear layers, dropout, normalisation, residual connections, attention and experts, each with one clear job.",
+  "outline": [
+   "Linear layers",
+   "Regularising with dropout",
+   "Normalisation and residual links",
+   "Attention and mixture of experts"
+  ]
+ },
+ "nn_components": {
+  "category": "Deep Learning",
+  "level": "Beginner",
+  "hook": "Layers and activations: the parts list.",
+  "summary": "Before assembling a network, meet the parts: layers, activation functions and how they combine.",
+  "outline": [
+   "Layers",
+   "Activation functions",
+   "Softmax and outputs",
+   "Putting parts together"
+  ]
+ },
+ "tutorials": {
+  "category": "Foundations",
+  "level": "Beginner",
+  "hook": "Hands-on warm-ups for the rest of the shelf.",
+  "summary": "Short practical tutorials that build the tool skills used by every other notebook.",
+  "outline": [
+   "NumPy arrays and vectorisation",
+   "Plotting results",
+   "Reading notebook output",
+   "Small practice exercises"
+  ]
+ },
+ "nn_training": {
+  "category": "Deep Learning",
+  "level": "Intermediate",
+  "hook": "How a network turns errors into learning.",
+  "summary": "Loss, gradients and backpropagation in one place: the loop that trains every neural network.",
+  "outline": [
+   "Loss functions",
+   "Gradient descent",
+   "Backpropagation",
+   "Training diagnostics"
+  ]
+ },
+ "clustering_overview": {
+  "category": "Foundations",
+  "level": "Intermediate",
+  "hook": "Group similar points without labels.",
+  "summary": "K-means, hierarchical and density-based clustering answer the same question in very different ways.",
+  "outline": [
+   "K-means and centroids",
+   "Hierarchical clustering with AGNES",
+   "DBSCAN and noise",
+   "Choosing a method"
+  ]
+ }
+}

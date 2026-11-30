@@ -3,21 +3,27 @@ import CompletionMark from "../../components/CompletionMark";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SearchIcon } from "../../components/Icon";
 import { CATEGORIES, categoryKey, topics, unlockedBy } from "../../lib/topics";
+import { plannedCourses } from "../../lib/courses";
 
-const sortedTopics = [...topics].sort((a, b) => a.title.localeCompare(b.title));
+/* A notebook is "on a path" if a prerequisite links it to anything, either way. */
+const mapped = (id: string) => (topics.find((t) => t.id === id)?.prerequisites.length ?? 0) > 0 || unlockedBy(id).length > 0;
+type Row = { id: string; title: string; subtopic: string; category: string; difficulty: string; notebook: string; href: string; path: string; planned: boolean };
+/* Planned courses have no notebook yet but are part of the curriculum, so they are listed too. */
+const sortedTopics: Row[] = [
+  ...topics.map((t) => ({ id: t.id, title: t.title, subtopic: t.subtopic, category: t.category, difficulty: t.difficulty, notebook: t.notebook, href: `/topics/${t.id}`, path: mapped(t.id) ? "On a path" : "Not yet mapped", planned: false })),
+  ...plannedCourses.map((c) => ({ id: c.id, title: c.title, subtopic: "Course", category: c.category, difficulty: c.difficulty, notebook: "", href: `/courses/${c.id}`, path: "Planned", planned: true })),
+].sort((a, b) => a.title.localeCompare(b.title));
 
 /* Levels in teaching order, not alphabetical. */
 const LEVELS = ["Beginner", "Intermediate", "Advanced"].filter((level) => topics.some((t) => t.difficulty === level));
 
-/* A notebook is "on a path" if a prerequisite links it to anything, either way. */
-const mapped = (id: string) => (topics.find((t) => t.id === id)?.prerequisites.length ?? 0) > 0 || unlockedBy(id).length > 0;
 
 /* `all` is the unfiltered option's wording, which doubles as the closed
    dropdown's label — so it has to name the facet, not just say "All". */
 const filters: { name: string; label: string; all: string; options: string[] }[] = [
   { name: "category", label: "Limit to a category", all: "All categories", options: CATEGORIES },
   { name: "level", label: "Limit to a level", all: "All levels", options: LEVELS },
-  { name: "path", label: "Limit by path", all: "Mapped and unmapped", options: ["On a path", "Not yet mapped"] },
+  { name: "path", label: "Limit by path", all: "All paths and planned", options: ["On a path", "Not yet mapped", "Planned"] },
 ];
 ---
 
@@ -60,12 +66,12 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
         data-search={`${topic.title} ${topic.subtopic} ${topic.difficulty} ${topic.notebook}`.toLowerCase()}
         data-category={topic.category}
         data-level={topic.difficulty}
-        data-path={mapped(topic.id) ? "On a path" : "Not yet mapped"}
+        data-path={topic.path}
       >
-        <a class="index-row" href={`/topics/${topic.id}`}>
+        <a class="index-row" href={topic.href}>
           <span>
-            <strong>{topic.title}<CompletionMark topicId={topic.id} /></strong>
-            <span class="row-sub">{topic.subtopic}</span>
+            <strong>{topic.title}{topic.planned ? <span class="planned-pill">Planned</span> : <CompletionMark topicId={topic.id} />}</strong>
+            {topic.subtopic !== topic.title && <span class="row-sub">{topic.subtopic}</span>}
           </span>
           <span class="row-meta">
             <span class={`cat cat-${categoryKey(topic.category)}`}>{topic.category}</span>
@@ -183,3 +189,7 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
     })();
   </script>
 </BaseLayout>
+
+<style is:global>
+  .planned-pill { margin-left: .5rem; padding: .125rem .4rem; border: 1px dashed var(--amber-ink); border-radius: 999px; font: 500 var(--t-data)/1 var(--f-mono); text-transform: uppercase; color: var(--amber-ink); vertical-align: middle; }
+</style>

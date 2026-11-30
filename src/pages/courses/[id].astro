@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ArrowIcon } from "../../components/Icon";
+import { categoryKey } from "../../lib/topics";
+import { plannedCourses, type PlannedCourse } from "../../lib/courses";
+
+export function getStaticPaths() {
+  return plannedCourses.map((course) => ({ params: { id: course.id }, props: { course } }));
+}
+const { course } = Astro.props as { course: PlannedCourse };
+---
+
+<BaseLayout title={`${course.title} · SELENE`} description={`${course.hook} This course is planned; no notebook has been published yet.`}>
+  <article class="planned">
+    <header class="planned-head">
+      <div class="planned-copy">
+        <p class="planned-flag"><span class="dot" aria-hidden="true"></span>Planned course · no notebook yet</p>
+        <h1>{course.title}</h1>
+        <div class="dossier-meta">
+          <span class={`cat cat-${categoryKey(course.category)}`}>{course.category}</span>
+          <span class="data">{course.difficulty}</span>
+        </div>
+        <p class="lead">{course.hook}</p>
+        <p class="planned-summary">{course.summary}</p>
+      </div>
+      <svg class="planned-art" viewBox="0 0 240 200" role="img" aria-label="A dashed outline of notebook pages not yet written">
+        <rect class="sheet back" x="46" y="30" width="132" height="148" rx="10" />
+        <rect class="sheet mid" x="30" y="22" width="132" height="148" rx="10" />
+        <rect class="sheet front" x="14" y="14" width="132" height="148" rx="10" />
+        <line class="ink" x1="34" y1="44" x2="104" y2="44" />
+        <line class="ink soft" x1="34" y1="64" x2="124" y2="64" />
+        <line class="ink soft" x1="34" y1="80" x2="116" y2="80" />
+        <line class="ink soft" x1="34" y1="96" x2="124" y2="96" />
+        <rect class="code" x="34" y="112" width="92" height="30" rx="5" />
+        <circle class="moon" cx="190" cy="52" r="22" />
+        <circle class="moon-shade" cx="198" cy="46" r="20" />
+      </svg>
+    </header>
+
+    <div class="planned-grid">
+      <section aria-labelledby="outline-h">
+        <p class="rule-label" id="outline-h">What it would cover</p>
+        <ol class="outline">
+          {course.outline.map((item) => <li>{item}</li>)}
+        </ol>
+        <p class="planned-note">This outline is an editorial impression of the course, not published content. The notebooks are still to be written.</p>
+      </section>
+
+      <aside aria-labelledby="inside-h">
+        {course.parts.length > 0 && (
+          <section>
+            <p class="rule-label" id="inside-h">Inside this course</p>
+            <ul class="planned-links">
+              {course.parts.map((part) => (
+                <li>
+                  <a href={part.href}><ArrowIcon />{part.title}{part.planned && <span class="tag">planned</span>}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {course.within.length > 0 && (
+          <section>
+            <p class="rule-label">Part of</p>
+            <ul class="planned-links">
+              {course.within.map((parent) => <li><a href={parent.href}><ArrowIcon />{parent.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+        <div class="actions"><a class="button-ghost" href="/topics">Browse published notebooks</a></div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .planned { display: grid; gap: 2.5rem; padding-block: 1rem 3rem; }
+  .planned-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 2rem; align-items: center; padding: 1.75rem; border: 1px dashed var(--rule-strong); border-radius: 14px; background: var(--surface); }
+  .planned-head h1 { margin: .5rem 0; font: 600 2.25rem/1.15 var(--f-display); }
+  .planned-flag { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font: 500 var(--t-data)/1 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--amber-ink); }
+  .planned-flag .dot { width: .5rem; height: .5rem; border-radius: 50%; border: 2px solid currentColor; }
+  .planned-summary { max-width: 38rem; color: var(--muted); }
+  .planned-art { width: 100%; height: auto; }
+  .planned-art .sheet { fill: var(--inset); stroke: var(--rule-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .planned-art .front { fill: var(--surface); }
+  .planned-art .ink { stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+  .planned-art .ink.soft { stroke: var(--rule-strong); stroke-width: 3; }
+  .planned-art .code { fill: var(--inset); stroke: var(--rule); }
+  .planned-art .moon { fill: var(--amber); }
+  .planned-art .moon-shade { fill: var(--surface); }
+  .planned-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; }
+  .outline { margin: 1rem 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: .75rem; }
+  .outline li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; padding: .875rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+  .outline li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--inset); color: var(--blue-ink); font: 500 var(--t-data)/1 var(--f-mono); }
+  .planned-note { font-size: var(--t-meta); color: var(--muted); }
+  .planned-links { margin: .75rem 0 1.5rem; padding: 0; list-style: none; display: grid; gap: .25rem; }
+  .planned-links a { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; text-decoration: none; }
+  .planned-links .tag { margin-left: auto; font: 500 var(--t-data)/1 var(--f-mono); color: var(--amber-ink); text-transform: uppercase; }
+  @media (max-width: 760px) {
+    .planned-head, .planned-grid { grid-template-columns: 1fr; }
+    .planned-art { max-width: 12rem; }
+  }
+</style>
