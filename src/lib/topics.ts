@@ -2,6 +2,8 @@ import rows from "../data/topics.csv?raw";
 import edgeRows from "../data/prerequisites.csv?raw";
 import discovered from "../data/generated-topics.json";
 import provenance from "../data/notebook-provenance.json";
+import sheet from "../data/sheet.json";
+import nameFixes from "../data/sheet-name-fixes.json";
 
 export type Topic = {
   id: string;
@@ -52,12 +54,34 @@ for (const edge of edgeData) {
 }
 const provenanceByNotebook = new Map((provenance as { entries?: Array<{ notebook: string; standalone: string | null }> }).entries?.map((entry) => [entry.notebook, entry]) ?? []);
 
+/**
+ * Names come from the maintainers' Google Sheet (src/data/sheet.json), so a
+ * notebook and its course are called what the course team calls them. Known
+ * typos are corrected for display in sheet-name-fixes.json; fix them in the
+ * sheet too and the entry becomes a harmless no-op.
+ */
+const fixName = (name: string) => Object.entries(nameFixes as Record<string, string>).reduce((out, [wrong, right]) => out.replaceAll(wrong, right), name.trim());
+type Sheet = { Notebooks: Array<{ ID: string; NAME: string }>; Topics: Array<{ ID: string; NAME: string }>; TopicNotebooks: Array<{ TOPIC: string; NOTEBOOK: string; POSITION: number }> };
+const sheetData = sheet as Sheet;
+const sheetNotebookName = new Map(sheetData.Notebooks.map((n) => [n.ID, fixName(n.NAME)]));
+const sheetCourseName = new Map(sheetData.Topics.map((t) => [t.ID, fixName(t.NAME)]));
+const courseOfNotebook = new Map<string, string>();
+for (const link of [...sheetData.TopicNotebooks].sort((a, b) => a.POSITION - b.POSITION)) if (!courseOfNotebook.has(link.NOTEBOOK)) courseOfNotebook.set(link.NOTEBOOK, link.TOPIC);
+
 const declared: Topic[] = (discovered as any[]).map((found: any) => {
   const row = curatedByNotebook.get(found.notebook) || {};
   const source = provenanceByNotebook.get(found.notebook);
   if (!source) throw new Error(`Notebook provenance missing for ${found.notebook}`);
   const id = row.id || found.id;
-  return { ...found, ...row, id, standalone: source.standalone, prerequisites: prerequisites.get(id) ?? [] };
+  const key = String(found.notebook).replace(/\.ipynb$/, "");
+  const course = sheetCourseName.get(courseOfNotebook.get(key) ?? "");
+  return {
+    ...found, ...row, id,
+    title: sheetNotebookName.get(key) ?? row.title ?? found.title,
+    subtopic: course ?? row.subtopic ?? found.subtopic,
+    standalone: source.standalone,
+    prerequisites: prerequisites.get(id) ?? [],
+  };
 });
 
 if (new Set(declared.map((topic) => topic.id)).size !== declared.length) throw new Error("Topic IDs must be unique");

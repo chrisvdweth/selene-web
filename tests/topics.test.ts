@@ -18,3 +18,13 @@ describe("topic data", () => {
   it("drops linear-regression -> neural-networks, which runs through gradient-descent", () =>
     expect(byId["neural-networks"].prerequisites).toEqual(["gradient-descent"]));
 });
+
+describe("sheet-sourced names", () => {
+  const byNotebook = (name: string) => topics.find((t) => t.notebook === name)!;
+  it("titles notebooks from the Google Sheet", () => expect(byNotebook("linear_regression_math.ipynb").title).toBe("Linear Regression (Math)"));
+  it("corrects known sheet typos for display", () => {
+    expect(byNotebook("attention_mha_basics.ipynb").title).toBe("Attention & Multi-Head Attention");
+    expect(byNotebook("gradient_descent_basics.ipynb").title).toBe("Gradient Descent (Basics)");
+  });
+  it("uses the sheet's course name as the subtopic", () => expect(byNotebook("linear_regression_math.ipynb").subtopic).toBe("Linear Regression"));
+});
