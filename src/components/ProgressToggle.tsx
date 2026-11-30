@@ -10,7 +10,7 @@ export default function ProgressToggle({ topicId }: { topicId: string }) {
     window.addEventListener("selene-progress-change", sync);
     return () => window.removeEventListener("selene-progress-change", sync);
   }, [topicId]);
-  return <button className="button-ghost" type="button" aria-pressed={complete} onClick={() => {
+  return <button className="button-ghost button-completion" type="button" aria-pressed={complete} onClick={() => {
     const next = !complete;
     setComplete(next);
     setTopicCompleted(topicId, next);

@@ -368,7 +368,7 @@ export default function Workbench({
                 Open the notebook
                 <ArrowIcon />
               </a>
-              <button className="button-ghost" type="button" aria-pressed={completed.has(selected.id)} onClick={() => {
+              <button className="button-ghost button-completion" type="button" aria-pressed={completed.has(selected.id)} onClick={() => {
                 setTopicCompleted(selected.id, !completed.has(selected.id));
                 setCompleted(completedTopics());
               }}>

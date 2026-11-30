@@ -80,7 +80,7 @@ const unlocked = unlockedBy(topic.id);
   .teaser h1 { max-width: none; margin: 0 0 1rem; font: 600 clamp(2rem, 4.5vw, 3rem)/1.15 var(--f-display); text-wrap: balance; }
   .teaser-hook { margin: 0 0 1rem; font: 500 var(--t-title)/1.5 var(--f-display); color: var(--ink); }
   .teaser-summary { margin: 0 0 1.5rem; font-size: 1.125rem; line-height: 1.75; color: var(--ink); }
-  .teaser :global(.actions > a), .teaser :global(.actions > button) { min-height: 48px; font-size: var(--t-body); line-height: 1.5; padding-block: .75rem; }
+  .teaser :global(.actions .button-primary), .teaser :global(.actions .button-ghost) { min-height: 48px; font-size: var(--t-body); line-height: 1.5; padding-block: .75rem; }
   .teaser-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .teaser-context-group { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--surface); }
   .teaser-context h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font: 500 var(--t-body)/1.5 var(--f-ui); color: var(--muted); }
