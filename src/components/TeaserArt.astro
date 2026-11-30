@@ -1,0 +1,128 @@
+---
+/**
+ * One illustration per teaser. Motifs are small generated SVG diagrams that
+ * hint at the subject (a loss surface, a tree, a network, a dendrogram of
+ * points…). Every motif is seeded from the topic id so siblings differ a
+ * little, and colours come from theme tokens so both themes read well.
+ */
+const { motif = "grid", seed = "" } = Astro.props as { motif?: string; seed?: string };
+let state = [...seed].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7) || 1;
+const rand = () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296);
+const W = 320, H = 220;
+const pts = (n: number, f: (i: number) => [number, number]) => Array.from({ length: n }, (_, i) => f(i));
+
+type Shape = { kind: string; [key: string]: any };
+const shapes: Shape[] = [];
+const add = (shape: Shape) => shapes.push(shape);
+
+if (motif === "regression") {
+  const slope = 0.35 + rand() * 0.3;
+  add({ kind: "line", x1: 30, y1: 180 - 20, x2: 290, y2: 180 - 20 - slope * 260, cls: "stroke-accent", w: 3 });
+  pts(22, (i) => [30 + (i / 21) * 260, 160 - slope * (i / 21) * 260 + (rand() - 0.5) * 60]).forEach(([x, y]) => add({ kind: "dot", x, y, r: 4.5, cls: "fill-ink" }));
+} else if (motif === "sigmoid") {
+  const d = pts(60, (i) => { const x = i / 59; return [30 + x * 260, 180 - 140 / (1 + Math.exp(-12 * (x - 0.5)))] as [number, number]; });
+  add({ kind: "path", d: "M" + d.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L"), cls: "stroke-accent", w: 3.5 });
+  add({ kind: "line", x1: 30, y1: 110, x2: 290, y2: 110, cls: "stroke-soft", w: 1.5, dash: "5 5" });
+  pts(8, (i) => [40 + i * 14 + rand() * 6, 176]).forEach(([x, y]) => add({ kind: "dot", x, y, r: 4, cls: "fill-ink" }));
+  pts(8, (i) => [200 + i * 14 + rand() * 6, 40]).forEach(([x, y]) => add({ kind: "dot", x, y, r: 4, cls: "fill-accent" }));
+} else if (motif === "tree") {
+  const levels = [[160], [90, 230], [55, 125, 195, 265], [40, 70, 110, 140, 180, 210, 250, 280]];
+  levels.forEach((xs, l) => xs.forEach((x, i) => {
+    const y = 36 + l * 50;
+    if (l > 0) { const px = levels[l - 1][Math.floor(i / 2)]; add({ kind: "line", x1: px, y1: y - 50 + 10, x2: x, y2: y - 10, cls: "stroke-soft", w: 2 }); }
+    add({ kind: l === 3 ? "leaf" : "node", x, y, cls: l === 3 ? (rand() > 0.5 ? "fill-accent" : "fill-ink") : "fill-card" });
+  }));
+} else if (motif === "network") {
+  const layers = [3, 4, 4, 2];
+  const xs = [50, 130, 210, 280];
+  const nodes = layers.map((n, l) => pts(n, (i) => [xs[l], 110 + (i - (n - 1) / 2) * 44]));
+  nodes.slice(0, -1).forEach((layer, l) => layer.forEach(([x1, y1]) => nodes[l + 1].forEach(([x2, y2]) => add({ kind: "line", x1, y1, x2, y2, cls: "stroke-soft", w: 1.2 }))));
+  nodes.flat().forEach(([x, y], i) => add({ kind: "dot", x, y, r: 10, cls: i % 3 === 0 ? "fill-accent" : "fill-card stroke-ink-edge" }));
+} else if (motif === "descent") {
+  [90, 68, 48, 30, 14].forEach((r, i) => add({ kind: "ellipse", cx: 210, cy: 120, rx: r * 2, ry: r * 1.15, cls: `stroke-soft ring-${i}`, rot: -18 }));
+  const path = pts(7, (i) => [40 + i * 28 + rand() * 10, 40 + (i % 2 ? 22 : 0) + i * 12] as [number, number]);
+  path.push([205, 118]);
+  add({ kind: "path", d: "M" + path.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L"), cls: "stroke-accent", w: 3, dash: "2 0" });
+  path.forEach(([x, y]) => add({ kind: "dot", x, y, r: 4.5, cls: "fill-accent" }));
+  add({ kind: "dot", x: 205, y: 118, r: 8, cls: "fill-ink" });
+} else if (motif === "clusters") {
+  ([[90, 80, "fill-accent"], [230, 90, "fill-ink"], [150, 170, "fill-warm"]] as Array<[number, number, string]>).forEach(([cx, cy, cls]) => {
+    add({ kind: "ellipse", cx, cy, rx: 52, ry: 40, cls: "stroke-soft", rot: 0, dash: "4 4" });
+    pts(14, () => [cx + (rand() - 0.5) * 90, cy + (rand() - 0.5) * 66]).forEach(([x, y]) => add({ kind: "dot", x, y, r: 4.5, cls }));
+    add({ kind: "cross", x: cx, y: cy });
+  });
+} else if (motif === "projection") {
+  add({ kind: "line", x1: 30, y1: 190, x2: 290, y2: 40, cls: "stroke-accent", w: 3 });
+  pts(20, (i) => { const t = i / 19; const x = 40 + t * 240, y = 182 - t * 140; const o = (rand() - 0.5) * 70; return [x + o * 0.5, y + o * 0.86] as [number, number]; }).forEach(([x, y]) => add({ kind: "dot", x, y, r: 4.5, cls: "fill-ink" }));
+} else if (motif === "tokens") {
+  const rows = [[3, 5, 2, 4], [4, 2, 6], [2, 5, 3, 3]];
+  rows.forEach((row, r) => { let x = 30; row.forEach((n, i) => { const w = n * 14 + 16; add({ kind: "chip", x, y: 44 + r * 54, w, h: 34, cls: (i + r) % 3 === 0 ? "fill-accent" : "fill-card" }); x += w + 8; }); });
+} else if (motif === "vectors") {
+  add({ kind: "line", x1: 40, y1: 190, x2: 290, y2: 190, cls: "stroke-soft", w: 1.5 });
+  add({ kind: "line", x1: 40, y1: 190, x2: 40, y2: 30, cls: "stroke-soft", w: 1.5 });
+  [[250, 70, "stroke-accent"], [215, 55, "stroke-accent"], [120, 150, "stroke-ink-edge"], [150, 165, "stroke-ink-edge"], [260, 150, "stroke-warm"]].forEach(([x, y, cls]) => { add({ kind: "arrow", x1: 40, y1: 190, x2: x, y2: y, cls }); add({ kind: "dot", x, y, r: 5, cls: String(cls).replace("stroke", "fill") }); });
+} else if (motif === "attention") {
+  const n = 7;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) add({ kind: "cell", x: 60 + c * 30, y: 20 + r * 26, w: 26, h: 22, a: c === r ? 0.95 : Math.max(0.08, rand() * 0.7 - Math.abs(c - r) * 0.06) });
+} else if (motif === "chain") {
+  pts(5, (i) => [40 + i * 60, 110]).forEach(([x, y], i, all) => {
+    if (i) add({ kind: "arrow", x1: all[i - 1][0] + 20, y1: y, x2: x - 20, y2: y, cls: "stroke-accent" });
+    add({ kind: "dot", x, y, r: 20, cls: "fill-card stroke-ink-edge" });
+    add({ kind: "arrow", x1: x, y1: y + 62, x2: x, y2: y + 22, cls: "stroke-soft" });
+    add({ kind: "arrow", x1: x, y1: y - 22, x2: x, y2: y - 62, cls: "stroke-soft" });
+    add({ kind: "chip", x: x - 12, y: y + 62, w: 24, h: 14, cls: "fill-ink" });
+    add({ kind: "chip", x: x - 12, y: y - 76, w: 24, h: 14, cls: "fill-accent" });
+  });
+} else if (motif === "series") {
+  let v = 120; const line = pts(40, (i) => { v += (rand() - 0.5) * 30 + Math.sin(i / 3) * 6; v = Math.min(180, Math.max(40, v)); return [30 + i * 6.5, 220 - v] as [number, number]; });
+  add({ kind: "path", d: "M" + line.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L"), cls: "stroke-ink", w: 2.5 });
+  const last = line[line.length - 1];
+  add({ kind: "path", d: `M${last[0]} ${last[1]} L300 ${last[1] - 30}`, cls: "stroke-accent", w: 3, dash: "6 5" });
+  add({ kind: "dot", x: last[0], y: last[1], r: 5, cls: "fill-accent" });
+} else if (motif === "bars") {
+  pts(9, (i) => [38 + i * 29, 0]).forEach(([x], i) => { const h = 30 + rand() * 120; add({ kind: "rect", x, y: 190 - h, w: 20, h, cls: i % 4 === 1 ? "fill-accent" : "fill-ink-soft" }); });
+  add({ kind: "line", x1: 28, y1: 190, x2: 296, y2: 190, cls: "stroke-ink-edge", w: 1.5 });
+} else if (motif === "stack") {
+  [0, 1, 2, 3].forEach((i) => add({ kind: "slab", x: 70, y: 150 - i * 36, w: 180, h: 30, cls: i === 3 ? "fill-accent" : i % 2 ? "fill-card stroke-ink-edge" : "fill-ink-soft" }));
+  add({ kind: "arrow", x1: 270, y1: 170, x2: 270, y2: 50, cls: "stroke-warm" });
+} else {
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) add({ kind: "cell", x: 28 + c * 29, y: 28 + r * 29, w: 25, h: 25, a: rand() > 0.7 ? 0.9 : 0.12 + rand() * 0.25 });
+}
+const label = ({ regression: "a line fitted through scattered points", sigmoid: "an S-shaped curve separating two groups", tree: "a branching decision tree", network: "layers of connected neurons", descent: "a path stepping down towards the minimum of a loss surface", clusters: "three groups of points", projection: "points projected onto a main axis", tokens: "text split into token chips", vectors: "vectors fanning out from an origin", attention: "a grid of attention weights", chain: "a recurrent chain over time", series: "a time series with a forecast", bars: "a bar chart", stack: "stacked model layers" } as Record<string, string>)[motif] ?? "a grid of cells";
+---
+
+<svg class="teaser-art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustration: ${label}`}>
+  <defs>
+    <marker id={`ah-${seed}`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="head" /></marker>
+  </defs>
+  {shapes.map((s) => {
+    if (s.kind === "line") return <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} class={s.cls} stroke-width={s.w} stroke-dasharray={s.dash} stroke-linecap="round" />;
+    if (s.kind === "path") return <path d={s.d} class={s.cls} fill="none" stroke-width={s.w} stroke-dasharray={s.dash === "2 0" ? undefined : s.dash} stroke-linecap="round" stroke-linejoin="round" />;
+    if (s.kind === "dot") return <circle cx={s.x} cy={s.y} r={s.r} class={s.cls} />;
+    if (s.kind === "leaf") return <rect x={s.x - 9} y={s.y - 9} width="18" height="18" rx="4" class={s.cls} />;
+    if (s.kind === "node") return <circle cx={s.x} cy={s.y} r="11" class={`${s.cls} stroke-ink-edge`} />;
+    if (s.kind === "ellipse") return <ellipse cx={s.cx} cy={s.cy} rx={s.rx} ry={s.ry} class={s.cls} fill="none" stroke-width="1.5" stroke-dasharray={s.dash} transform={s.rot ? `rotate(${s.rot} ${s.cx} ${s.cy})` : undefined} />;
+    if (s.kind === "cross") return <path d={`M${s.x - 6} ${s.y - 6} l12 12 M${s.x + 6} ${s.y - 6} l-12 12`} class="stroke-ink" stroke-width="2.5" stroke-linecap="round" />;
+    if (s.kind === "chip") return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx="7" class={`${s.cls} stroke-ink-edge`} />;
+    if (s.kind === "rect") return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx="4" class={s.cls} />;
+    if (s.kind === "slab") return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx="8" class={s.cls} />;
+    if (s.kind === "cell") return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx="4" class="fill-accent" opacity={s.a} />;
+    if (s.kind === "arrow") return <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} class={s.cls} stroke-width="3" stroke-linecap="round" marker-end={`url(#ah-${seed})`} />;
+    return null;
+  })}
+</svg>
+
+<style is:global>
+  .teaser-art { width: 100%; height: auto; display: block; }
+  .teaser-art .fill-accent { fill: var(--teaser-accent, var(--blue)); }
+  .teaser-art .fill-warm { fill: var(--amber); }
+  .teaser-art .fill-ink { fill: var(--ink); }
+  .teaser-art .fill-ink-soft { fill: var(--rule-strong); }
+  .teaser-art .fill-card { fill: var(--surface); }
+  .teaser-art .stroke-accent { stroke: var(--teaser-accent, var(--blue)); }
+  .teaser-art .stroke-warm { stroke: var(--amber); }
+  .teaser-art .stroke-ink { stroke: var(--ink); }
+  .teaser-art .stroke-soft { stroke: var(--rule-strong); }
+  .teaser-art .stroke-ink-edge { stroke: var(--ink); stroke-width: 1.6; }
+  .teaser-art .head { fill: var(--teaser-accent, var(--blue)); }
+</style>

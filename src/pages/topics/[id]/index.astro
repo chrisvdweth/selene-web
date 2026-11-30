@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProgressToggle from "../../../components/ProgressToggle";
+import TeaserArt from "../../../components/TeaserArt.astro";
+import { ArrowIcon } from "../../../components/Icon";
+import { categoryKey, requiredBy, topics, unlockedBy, type Topic } from "../../../lib/topics";
+import { teaserFor } from "../../../lib/teasers";
+import { colabUrl } from "../../../lib/notebook-links";
+
+export function getStaticPaths() {
+  return topics.map((t) => ({ params: { id: t.id }, props: { topic: t } }));
+}
+
+const { topic } = Astro.props as { topic: Topic };
+const teaser = teaserFor(topic);
+const readUrl = `/topics/${topic.id}/read`;
+const colab = topic.standalone ? colabUrl(topic.standalone) : null;
+const required = requiredBy(topic.id);
+const unlocked = unlockedBy(topic.id);
+---
+
+<BaseLayout title={`${topic.title} · SELENE`} description={`${teaser.hook} ${teaser.summary}`}>
+  <article class={`teaser cat-${categoryKey(topic.category)}`}>
+    <header class="teaser-hero">
+      <div class="teaser-copy">
+        <p class="teaser-eyebrow">
+          <span class={`cat cat-${categoryKey(topic.category)}`}>{topic.category}</span>
+          <span class="data">{topic.subtopic !== topic.title ? `${topic.subtopic} · ` : ""}{topic.difficulty}</span>
+        </p>
+        <h1>{topic.title}</h1>
+        <p class="teaser-hook">{teaser.hook}</p>
+        <p class="teaser-summary">{teaser.summary}</p>
+        <div class="actions">
+          <a class="button-primary button-hero" href={readUrl}>Read the full notebook<ArrowIcon /></a>
+          {colab && <a class="button-ghost" href={colab} target="_blank" rel="noreferrer">Run in Colab</a>}
+        </div>
+      </div>
+      <div class="teaser-art-frame" aria-hidden="false">
+        <TeaserArt motif={teaser.motif} seed={topic.id} />
+      </div>
+    </header>
+
+    {teaser.learn.length > 0 && (
+      <section class="teaser-learn" aria-labelledby="learn-h">
+        <p class="rule-label" id="learn-h">What you will learn</p>
+        <ol>
+          {teaser.learn.map((item) => <li>{item}</li>)}
+        </ol>
+      </section>
+    )}
+
+    {(required.length > 0 || unlocked.length > 0) && (
+      <section class="teaser-context" aria-label="Where this fits">
+        {required.length > 0 && (
+          <p><span class="data">Before</span>{required.map((t) => <a href={`/topics/${t.id}`}>{t.title}</a>)}</p>
+        )}
+        {unlocked.length > 0 && (
+          <p><span class="data">Next</span>{unlocked.map((t) => <a href={`/topics/${t.id}`}>{t.title}</a>)}</p>
+        )}
+      </section>
+    )}
+
+    <section class="teaser-cta" aria-label="Continue">
+      <div>
+        <h2>Ready for the whole story?</h2>
+        <p>The full notebook has the explanations, the code and every output.</p>
+      </div>
+      <div class="actions">
+        <a class="button-primary button-hero" href={readUrl}>Read the full notebook<ArrowIcon /></a>
+        <ProgressToggle topicId={topic.id} client:load />
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .teaser { --teaser-accent: var(--cat-foundations); display: grid; gap: 2.5rem; padding-block: 1rem 3rem; }
+  .teaser.cat-deep-learning { --teaser-accent: var(--cat-deep-learning); }
+  .teaser.cat-language-ai { --teaser-accent: var(--cat-language-ai); }
+  .teaser-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  .teaser-eyebrow { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 0 0 .75rem; }
+  .teaser h1 { margin: 0 0 .75rem; font: 600 clamp(2rem, 4.5vw, 3rem)/1.1 var(--f-display); text-wrap: balance; }
+  .teaser-hook { margin: 0 0 1rem; font: 500 var(--t-lead)/1.4 var(--f-display); color: var(--teaser-accent); }
+  .teaser-summary { max-width: 34rem; margin: 0 0 1.5rem; font-size: 1.0625rem; color: var(--muted); }
+  .teaser-art-frame { padding: 1.5rem; border: 1px solid var(--rule); border-radius: 16px; background: linear-gradient(160deg, var(--surface), var(--inset)); box-shadow: var(--shadow); }
+  .teaser-learn ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: learn; }
+  .teaser-learn li { counter-increment: learn; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); font-weight: 500; }
+  .teaser-learn li::before { content: "0" counter(learn); display: block; margin-bottom: .5rem; font: 500 var(--t-data)/1 var(--f-mono); color: var(--teaser-accent); }
+  .teaser-context { display: grid; gap: .5rem; }
+  .teaser-context p { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin: 0; }
+  .teaser-context .data { min-width: 3.5rem; text-transform: uppercase; color: var(--muted); }
+  .teaser-context a { padding: .25rem .625rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--t-meta); text-decoration: none; }
+  .teaser-context a:hover { border-color: var(--teaser-accent); }
+  .teaser-cta { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding: 1.75rem; border-radius: 16px; background: var(--inset); border: 1px solid var(--rule); }
+  .teaser-cta h2 { margin: 0 0 .25rem; font: 600 1.375rem/1.2 var(--f-display); }
+  .teaser-cta p { margin: 0; color: var(--muted); }
+  @media (max-width: 800px) {
+    .teaser-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .teaser-art-frame { order: -1; padding: 1rem; }
+    .teaser-learn ol { grid-template-columns: 1fr; }
+  }
+</style>

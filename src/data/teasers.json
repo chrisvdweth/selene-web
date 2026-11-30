@@ -1,0 +1,892 @@
+{
+ "adagrad_optimizer": {
+  "motif": "descent",
+  "hook": "Give rarely updated parameters bigger steps.",
+  "summary": "AdaGrad adapts the learning rate for every parameter from its own gradient history. See why it shines on sparse data and where its steady slowdown hurts.",
+  "learn": [
+   "How accumulated gradients scale each step",
+   "Implement AdaGrad from scratch",
+   "Why the learning rate keeps shrinking"
+  ]
+ },
+ "adam_optimizer": {
+  "motif": "descent",
+  "hook": "The default optimizer, taken apart piece by piece.",
+  "summary": "Adam blends momentum with adaptive step sizes. Build it up from EWMA and RMSProp, then implement it yourself and watch it find its way downhill.",
+  "learn": [
+   "EWMA momentum and RMSProp in one rule",
+   "Bias correction, and why it exists",
+   "A from-scratch Adam you can run"
+  ]
+ },
+ "ai_agents_overview": {
+  "motif": "stack",
+  "hook": "From chatbots to software that acts on its own.",
+  "summary": "AI agents combine a language model with memory and tools so they can plan and do things. Get the mental model before you build one.",
+  "learn": [
+   "How agents differ from plain LLM calls",
+   "The core parts: model, memory and tools",
+   "Where agents help and where they fail"
+  ]
+ },
+ "ann_from_scratch_numpy_only": {
+  "motif": "network",
+  "hook": "Build a neural network with nothing but NumPy.",
+  "summary": "No framework, no autograd. Write the layers, the training loop and the gradients by hand, then train on real images and see it learn.",
+  "learn": [
+   "Implement layers and a full model",
+   "Write the training loop yourself",
+   "Train on a real image dataset"
+  ]
+ },
+ "apriori_algorithm_arm": {
+  "motif": "bars",
+  "hook": "Find the rules hiding in shopping baskets, efficiently.",
+  "summary": "Naive rule mining explodes combinatorially. Apriori prunes the search with one clever observation and keeps only itemsets that matter.",
+  "learn": [
+   "Support and confidence in practice",
+   "The Apriori pruning principle",
+   "Generate frequent itemsets and rules"
+  ]
+ },
+ "artificial_neural_networks_basics": {
+  "motif": "network",
+  "hook": "How a handful of simple neurons become something smart.",
+  "summary": "Start from one artificial neuron, see where it breaks, and stack layers until the network can model what a single unit cannot.",
+  "learn": [
+   "The neuron and its biological inspiration",
+   "Why one neuron is not enough",
+   "Layers, depth and basic architecture"
+  ]
+ },
+ "association_rule_mining_overview": {
+  "motif": "bars",
+  "hook": "If customers buy this, what else do they buy?",
+  "summary": "Association rule mining turns transaction logs into insight. Learn what makes a rule interesting before any algorithm is applied.",
+  "learn": [
+   "Typical applications of rule mining",
+   "Support, confidence and lift",
+   "Why a naive search does not scale"
+  ]
+ },
+ "attention_kv_caching": {
+  "motif": "attention",
+  "hook": "The trick that makes LLM text generation fast.",
+  "summary": "Generating each token recomputes the same keys and values again and again. Caching them cuts the work dramatically, at a cost in memory.",
+  "learn": [
+   "Why attention repeats work",
+   "How a KV cache removes the repeats",
+   "The memory versus speed trade-off"
+  ]
+ },
+ "attention_mha_basics": {
+  "motif": "attention",
+  "hook": "Let every word look at every other word.",
+  "summary": "Attention is the engine inside transformers. Build scaled dot-product attention, then split it into heads that each look for something different.",
+  "learn": [
+   "Scaled dot-product attention step by step",
+   "Self attention versus cross attention",
+   "Why several heads beat one"
+  ]
+ },
+ "backpropagation_basic_examples": {
+  "motif": "network",
+  "hook": "Follow the error backwards, one small example at a time.",
+  "summary": "Backpropagation is just the chain rule on a computational graph. Walk through concrete examples until the pattern clicks.",
+  "learn": [
+   "Computational graphs and the chain rule",
+   "A simple example, forward and backward",
+   "A richer example with several paths"
+  ]
+ },
+ "backpropagation_generalization": {
+  "motif": "network",
+  "hook": "One rule that covers every network shape.",
+  "summary": "After the examples, generalise: one input or many, one output or many. See the same backward recipe handle them all.",
+  "learn": [
+   "Single input and single output",
+   "Multiple inputs and outputs",
+   "A general recipe for gradients"
+  ]
+ },
+ "backpropagation_through_time_basics": {
+  "motif": "chain",
+  "hook": "How a network learns from sequences, unrolled.",
+  "summary": "Unroll a recurrent network over time and apply backpropagation to the long chain. See where gradients flow and where they fade.",
+  "learn": [
+   "Unrolling the recurrent architecture",
+   "Losses over a sequence",
+   "Gradients for output and recurrent layers"
+  ]
+ },
+ "batch_processing_sequence_tasks": {
+  "motif": "grid",
+  "hook": "Sequences come in different lengths. Models want rectangles.",
+  "summary": "Padding, truncating and bucketing turn ragged sequences into clean batches. Compare the approaches and build a dataset class.",
+  "learn": [
+   "Pad and truncate sequences",
+   "Equal-length batching as an alternative",
+   "Prepare batches for CNNs and RNNs"
+  ]
+ },
+ "bias_variance_ml_basics": {
+  "motif": "regression",
+  "hook": "Too simple, too flexible: the trade-off behind every model.",
+  "summary": "See underfitting and overfitting emerge as you change polynomial degree and data size, long before any maths appears.",
+  "learn": [
+   "Bias and variance intuition",
+   "Effect of model complexity",
+   "Effect of dataset size and sample"
+  ]
+ },
+ "bias_variance_ml_decomposition": {
+  "motif": "bars",
+  "hook": "The maths behind why models make errors.",
+  "summary": "Decompose a model's expected error into bias, variance and noise. A short refresher on expectation and variance gets you there.",
+  "learn": [
+   "Random variables, expectation, variance",
+   "The bias-variance decomposition",
+   "What each term says about your model"
+  ]
+ },
+ "boosting_machine_learning_overview": {
+  "motif": "tree",
+  "hook": "Turn many weak learners into one strong one.",
+  "summary": "Boosting builds an ensemble where each member fixes the mistakes of the last. Start with the idea, then see AdaBoost's reweighting.",
+  "learn": [
+   "The boosting idea versus bagging",
+   "Sample weights and AdaBoost",
+   "Overview of boosting strategies"
+  ]
+ },
+ "byte_pair_encoding_tokenization": {
+  "motif": "tokens",
+  "hook": "How LLMs chop words into pieces they can digest.",
+  "summary": "Byte-pair encoding learns its vocabulary by merging the most frequent pairs. Implement both learning and tokenizing from scratch.",
+  "learn": [
+   "The BPE learning algorithm",
+   "Tokenize and detokenize text",
+   "Limitations and real-world use"
+  ]
+ },
+ "clustering_agnes_basics": {
+  "motif": "clusters",
+  "hook": "Build a family tree of your data.",
+  "summary": "AGNES merges the closest clusters step by step into a dendrogram. Compare linkage methods and see how they change the shape of the result.",
+  "learn": [
+   "Reading a dendrogram",
+   "The bottom-up merging algorithm",
+   "Single, complete and average linkage"
+  ]
+ },
+ "clustering_dbscan_basics": {
+  "motif": "clusters",
+  "hook": "Find clusters of any shape, and call noise what it is.",
+  "summary": "DBSCAN groups points by density instead of distance to a centre. It finds odd shapes and flags outliers along the way.",
+  "learn": [
+   "Density, core, border and noise points",
+   "The DBSCAN discovery step",
+   "Choosing its two parameters"
+  ]
+ },
+ "clustering_kmeans_basics": {
+  "motif": "clusters",
+  "hook": "Group data around centres that keep moving.",
+  "summary": "K-means alternates between assigning points and moving centroids. Implement Lloyd's algorithm and watch it settle.",
+  "learn": [
+   "What a centroid is",
+   "Lloyd's algorithm step by step",
+   "Initialization and its pitfalls"
+  ]
+ },
+ "convolutional_neural_networks_basics": {
+  "motif": "grid",
+  "hook": "Why networks that see images need a different design.",
+  "summary": "Fully connected networks struggle with pixels. Build convolution by hand and see how small filters detect edges and patterns.",
+  "learn": [
+   "Limits of fully connected networks",
+   "Image filters and 2D convolutions",
+   "Implement convolution yourself"
+  ]
+ },
+ "convolutional_neural_networks_tutorial_cifar10": {
+  "motif": "grid",
+  "hook": "Train an image classifier from download to accuracy.",
+  "summary": "A complete hands-on walkthrough on CIFAR-10: explore the data, normalise it, build the model and evaluate how well it sees.",
+  "learn": [
+   "Prepare and explore an image dataset",
+   "Build DataLoaders and a CNN",
+   "Train and evaluate the model"
+  ]
+ },
+ "curse_of_dimensionality": {
+  "motif": "projection",
+  "hook": "Why more features can make everything worse.",
+  "summary": "In high dimensions data gets sparse and distances lose meaning. See the effect with simple experiments, then see what to do about it.",
+  "learn": [
+   "Data sparsity in high dimensions",
+   "Why distances stop being useful",
+   "Where dimensionality reduction comes in"
+  ]
+ },
+ "data_normalization_overview": {
+  "motif": "bars",
+  "hook": "Put features on a fair footing before training.",
+  "summary": "Different scales, units and skew can quietly wreck a model. See each problem and the normalisation that fixes it.",
+  "learn": [
+   "Features with different scales and units",
+   "Skew, binary and pixel data",
+   "Internal covariate shift in deep nets"
+  ]
+ },
+ "decision_trees_basics": {
+  "motif": "tree",
+  "hook": "Predict by asking a series of simple questions.",
+  "summary": "Decision trees split data with yes/no questions. See how a tree is built and how to find the best split at every step.",
+  "learn": [
+   "The idea and a worked example",
+   "Core concepts for building trees",
+   "Finding the best split"
+  ]
+ },
+ "decision_trees_cart": {
+  "motif": "tree",
+  "hook": "The classic algorithm that most trees descend from.",
+  "summary": "CART enumerates every possible split, scores them and recurses. Follow the full algorithm, then see how pruning keeps trees honest.",
+  "learn": [
+   "Enumerate and score all splits",
+   "Put the algorithm together",
+   "Pruning and practical optimisations"
+  ]
+ },
+ "decision_trees_from_scratch": {
+  "motif": "tree",
+  "hook": "Code a decision tree without a library.",
+  "summary": "Generate splits, score them, pick the best and recurse. By the end you have a working tree classifier you wrote yourself.",
+  "learn": [
+   "Generate and score splits",
+   "Recursive tree construction",
+   "Predict classes with your tree"
+  ]
+ },
+ "dimensionality_reduction_techniques_overview": {
+  "motif": "projection",
+  "hook": "A map of ways to shrink your data without losing it.",
+  "summary": "Feature selection or feature extraction? Get the big picture of dimensionality reduction before choosing a technique.",
+  "learn": [
+   "Why reduce dimensions at all",
+   "Feature selection versus extraction",
+   "How the main strategies compare"
+  ]
+ },
+ "gradient_descent_basics": {
+  "motif": "descent",
+  "hook": "The simple idea that trains almost every model.",
+  "summary": "Walk downhill on a loss surface. See why gradients point the way, then implement gradient descent in one and many dimensions.",
+  "learn": [
+   "Intuition: following the slope",
+   "Univariate and multivariate algorithms",
+   "Limitations and challenges"
+  ]
+ },
+ "gradient_descent_momentum": {
+  "motif": "descent",
+  "hook": "Add inertia and gradient descent stops zig-zagging.",
+  "summary": "Momentum smooths the path downhill. Compare standard, EWMA and Nesterov momentum and see when each helps.",
+  "learn": [
+   "Why plain gradient descent struggles",
+   "Polyak and EWMA momentum",
+   "Nesterov's look-ahead"
+  ]
+ },
+ "handwritten_digit_recognition_ann": {
+  "motif": "network",
+  "hook": "Teach a network to read handwritten digits.",
+  "summary": "The classic first project: load images, build a small neural network, train it and watch it make real predictions.",
+  "learn": [
+   "Load and prepare image data",
+   "Build and train an ANN",
+   "Make and inspect predictions"
+  ]
+ },
+ "knowledge_distillation_logit_distillation": {
+  "motif": "stack",
+  "hook": "Teach a small model to think like a big one.",
+  "summary": "A student model learns from the teacher's soft predictions, not just hard labels. Run a complete distillation example end to end.",
+  "learn": [
+   "Soft labels versus hard labels",
+   "The distillation loss",
+   "A practical teacher and student example"
+  ]
+ },
+ "language_models_basics": {
+  "motif": "tokens",
+  "hook": "Predicting the next word, and why that is powerful.",
+  "summary": "Every modern chatbot starts here. See what a language model is, why language is hard to model and what types exist.",
+  "learn": [
+   "Probabilities of word sequences",
+   "Example applications",
+   "An overview of language model types"
+  ]
+ },
+ "linear_discriminant_analysis_basics": {
+  "motif": "projection",
+  "hook": "Find the direction that best separates the classes.",
+  "summary": "LDA both reduces dimensions and classifies. See how it differs from PCA and when its assumptions hold.",
+  "learn": [
+   "LDA versus PCA",
+   "The LDA algorithm",
+   "Reduction and classification in practice"
+  ]
+ },
+ "linear_regression_assumptions_caveats": {
+  "motif": "regression",
+  "hook": "Four datasets, identical statistics, very different truths.",
+  "summary": "Anscombe's quartet shows why you must check a model's assumptions. Learn which ones linear regression makes and how to test them.",
+  "learn": [
+   "Anscombe's quartet",
+   "Linearity, normality, homoscedasticity",
+   "What to do when assumptions fail"
+  ]
+ },
+ "linear_regression_basics": {
+  "motif": "regression",
+  "hook": "Fit a line to data and learn to predict.",
+  "summary": "The most useful model in statistics, built from first principles with a toy dataset, matrix notation and a training run.",
+  "learn": [
+   "Model definition and the bias trick",
+   "Matrix notation",
+   "Train a model on a toy dataset"
+  ]
+ },
+ "linear_regression_math": {
+  "motif": "regression",
+  "hook": "The maths of why least squares works.",
+  "summary": "Choose a loss, take derivatives and solve for the weights, and see regression as a statistical model.",
+  "learn": [
+   "Why squared error?",
+   "Derive the gradient",
+   "Solve for the weights"
+  ]
+ },
+ "llm_building_gptstyle_llm_from_scratch": {
+  "motif": "stack",
+  "hook": "Build a small GPT-style language model yourself.",
+  "summary": "Prepare data, tokenize, batch and train a transformer language model, with checkpoints, all in one notebook.",
+  "learn": [
+   "Tokenize and build a data pipeline",
+   "Train a GPT-style model",
+   "Save and load checkpoints"
+  ]
+ },
+ "llm_local_inference_pretrained_models": {
+  "motif": "stack",
+  "hook": "Run powerful language models on your own machine.",
+  "summary": "No API key and no data leaving your laptop. Compare cloud and local inference and try Ollama, Hugging Face and LangChain.",
+  "learn": [
+   "Cloud APIs versus local inference",
+   "Popular tools and frameworks",
+   "Run a pretrained model locally"
+  ]
+ },
+ "llm_model_fine_tuning_overview": {
+  "motif": "stack",
+  "hook": "When a general model needs to become your model.",
+  "summary": "Domain, task, style and knowledge: learn why and when to fine-tune an LLM, and what challenges to expect.",
+  "learn": [
+   "Why fine-tune?",
+   "Types of adaptation",
+   "Challenges and trade-offs"
+  ]
+ },
+ "llm_model_finetuning_lora_hf_kidsqa": {
+  "motif": "stack",
+  "hook": "Fine-tune an LLM with LoRA on a kids' Q&A dataset.",
+  "summary": "A hands-on example using Hugging Face: load a model, prepare data and adapt the model efficiently with LoRA.",
+  "learn": [
+   "Load a pretrained model and tokenizer",
+   "Prepare a fine-tuning dataset",
+   "Train with LoRA and test the result"
+  ]
+ },
+ "llm_openai_api_basics": {
+  "motif": "stack",
+  "hook": "Your first call to a hosted language model.",
+  "summary": "Set up authentication, create a client and use the chat and response endpoints, with API keys kept safe.",
+  "learn": [
+   "Authentication and API keys",
+   "Chat and conversation endpoints",
+   "Working with responses"
+  ]
+ },
+ "llm_resource_efficiency_overview": {
+  "motif": "stack",
+  "hook": "Make LLMs smaller, faster and cheaper.",
+  "summary": "From compression to efficient inference and architectures, get the landscape of making large models practical.",
+  "learn": [
+   "Model compression",
+   "Efficient training and fine-tuning",
+   "Efficient inference and architectures"
+  ]
+ },
+ "llm_training_data_preparation_basics": {
+  "motif": "tokens",
+  "hook": "Great LLMs start with great data.",
+  "summary": "Collect, extract, clean and filter text before any training starts. Data quality decides everything downstream.",
+  "learn": [
+   "Types and sources of data",
+   "Extraction and cleaning",
+   "Quality-based filtering"
+  ]
+ },
+ "llm_training_data_preparation_batching": {
+  "motif": "grid",
+  "hook": "Turn endless text into training batches.",
+  "summary": "Slice a document stream with a sliding window, generate the next-token targets and build batches efficiently.",
+  "learn": [
+   "Sliding window chunking",
+   "Generate targets",
+   "Basic and practical implementations"
+  ]
+ },
+ "logistic_regression_basics": {
+  "motif": "sigmoid",
+  "hook": "Predict yes or no, with a probability attached.",
+  "summary": "Logistic regression turns a line into a probability. Build the model, learn how probabilities become predictions and train it.",
+  "learn": [
+   "Model definition and matrix notation",
+   "From probabilities to predictions",
+   "A worked toy example"
+  ]
+ },
+ "logistic_regression_math": {
+  "motif": "sigmoid",
+  "hook": "Where the sigmoid and cross-entropy really come from.",
+  "summary": "Derive the loss and its gradients step by step. No hand-waving, every derivative shown.",
+  "learn": [
+   "Why the sigmoid function?",
+   "Deriving cross-entropy",
+   "The full gradient"
+  ]
+ },
+ "machine_translation_transformers": {
+  "motif": "attention",
+  "hook": "Translate between languages with a transformer.",
+  "summary": "A complete project: vocabularies, batching, a transformer encoder-decoder and positional encoding on a real translation task.",
+  "learn": [
+   "Prepare parallel text data",
+   "Define the transformer model",
+   "Train and translate"
+  ]
+ },
+ "masking_sequence_models": {
+  "motif": "grid",
+  "hook": "What to ignore, and what not to peek at.",
+  "summary": "Padding, loss and causal masks keep models honest. See each kind of mask and exactly where it is applied.",
+  "learn": [
+   "Padding and loss masking",
+   "Attention masking",
+   "Causal masks and masked language modeling"
+  ]
+ },
+ "mixture_of_experts_basics": {
+  "motif": "stack",
+  "hook": "Many specialist networks, one clever router.",
+  "summary": "Mixture of experts scales models without scaling the cost per token. See experts, gating and routing strategies.",
+  "learn": [
+   "Experts and the gating mechanism",
+   "Routing strategies",
+   "Dense versus sparse MoE"
+  ]
+ },
+ "mlp_language_model": {
+  "motif": "tokens",
+  "hook": "A language model built from a plain feedforward network.",
+  "summary": "Prepare text, build the dataset and train an MLP that predicts the next word from a fixed window.",
+  "learn": [
+   "Tokenize and build the dataset",
+   "Batching considerations",
+   "Train and use the model"
+  ]
+ },
+ "multinomial_naive_bayes_basics": {
+  "motif": "bars",
+  "hook": "A fast, surprisingly strong text classifier.",
+  "summary": "Naive Bayes counts words per class and applies Bayes' rule. Work through smoothing, log probabilities and a full example.",
+  "learn": [
+   "Bayes' rule for text",
+   "Zero probabilities and smoothing",
+   "Log probabilities, worked example"
+  ]
+ },
+ "neural_network_quantization_overview": {
+  "motif": "grid",
+  "hook": "Shrink a network by storing numbers with fewer bits.",
+  "summary": "Quantization cuts memory and speeds up inference with little loss in accuracy. Learn why it works and what datatypes exist.",
+  "learn": [
+   "How computers store numbers",
+   "Why quantization works",
+   "Common datatypes and challenges"
+  ]
+ },
+ "neural_network_quantization_ptq": {
+  "motif": "grid",
+  "hook": "Quantize a trained model without retraining it.",
+  "summary": "Post-training quantization maps weights and activations to fewer bits. See the mechanics, assumptions and types.",
+  "learn": [
+   "Core quantization mechanics",
+   "Types of quantization",
+   "Quantize weights"
+  ]
+ },
+ "ngram_language_models": {
+  "motif": "tokens",
+  "hook": "Predict the next word by counting.",
+  "summary": "The Markov assumption turns language modelling into counting. Add smoothing and build your own n-gram model.",
+  "learn": [
+   "The Markov assumption",
+   "Smoothing for unseen n-grams",
+   "A basic implementation"
+  ]
+ },
+ "nn_activation_functions_basics": {
+  "motif": "sigmoid",
+  "hook": "Without them, a deep network is just a line.",
+  "summary": "Activation functions give networks their power. See why they are needed and compare the common ones side by side.",
+  "learn": [
+   "Why activations are needed",
+   "Elementwise functions",
+   "Global functions such as softmax"
+  ]
+ },
+ "nn_dropout": {
+  "motif": "network",
+  "hook": "Randomly switch neurons off, and generalise better.",
+  "summary": "Dropout is a surprisingly simple regulariser. See the forward and backward pass and implement it.",
+  "learn": [
+   "The idea behind dropout",
+   "Forward and backward pass",
+   "Implementation and discussion"
+  ]
+ },
+ "nn_layer_normalization": {
+  "motif": "bars",
+  "hook": "Keep activations well-behaved from layer to layer.",
+  "summary": "Layer normalization stabilises training. See the problem it solves, the forward pass and learnable scale and shift.",
+  "learn": [
+   "The problem being solved",
+   "Forward pass: normalise, scale, shift",
+   "When to use it"
+  ]
+ },
+ "nn_linear_layer": {
+  "motif": "network",
+  "hook": "The workhorse layer inside every network.",
+  "summary": "A linear layer is a matrix multiply. Derive its forward and backward pass and implement it from a worked example.",
+  "learn": [
+   "What a linear layer computes",
+   "Gradients for inputs and weights",
+   "A worked implementation"
+  ]
+ },
+ "nn_residual_connections": {
+  "motif": "network",
+  "hook": "A shortcut that made very deep networks trainable.",
+  "summary": "Add the input to the output and gradients flow freely. See why residual connections matter and implement one.",
+  "learn": [
+   "The shortcut idea",
+   "Effects on training and gradients",
+   "A basic implementation"
+  ]
+ },
+ "nn_softmax": {
+  "motif": "bars",
+  "hook": "Turn raw scores into probabilities.",
+  "summary": "Softmax is everywhere in classification and attention. See its forward and backward pass, and how it pairs with cross-entropy.",
+  "learn": [
+   "The softmax function",
+   "Backward pass",
+   "Softmax with cross-entropy"
+  ]
+ },
+ "numpy_basic_tutorial": {
+  "motif": "grid",
+  "hook": "The array toolkit behind almost all of this shelf.",
+  "summary": "Learn to create, view, reshape and transpose NumPy arrays so every later notebook feels easy.",
+  "learn": [
+   "Multidimensional arrays",
+   "Views, reshaping and transposing",
+   "Array creation helpers"
+  ]
+ },
+ "part_of_speech_tagging_basics": {
+  "motif": "tokens",
+  "hook": "Label every word with its grammatical role.",
+  "summary": "Nouns, verbs, adjectives: tagging is a core language task. See tag sets, challenges and a naive baseline.",
+  "learn": [
+   "POS tags and tag sets",
+   "The tagging problem and its challenges",
+   "A naive baseline algorithm"
+  ]
+ },
+ "porter_stemmer": {
+  "motif": "tokens",
+  "hook": "The classic rule-based algorithm for trimming words.",
+  "summary": "The Porter stemmer reduces words to stems with a cascade of rules. Follow the algorithm and implement it.",
+  "learn": [
+   "Representing words and the measure",
+   "Rules and conditions",
+   "Apply the steps"
+  ]
+ },
+ "positional_encodings_original_transformer": {
+  "motif": "attention",
+  "hook": "How the original transformer knows word order.",
+  "summary": "Sine and cosine waves of different frequencies mark each position. See why that design works.",
+  "learn": [
+   "Absolute sinusoidal encodings",
+   "Why sine and cosine?",
+   "Alternatives"
+  ]
+ },
+ "positional_encodings_overview": {
+  "motif": "attention",
+  "hook": "Attention has no sense of order, so give it one.",
+  "summary": "Compare absolute and relative positional encodings and the requirements any scheme should meet.",
+  "learn": [
+   "Why position information is needed",
+   "Absolute encodings",
+   "Relative encodings"
+  ]
+ },
+ "positional_encodings_rope_basics": {
+  "motif": "attention",
+  "hook": "Encode position by rotating vectors.",
+  "summary": "Rotary embeddings power many modern LLMs. Build the idea from 2D rotations up to full attention.",
+  "learn": [
+   "Vector rotation recap",
+   "From 2D to higher dimensions",
+   "RoPE inside attention"
+  ]
+ },
+ "principal_component_analysis_basics": {
+  "motif": "projection",
+  "hook": "Find the directions where your data varies most.",
+  "summary": "PCA compresses data while keeping its structure. Build intuition, preprocess properly and find the principal components.",
+  "learn": [
+   "The intuition behind PCA",
+   "Preprocessing steps",
+   "Finding principal components"
+  ]
+ },
+ "random_forests_basics": {
+  "motif": "tree",
+  "hook": "A crowd of trees is wiser than one tree.",
+  "summary": "Random forests combine bootstrap samples and random feature subsets. See why this beats a single tree.",
+  "learn": [
+   "Bootstrap sampling (bagging)",
+   "Feature sampling",
+   "Pros and cons"
+  ]
+ },
+ "recurrent_neural_networks_basics": {
+  "motif": "chain",
+  "hook": "Networks with a memory for sequences.",
+  "summary": "From feedforward to recurrent: the hidden state carries information through time. Implement a vanilla RNN.",
+  "learn": [
+   "Sequential data and recurrence",
+   "A vanilla RNN implementation",
+   "Common sequence tasks"
+  ]
+ },
+ "recurrent_neural_networks_language_model": {
+  "motif": "chain",
+  "hook": "Generate text with a recurrent network.",
+  "summary": "Prepare a corpus, build a dataset and train an RNN that learns to predict the next token.",
+  "learn": [
+   "Tokenize and create the dataset",
+   "Custom Dataset class",
+   "Train an RNN language model"
+  ]
+ },
+ "retrieval_augmented_generation_rag_basic_example": {
+  "motif": "stack",
+  "hook": "A working RAG pipeline, start to finish.",
+  "summary": "Load a pretrained model, build a knowledge repository and let the model answer using retrieved context.",
+  "learn": [
+   "Load and test the LLM",
+   "Create a knowledge repository",
+   "Prompt with retrieved context"
+  ]
+ },
+ "retrieval_augmented_generation_rag_basics": {
+  "motif": "stack",
+  "hook": "Give a language model an open book.",
+  "summary": "RAG grounds answers in your documents. See chunking, indexing and how retrieved text enters the prompt.",
+  "learn": [
+   "Why RAG?",
+   "Chunking and indexing",
+   "RAG-based prompting"
+  ]
+ },
+ "rmsprop_optimizer": {
+  "motif": "descent",
+  "hook": "Fix AdaGrad's fading learning rate.",
+  "summary": "RMSProp replaces AdaGrad's running sum with a moving average. See the algorithm and why it trains longer.",
+  "learn": [
+   "Recap AdaGrad and EWMA",
+   "The RMSProp algorithm",
+   "Implementation and discussion"
+  ]
+ },
+ "stemming_lemmatization_basics": {
+  "motif": "tokens",
+  "hook": "Reduce words to their roots, two different ways.",
+  "summary": "Compare stemmers with lemmatizers on real words and build a simple lemmatizer yourself.",
+  "learn": [
+   "Stemming with several stemmers",
+   "Building a lemmatizer",
+   "Lemmatization with NLTK"
+  ]
+ },
+ "text_classification_rnn": {
+  "motif": "chain",
+  "hook": "Sort news headlines into categories with an RNN.",
+  "summary": "An end-to-end text classification project: encode labels and headlines, build the model and train it.",
+  "learn": [
+   "Encode categories and headlines",
+   "Build Dataset and DataLoader",
+   "Define and train the model"
+  ]
+ },
+ "text_normalization_basics": {
+  "motif": "tokens",
+  "hook": "Clean text before any model sees it.",
+  "summary": "Case folding, punctuation, stopwords and stemming each change what your model learns.",
+  "learn": [
+   "Case folding and punctuation",
+   "Stopword removal",
+   "Stemming and lemmatization"
+  ]
+ },
+ "text_token_indexing": {
+  "motif": "tokens",
+  "hook": "Turn words into the numbers models need.",
+  "summary": "Build a vocabulary, map tokens to IDs and handle real-world text with word frequencies.",
+  "learn": [
+   "Create vocabulary and mappings",
+   "Prepare class labels",
+   "Apply to a real dataset"
+  ]
+ },
+ "text_tokenization_basics": {
+  "motif": "tokens",
+  "hook": "Before language models, there are tokens.",
+  "summary": "Strings become tokens. Compare character and word tokenization and see why the choice matters.",
+  "learn": [
+   "From strings to tokens",
+   "Character tokenization",
+   "Word tokenization"
+  ]
+ },
+ "time_series_analysis_overview": {
+  "motif": "series",
+  "hook": "Understand the past, watch the present, predict the future.",
+  "summary": "Learn the vocabulary and common tasks of time series analysis before you pick a model.",
+  "learn": [
+   "Basic definitions",
+   "Understanding the past",
+   "Monitoring and predicting"
+  ]
+ },
+ "transformers_basic_architecture": {
+  "motif": "attention",
+  "hook": "The architecture that changed AI.",
+  "summary": "Build the transformer piece by piece: attention, feed-forward layers, encoder, decoder and everything in between.",
+  "learn": [
+   "Multi-head attention and feed-forward layers",
+   "Encoder and decoder",
+   "The full architecture"
+  ]
+ },
+ "tsa_autoregressive_models_basics": {
+  "motif": "series",
+  "hook": "Predict the next value from the last few.",
+  "summary": "An AR model regresses a series on its own past. Learn the assumptions and fit one with least squares.",
+  "learn": [
+   "Model definition",
+   "Core assumptions",
+   "Fit with OLS"
+  ]
+ },
+ "tsa_moving_average_models_basics": {
+  "motif": "series",
+  "hook": "Model a series by its recent shocks.",
+  "summary": "MA models describe a series through past errors. Learn the assumptions, invertibility and how to fit one.",
+  "learn": [
+   "Model definition",
+   "Invertibility",
+   "Fit an MA model"
+  ]
+ },
+ "vector_space_model_basics": {
+  "motif": "vectors",
+  "hook": "Represent documents as vectors, then search them.",
+  "summary": "Term-document matrices and TF-IDF are the foundation of classic search. See each weighting and its uses.",
+  "learn": [
+   "Term-document matrix",
+   "Binary, TF and TF-IDF weights",
+   "Practical applications"
+  ]
+ },
+ "word2vec_basics": {
+  "motif": "vectors",
+  "hook": "Words that appear together live together.",
+  "summary": "Word2Vec learns embeddings from context. Understand the distributional hypothesis, CBOW and skip-gram.",
+  "learn": [
+   "The distributional hypothesis",
+   "CBOW",
+   "Skip-gram"
+  ]
+ },
+ "word2vec_training_from_scratch": {
+  "motif": "vectors",
+  "hook": "Train your own word embeddings.",
+  "summary": "Preprocess reviews, build a vocabulary, define a CBOW model and inspect what it learned.",
+  "learn": [
+   "Prepare the data and vocabulary",
+   "Define and train the CBOW model",
+   "Inspect the embeddings"
+  ]
+ },
+ "word_text_embeddings_overview": {
+  "motif": "vectors",
+  "hook": "A map of how machines represent meaning.",
+  "summary": "Sparse or dense, word or text: get the big picture of embeddings before diving into one.",
+  "learn": [
+   "Why we need good embeddings",
+   "Sparse embeddings",
+   "Dense embeddings"
+  ]
+ },
+ "word_tokenizer_implementation": {
+  "motif": "tokens",
+  "hook": "Write a word tokenizer from scratch.",
+  "summary": "Define scope and assumptions, handle alignment and implement a basic tokenization algorithm.",
+  "learn": [
+   "Purpose and assumptions",
+   "Alignment with the original text",
+   "Implementation"
+  ]
+ },
+ "wordpiece_tokenization": {
+  "motif": "tokens",
+  "hook": "The tokenizer behind BERT, built from scratch.",
+  "summary": "WordPiece picks merges differently from BPE. Compare intuition, learning and tokenization algorithms.",
+  "learn": [
+   "WordPiece versus BPE",
+   "Learn the vocabulary",
+   "Tokenize and detokenize"
+  ]
+ }
+}

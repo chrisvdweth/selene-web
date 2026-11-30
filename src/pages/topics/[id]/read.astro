@@ -1,9 +1,9 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import LocalDependencies from "../../components/LocalDependencies";
-import ProgressToggle from "../../components/ProgressToggle";
-import PathNavigation from "../../components/PathNavigation.astro";
-import { ArrowIcon, DownloadIcon, ExternalIcon, SourceIcon } from "../../components/Icon";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocalDependencies from "../../../components/LocalDependencies";
+import ProgressToggle from "../../../components/ProgressToggle";
+import PathNavigation from "../../../components/PathNavigation.astro";
+import { ArrowIcon, DownloadIcon, ExternalIcon, SourceIcon } from "../../../components/Icon";
 import {
   categoryKey,
   curatedIds,
@@ -12,8 +12,8 @@ import {
   topics,
   unlockedBy,
   type Topic,
-} from "../../lib/topics";
-import { colabUrl, originalSourceUrl, standaloneDownloadUrl } from "../../lib/notebook-links";
+} from "../../../lib/topics";
+import { colabUrl, originalSourceUrl, standaloneDownloadUrl } from "../../../lib/notebook-links";
 
 export function getStaticPaths() {
   return topics.map((t) => ({ params: { id: t.id }, props: { topic: t } }));
@@ -32,9 +32,10 @@ const curated = curatedIds.has(topic.id);
 const nearby = topics.filter((t) => t.category === topic.category && t.id !== topic.id).slice(0, 4);
 ---
 
-<BaseLayout title={`${topic.title} · SELENE`} description={readableIntro(topic.intro)}>
+<BaseLayout title={`${topic.title} notebook · SELENE`} description={readableIntro(topic.intro)}>
   <article class="dossier">
     <header class="dossier-head">
+      <p class="read-back"><a class="link-control" href={`/topics/${topic.id}`}><ArrowIcon />About this notebook</a></p>
       <h1>{topic.title}</h1>
       <div class="dossier-meta">
         <span class={`cat cat-${categoryKey(topic.category)}`}>{topic.category}</span>
@@ -133,3 +134,8 @@ const nearby = topics.filter((t) => t.category === topic.category && t.id !== to
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .read-back { margin: 0 0 .5rem; }
+  .read-back :global(svg) { transform: scaleX(-1); }
+</style>

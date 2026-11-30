@@ -13,7 +13,7 @@ const memberships = pathsForTopic(topicId);
       <ul class="path-choices">
         <li>
           <span>{memberships[0].title}</span>
-          <form action={`/topics/${topicId}`} method="get">
+          <form action={`/topics/${topicId}/read`} method="get">
             <input type="hidden" name="path" value={memberships[0].id} />
             <button class="button-primary" type="submit">Continue in this path</button>
           </form>
@@ -21,7 +21,7 @@ const memberships = pathsForTopic(topicId);
       </ul>
     </> : <>
       <p>Available in {memberships.length} learning paths</p>
-      <form class="path-choice-form" action={`/topics/${topicId}`} method="get" data-path-form>
+      <form class="path-choice-form" action={`/topics/${topicId}/read`} method="get" data-path-form>
         <label class="path-choice-field">
           <span>Choose a learning path</span>
           <span class="select">
