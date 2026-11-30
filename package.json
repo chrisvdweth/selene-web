@@ -14,6 +14,7 @@
     "validate:content": "node scripts/validate-content.mjs",
     "test:links": "node scripts/check-links.mjs",
     "verify:release": "node scripts/verify-release.mjs",
+    "import:sheet": "node scripts/import-sheet.mjs",
     "import:sheets": "node scripts/import-sheets-csv.mjs",
     "build": "npm run notebooks:verify && npm run notebooks:health && npm run validate:content && astro build",
     "check": "astro check && tsc --noEmit",
