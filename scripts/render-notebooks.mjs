@@ -42,7 +42,25 @@ const sheet = `${faces}\n${katexCss}
 :root{--canvas:#fff;--inset:#f1f3f9;--ink:#151925;--muted:#647086;--rule:#dce1ea;--media:#e8f0ff;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;--rule:#2b3652;--media:#dbe6fb;color-scheme:dark}}
 :root[data-theme=dark]{--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;--rule:#2b3652;--media:#dbe6fb;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.65 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}.doc{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}h1{font:600 1.75rem/1.2 'Space Grotesk',Inter,sans-serif}h2{margin:2.25rem 0 .5rem;font:600 1.125rem/1.3 'Space Grotesk',Inter,sans-serif}p{margin:0 0 .875rem}.fine{padding-top:.75rem;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--muted)}.cell{margin:1.75rem 0;padding-top:1.5rem;border-top:1px solid var(--rule)}pre{margin:0;padding:.875rem 1rem;overflow:auto;white-space:pre;tab-size:4;background:var(--inset);border:1px solid var(--rule);border-radius:8px;font:500 .8125rem/1.6 'IBM Plex Mono',monospace}.cell-label{margin:1rem 0 .375rem;font:500 .75rem/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--muted)}.output{background:transparent;color:var(--muted)}img,video,svg{max-width:100%;height:auto}.media{display:block;margin:1rem 0;padding:.75rem;overflow:auto;text-align:center;background:var(--media);border:1px solid var(--rule);border-radius:8px}.media img,.media video{display:block;margin:0 auto}video{display:block;width:100%;max-width:100%;height:auto;margin:1rem auto;border-radius:8px}.table-wrap{margin:1rem 0;overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9375rem}th,td{padding:.5rem .75rem;border:1px solid var(--rule);text-align:left;vertical-align:top}th{background:var(--inset);font-weight:600}code{padding:.1em .3em;background:var(--inset);border-radius:4px;font:500 .875em 'IBM Plex Mono',monospace}pre code{padding:0;background:none;font-size:inherit}sub,sup{line-height:0}ul,ol{margin:0 0 .875rem;padding-left:1.5rem}.rich-output{display:block;width:100%;min-height:18rem;border:1px solid var(--rule);border-radius:8px;background:white}.katex-display{overflow:auto hidden}`;
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.65 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}.doc{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}h1{font:600 1.75rem/1.2 'Space Grotesk',Inter,sans-serif}h2{margin:2.25rem 0 .5rem;font:600 1.125rem/1.3 'Space Grotesk',Inter,sans-serif}p{margin:0 0 .875rem}.fine{padding-top:.75rem;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--muted)}.cell{margin:1.75rem 0;padding-top:1.5rem;border-top:1px solid var(--rule)}pre{margin:0;padding:.875rem 1rem;overflow:auto;white-space:pre;tab-size:4;background:var(--inset);border:1px solid var(--rule);border-radius:8px;font:500 .8125rem/1.6 'IBM Plex Mono',monospace}.cell-label{margin:1rem 0 .375rem;font:500 .75rem/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--muted)}.output{background:transparent;color:var(--muted)}img,video,svg{max-width:100%;height:auto}.media{display:block;margin:1rem 0;padding:.75rem;overflow:auto;text-align:center;background:var(--media);border:1px solid var(--rule);border-radius:8px}.media img,.media video{display:block;margin:0 auto}video{display:block;width:100%;max-width:100%;height:auto;margin:1rem auto;border-radius:8px}.table-wrap{margin:1rem 0;overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9375rem}th,td{padding:.5rem .75rem;border:1px solid var(--rule);text-align:left;vertical-align:top}th{background:var(--inset);font-weight:600}code{padding:.1em .3em;background:var(--inset);border-radius:4px;font:500 .875em 'IBM Plex Mono',monospace}pre code{padding:0;background:none;font-size:inherit}sub,sup{line-height:0}ul,ol{margin:0 0 .875rem;padding-left:1.5rem}.rich-output{display:block;width:100%;min-height:18rem;border:1px solid var(--rule);border-radius:8px;background:white}.katex-display{overflow:auto hidden}
+/* JupyterLab-style reading surface, after the reference notebooks on chrisvdweth.github.io/selene */
+:root{--page:#efefef;--code-bg:#f5f5f5;--code-edge:#e0e0e0;--tk-kw:#008000;--tk-str:#ba2121;--tk-num:#080;--tk-com:#408080;--tk-op:#a2f;--tk-fn:#00f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#0b0f1d;--code-bg:#0c1020;--code-edge:#2b3652;--tk-kw:#7fd37f;--tk-str:#ff9b9b;--tk-num:#8fe08f;--tk-com:#8fb3b3;--tk-op:#d8a6ff;--tk-fn:#8fb0ff}}
+:root[data-theme=dark]{--page:#0b0f1d;--code-bg:#0c1020;--code-edge:#2b3652;--tk-kw:#7fd37f;--tk-str:#ff9b9b;--tk-num:#8fe08f;--tk-com:#8fb3b3;--tk-op:#d8a6ff;--tk-fn:#8fb0ff}
+html{background:var(--page)}body{background:var(--page);font:400 .875rem/1.6 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.doc{max-width:52rem;min-height:100vh;padding:1.25rem 2rem 3.5rem;background:var(--canvas)}
+.doc>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.doc p,.doc li{text-align:justify;hyphens:auto}.doc ul,.doc ol{margin:0 0 .875rem}.doc li{margin-bottom:.5rem}
+h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.cell{margin:1rem 0;padding-top:0;border-top:0}
+.cell pre{padding:.3125rem .25rem;overflow:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--code-edge);border-radius:0;font:400 .8125rem/1.3 'IBM Plex Mono',ui-monospace,monospace}
+.cell pre code{display:block;padding:0 .25rem}
+.cell pre.output{margin-top:.5rem;padding:.3125rem .5rem;background:transparent;border:0;color:var(--ink)}
+.cell-label{display:none}
+hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
+.tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
+`;
 /* Runs before first paint: a saved SELENE choice wins, otherwise the CSS
    prefers-color-scheme fallback applies. Embedded frames are themed by the
    parent page, which sets data-theme after load and so is left alone here. */
@@ -96,6 +114,7 @@ async function markdown(source) {
   const images = await Promise.all(imageTokens.map((image) => imageSource(image.url, image.alt)));
   return working.split(/\n{2,}/).map((block) => {
     const lines = block.split("\n").filter((line) => line.trim());
+    if (lines.length === 1 && /^\s*([-*_])(\s*\1){2,}\s*$/.test(lines[0])) return "<hr>";
     if (isTable(lines)) {
       const head = tableCells(lines[0]);
       const rows = lines.slice(2).map(tableCells);
@@ -126,6 +145,29 @@ function outputHtml(output) {
   return value ? `<pre class="output">${escapeHtml(text(value))}</pre>` : "";
 }
 
+/* Small Python-oriented highlighter: enough to read code at a glance without a dependency. */
+const PY_KEYWORDS = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
+const PY_BUILTINS = new Set("abs all any bool dict enumerate float int len list map max min open print range reversed round set sorted str sum tuple type zip".split(" "));
+function highlight(code) {
+  const token = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfRBF]{0,2}"(?:\\.|[^"\\\n])*"|[rbfRBF]{0,2}'(?:\\.|[^'\\\n])*')|(\b\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?\b)|([A-Za-z_][A-Za-z_0-9]*)|(==|!=|<=|>=|\*\*|\/\/|->|[-+*\/%@<>=])/g;
+  let out = "", last = 0, previous = "";
+  for (const match of code.matchAll(token)) {
+    out += escapeHtml(code.slice(last, match.index));
+    const [text, comment, string, number, word, operator] = match;
+    if (comment) out += `<span class="tk-com">${escapeHtml(text)}</span>`;
+    else if (string) out += `<span class="tk-str">${escapeHtml(text)}</span>`;
+    else if (number) out += `<span class="tk-num">${text}</span>`;
+    else if (operator) out += `<span class="tk-op">${escapeHtml(text)}</span>`;
+    else if (PY_KEYWORDS.has(word)) out += `<span class="tk-kw">${word}</span>`;
+    else if (previous === "def" || previous === "class") out += `<span class="tk-fn">${word}</span>`;
+    else if (PY_BUILTINS.has(word)) out += `<span class="tk-kw">${word}</span>`;
+    else out += word;
+    if (word) previous = word; else if (text.trim()) previous = "";
+    last = match.index + text.length;
+  }
+  return out + escapeHtml(code.slice(last));
+}
+
 const manifest = [];
 for (const file of fixtures) {
   const notebook = JSON.parse(await readFile(resolve(source, file), "utf8"));
@@ -140,7 +182,7 @@ for (const file of fixtures) {
     if (cell.cell_type === "markdown") return markdown(cellText(cell));
     if (cell.cell_type !== "code") return "";
     const outputs = (cell.outputs ?? []).map(outputHtml).join("");
-    return `<section class="cell code"><pre><code>${escapeHtml(cellText(cell))}</code></pre>${outputs ? `<p class="cell-label">Output</p>${outputs}` : ""}</section>`;
+    return `<section class="cell code"><pre><code>${highlight(cellText(cell))}</code></pre>${outputs ? `<p class="cell-label">Output</p>${outputs}` : ""}</section>`;
   }))).join("\n");
   await writeFile(resolve(output, file.replace(".ipynb", ".html")), page(title, body).replace(/[ \t]+$/gm, ""));
   manifest.push({ id: slugOf(file), title, category, subtopic: category === "Language AI" ? "Language systems" : category === "Deep Learning" ? "Neural systems" : "Machine learning", difficulty, intro, notebook: file, prerequisites: [] });
