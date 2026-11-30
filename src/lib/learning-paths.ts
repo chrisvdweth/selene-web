@@ -24,5 +24,5 @@ export function firstUnfinished(path: LearningPath, completed: ReadonlySet<strin
 }
 
 export function pathNotebookUrl(topicId: string, pathId: string): string {
-  return `/topics/${encodeURIComponent(topicId)}?path=${encodeURIComponent(pathId)}`;
+  return `/topics/${encodeURIComponent(topicId)}/read?path=${encodeURIComponent(pathId)}`;
 }

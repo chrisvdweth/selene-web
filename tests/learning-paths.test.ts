@@ -45,7 +45,7 @@ describe("learning path navigation", () => {
   });
 
   it("preserves path context in notebook links", () => {
-    expect(pathNotebookUrl("linear-regression", path.id)).toBe("/topics/linear-regression?path=learning-from-data");
+    expect(pathNotebookUrl("linear-regression", path.id)).toBe("/topics/linear-regression/read?path=learning-from-data");
   });
 
   it("offers every membership and follows the chosen path for a shared notebook", () => {
