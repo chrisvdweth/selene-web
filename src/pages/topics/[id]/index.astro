@@ -25,7 +25,7 @@ const unlocked = unlockedBy(topic.id);
       <div class="teaser-copy">
         <p class="teaser-eyebrow">
           <span class={`cat cat-${categoryKey(topic.category)}`}>{topic.category}</span>
-          <span class="data">{topic.subtopic !== topic.title ? `${topic.subtopic} · ` : ""}{topic.difficulty}</span>
+          <span class="teaser-meta">{topic.subtopic !== topic.title ? `${topic.subtopic} · ` : ""}{topic.difficulty}</span>
         </p>
         <h1>{topic.title}</h1>
         <p class="teaser-hook">{teaser.hook}</p>
@@ -33,70 +33,78 @@ const unlocked = unlockedBy(topic.id);
         <div class="actions">
           <a class="button-primary button-hero" href={readUrl}>Read the full notebook<ArrowIcon /></a>
           {colab && <a class="button-ghost" href={colab} target="_blank" rel="noreferrer">Run in Colab</a>}
+          <ProgressToggle topicId={topic.id} client:load />
         </div>
-      </div>
-      <div class="teaser-art-frame" aria-hidden="false">
-        <TeaserArt motif={teaser.motif} seed={topic.id} />
       </div>
     </header>
 
-    {teaser.learn.length > 0 && (
-      <section class="teaser-learn" aria-labelledby="learn-h">
-        <p class="rule-label" id="learn-h">What you will learn</p>
-        <ol>
-          {teaser.learn.map((item) => <li>{item}</li>)}
-        </ol>
-      </section>
-    )}
+    <hr class="teaser-divider" />
+
+    <section class="teaser-learn" aria-labelledby="learn-h">
+      <div class="teaser-learn-content">
+        <div class="teaser-learn-copy">
+          <h2 id="learn-h">What you will learn</h2>
+          {teaser.learn.length > 0 && (
+            <ul>
+              {teaser.learn.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+        </div>
+        <div class="teaser-art-frame">
+          <TeaserArt motif={teaser.motif} seed={topic.id} />
+        </div>
+      </div>
+    </section>
 
     {(required.length > 0 || unlocked.length > 0) && (
       <section class="teaser-context" aria-label="Where this fits">
         {required.length > 0 && (
-          <p><span class="data">Before</span>{required.map((t) => <a href={`/topics/${t.id}`}>{t.title}</a>)}</p>
+          <div class="teaser-context-group teaser-context-before"><h2><ArrowIcon />Before</h2><ul>{required.map((t) => <li><a href={`/topics/${t.id}`}>{t.title}</a></li>)}</ul></div>
         )}
         {unlocked.length > 0 && (
-          <p><span class="data">Next</span>{unlocked.map((t) => <a href={`/topics/${t.id}`}>{t.title}</a>)}</p>
+          <div class="teaser-context-group"><h2>Next<ArrowIcon /></h2><ul>{unlocked.map((t) => <li><a href={`/topics/${t.id}`}>{t.title}</a></li>)}</ul></div>
         )}
       </section>
     )}
-
-    <section class="teaser-cta" aria-label="Continue">
-      <div>
-        <h2>Ready for the whole story?</h2>
-        <p>The full notebook has the explanations, the code and every output.</p>
-      </div>
-      <div class="actions">
-        <a class="button-primary button-hero" href={readUrl}>Read the full notebook<ArrowIcon /></a>
-        <ProgressToggle topicId={topic.id} client:load />
-      </div>
-    </section>
   </article>
 </BaseLayout>
 
 <style>
-  .teaser { --teaser-accent: var(--cat-foundations); display: grid; gap: 2.5rem; padding-block: 1rem 3rem; }
+  .teaser { --teaser-accent: var(--cat-foundations); display: grid; gap: 2rem; width: 100%; margin-inline: auto; padding-block: 2rem 3rem; }
+  .teaser-hero, .teaser-copy, .teaser-summary { width: 100%; max-width: none; min-width: 0; }
   .teaser.cat-deep-learning { --teaser-accent: var(--cat-deep-learning); }
   .teaser.cat-language-ai { --teaser-accent: var(--cat-language-ai); }
-  .teaser-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
-  .teaser-eyebrow { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 0 0 .75rem; }
-  .teaser h1 { margin: 0 0 .75rem; font: 600 clamp(2rem, 4.5vw, 3rem)/1.1 var(--f-display); text-wrap: balance; }
-  .teaser-hook { margin: 0 0 1rem; font: 500 var(--t-lead)/1.4 var(--f-display); color: var(--teaser-accent); }
-  .teaser-summary { max-width: 34rem; margin: 0 0 1.5rem; font-size: 1.0625rem; color: var(--muted); }
-  .teaser-art-frame { padding: 1.5rem; border: 1px solid var(--rule); border-radius: 16px; background: linear-gradient(160deg, var(--surface), var(--inset)); box-shadow: var(--shadow); }
-  .teaser-learn ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: learn; }
-  .teaser-learn li { counter-increment: learn; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); font-weight: 500; }
-  .teaser-learn li::before { content: "0" counter(learn); display: block; margin-bottom: .5rem; font: 500 var(--t-data)/1 var(--f-mono); color: var(--teaser-accent); }
-  .teaser-context { display: grid; gap: .5rem; }
-  .teaser-context p { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin: 0; }
-  .teaser-context .data { min-width: 3.5rem; text-transform: uppercase; color: var(--muted); }
-  .teaser-context a { padding: .25rem .625rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); font-size: var(--t-meta); text-decoration: none; }
-  .teaser-context a:hover { border-color: var(--teaser-accent); }
-  .teaser-cta { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding: 1.75rem; border-radius: 16px; background: var(--inset); border: 1px solid var(--rule); }
-  .teaser-cta h2 { margin: 0 0 .25rem; font: 600 1.375rem/1.2 var(--f-display); }
-  .teaser-cta p { margin: 0; color: var(--muted); }
-  @media (max-width: 800px) {
-    .teaser-hero { grid-template-columns: 1fr; gap: 1.5rem; }
-    .teaser-art-frame { order: -1; padding: 1rem; }
-    .teaser-learn ol { grid-template-columns: 1fr; }
+  .teaser-eyebrow { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 0 0 1rem; }
+  .teaser-eyebrow .cat, .teaser-meta { font: 500 var(--t-body)/1.5 var(--f-ui); }
+  .teaser-meta { color: var(--muted); }
+  .teaser h1 { max-width: none; margin: 0 0 1rem; font: 600 clamp(2rem, 4.5vw, 3rem)/1.15 var(--f-display); text-wrap: balance; }
+  .teaser-hook { margin: 0 0 1rem; font: 500 var(--t-title)/1.5 var(--f-display); color: var(--ink); }
+  .teaser-summary { margin: 0 0 1.5rem; font-size: 1.125rem; line-height: 1.75; color: var(--ink); }
+  .teaser :global(.actions > a), .teaser :global(.actions > button) { min-height: 48px; font-size: var(--t-body); line-height: 1.5; padding-block: .75rem; }
+  .teaser-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .teaser-context-group { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--surface); }
+  .teaser-context h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font: 500 var(--t-body)/1.5 var(--f-ui); color: var(--muted); }
+  .teaser-context h2 :global(svg) { width: 16px; height: 16px; }
+  .teaser-context-before h2 :global(svg) { transform: rotate(180deg); }
+  .teaser-context ul { display: grid; gap: .25rem; list-style: none; padding: 0; margin: 0; }
+  .teaser-context a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding-block: .375rem; font-size: 1.125rem; font-weight: 500; line-height: 1.5; color: var(--ink); text-decoration: none; text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .teaser-context a:hover { color: var(--teaser-accent); text-decoration: underline; }
+  .teaser-divider { grid-column: 1 / -1; width: 100%; margin: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, var(--canvas)); }
+  .teaser-learn { grid-column: 1 / -1; }
+  .teaser-learn h2 { margin: 0 0 1.5rem; font: 600 var(--t-title)/1.3 var(--f-display); }
+  .teaser-learn-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .teaser-learn ul { display: grid; gap: 1rem; margin: 0; padding-left: 1.5rem; list-style: disc; }
+  .teaser-learn li { padding-left: .25rem; font-size: 1.25rem; line-height: 1.65; }
+  .teaser-learn li::marker { color: var(--teaser-accent); }
+  .teaser-art-frame { width: 100%; max-width: 32rem; justify-self: center; }
+  @media (max-width: 700px) {
+    .teaser { padding-top: 1.5rem; }
+    .teaser-hook { font-size: 1.25rem; }
+    .teaser-context { grid-template-columns: 1fr; gap: 1.5rem; }
+    .teaser-context-group { gap: .5rem; }
+    .teaser-context h2 { padding: 0; }
+    .teaser-learn-content { grid-template-columns: 1fr; gap: 1.5rem; }
+    .teaser-art-frame { max-width: 28rem; }
+    .teaser-learn li { font-size: 1.125rem; }
   }
 </style>

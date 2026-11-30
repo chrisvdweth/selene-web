@@ -88,10 +88,31 @@ if (motif === "regression") {
 } else {
   for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) add({ kind: "cell", x: 28 + c * 29, y: 28 + r * 29, w: 25, h: 25, a: rand() > 0.7 ? 0.9 : 0.12 + rand() * 0.25 });
 }
+// Align the artwork itself, trimming the unused space above each motif.
+const artworkTop = Math.max(0, Math.min(...shapes.map((shape) => {
+  const stroke = (shape.w ?? 2) / 2;
+  switch (shape.kind) {
+    case "line": case "arrow": return Math.min(shape.y1, shape.y2) - stroke - (shape.kind === "arrow" ? 6 : 0);
+    case "path": {
+      // Generated paths consist of absolute M/L coordinate pairs.
+      const coordinates = shape.d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      return Math.min(...coordinates.filter((_: number, index: number) => index % 2 === 1)) - stroke;
+    }
+    case "dot": return shape.y - shape.r - 1;
+    case "node": return shape.y - 12;
+    case "leaf": return shape.y - 10;
+    case "cross": return shape.y - 8;
+    case "ellipse": {
+      const angle = (shape.rot ?? 0) * Math.PI / 180;
+      return shape.cy - Math.hypot(shape.rx * Math.sin(angle), shape.ry * Math.cos(angle)) - 1;
+    }
+    default: return shape.y - 1;
+  }
+})) - 2);
 const label = ({ regression: "a line fitted through scattered points", sigmoid: "an S-shaped curve separating two groups", tree: "a branching decision tree", network: "layers of connected neurons", descent: "a path stepping down towards the minimum of a loss surface", clusters: "three groups of points", projection: "points projected onto a main axis", tokens: "text split into token chips", vectors: "vectors fanning out from an origin", attention: "a grid of attention weights", chain: "a recurrent chain over time", series: "a time series with a forecast", bars: "a bar chart", stack: "stacked model layers" } as Record<string, string>)[motif] ?? "a grid of cells";
 ---
 
-<svg class="teaser-art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustration: ${label}`}>
+<svg class="teaser-art" viewBox={`0 ${artworkTop} ${W} ${H - artworkTop}`} role="img" aria-label={`Illustration: ${label}`}>
   <defs>
     <marker id={`ah-${seed}`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="head" /></marker>
   </defs>
