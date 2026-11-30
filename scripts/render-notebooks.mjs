@@ -39,12 +39,21 @@ await Promise.all((await readdir("src/styles/fonts")).filter((name) => name.ends
 await Promise.all((await readdir("node_modules/katex/dist/fonts")).filter((name) => name.endsWith(".woff2")).map((name) => copyFile(resolve("node_modules/katex/dist/fonts", name), resolve(output, "katex/fonts", name))));
 
 const sheet = `${faces}\n${katexCss}
-:root{--canvas:#fff;--inset:#f1f3f9;--ink:#151925;--muted:#647086;--rule:#dce1ea;color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;--rule:#2b3652;color-scheme:dark}}:root[data-theme=dark]{--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.65 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}.doc{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}h1{font:600 1.75rem/1.2 'Space Grotesk',Inter,sans-serif}h2{margin:2.25rem 0 .5rem;font:600 1.125rem/1.3 'Space Grotesk',Inter,sans-serif}p{margin:0 0 .875rem}.fine{padding-top:.75rem;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--muted)}.cell{margin:1.75rem 0;padding-top:1.5rem;border-top:1px solid var(--rule)}pre{margin:0;padding:.875rem 1rem;overflow:auto;white-space:pre-wrap;background:var(--inset);border:1px solid var(--rule);border-radius:8px;font:500 .8125rem/1.6 'IBM Plex Mono',monospace}.cell-label{margin:1rem 0 .375rem;font:500 .75rem/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--muted)}.output{background:transparent;color:var(--muted)}img{display:block;max-width:100%;height:auto;margin:1rem auto}.rich-output{display:block;width:100%;min-height:18rem;border:1px solid var(--rule);border-radius:8px;background:white}.katex-display{overflow:auto hidden}`;
-const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
+:root{--canvas:#fff;--inset:#f1f3f9;--ink:#151925;--muted:#647086;--rule:#dce1ea;--media:#e8f0ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;--rule:#2b3652;--media:#dbe6fb;color-scheme:dark}}
+:root[data-theme=dark]{--canvas:#141a2e;--inset:#0c1020;--ink:#f4f6fc;--muted:#a7b1c7;--rule:#2b3652;--media:#dbe6fb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.65 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}.doc{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3.5rem}h1{font:600 1.75rem/1.2 'Space Grotesk',Inter,sans-serif}h2{margin:2.25rem 0 .5rem;font:600 1.125rem/1.3 'Space Grotesk',Inter,sans-serif}p{margin:0 0 .875rem}.fine{padding-top:.75rem;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--muted)}.cell{margin:1.75rem 0;padding-top:1.5rem;border-top:1px solid var(--rule)}pre{margin:0;padding:.875rem 1rem;overflow:auto;white-space:pre;tab-size:4;background:var(--inset);border:1px solid var(--rule);border-radius:8px;font:500 .8125rem/1.6 'IBM Plex Mono',monospace}.cell-label{margin:1rem 0 .375rem;font:500 .75rem/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--muted)}.output{background:transparent;color:var(--muted)}img,video,svg{max-width:100%;height:auto}.media{display:block;margin:1rem 0;padding:.75rem;overflow:auto;text-align:center;background:var(--media);border:1px solid var(--rule);border-radius:8px}.media img,.media video{display:block;margin:0 auto}video{display:block;width:100%;max-width:100%;height:auto;margin:1rem auto;border-radius:8px}.table-wrap{margin:1rem 0;overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9375rem}th,td{padding:.5rem .75rem;border:1px solid var(--rule);text-align:left;vertical-align:top}th{background:var(--inset);font-weight:600}code{padding:.1em .3em;background:var(--inset);border-radius:4px;font:500 .875em 'IBM Plex Mono',monospace}pre code{padding:0;background:none;font-size:inherit}sub,sup{line-height:0}ul,ol{margin:0 0 .875rem;padding-left:1.5rem}.rich-output{display:block;width:100%;min-height:18rem;border:1px solid var(--rule);border-radius:8px;background:white}.katex-display{overflow:auto hidden}`;
+/* Runs before first paint: a saved SELENE choice wins, otherwise the CSS
+   prefers-color-scheme fallback applies. Embedded frames are themed by the
+   parent page, which sets data-theme after load and so is left alone here. */
+const themeInit = `try{var t=localStorage.getItem("selene-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
 
+/* Transparent PNG/SVG artwork is drawn for a light page, so it always sits on a light bluish panel. */
+const media = (inner) => `<span class="media">${inner}</span>`;
 const upstreamAsset = new Map();
 async function imageSource(sourcePath, alt = "") {
-  if (/^data:image\//i.test(sourcePath) || /^https:\/\//i.test(sourcePath)) return `<img src="${escapeAttribute(sourcePath)}" alt="${escapeAttribute(alt)}" loading="lazy">`;
+  if (/^data:image\//i.test(sourcePath) || /^https:\/\//i.test(sourcePath)) return media(`<img src="${escapeAttribute(sourcePath)}" alt="${escapeAttribute(alt)}" loading="lazy">`);
   const clean = sourcePath.split(/[?#]/, 1)[0].replace(/^\.\//, "").replace(/^\//, "");
   if (!clean.startsWith("images/")) return `<span>${escapeHtml(alt || sourcePath)}</span>`;
   if (!upstreamAsset.has(clean)) {
@@ -55,34 +64,63 @@ async function imageSource(sourcePath, alt = "") {
     }).catch(() => null));
   }
   const local = await upstreamAsset.get(clean);
-  return local ? `<img src="${local}" alt="${escapeAttribute(alt)}" loading="lazy">` : `<span>${escapeHtml(alt || clean)}</span>`;
+  return local ? media(`<img src="${local}" alt="${escapeAttribute(alt)}" loading="lazy">`) : `<span>${escapeHtml(alt || clean)}</span>`;
 }
 
-function math(value) {
-  const render = (tex, displayMode) => katex.renderToString(decode(tex), { displayMode, throwOnError: false, strict: "ignore", trust: false });
-  return escapeHtml(value).replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => render(tex, true)).replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => render(tex, true)).replace(/\\\(([\s\S]+?)\\\)/g, (_, tex) => render(tex, false)).replace(/(^|[^\\$])\$([^$\n]+?)\$/g, (_, before, tex) => `${before}${render(tex, false)}`);
+/* Inline markdown on raw text. Markup is swapped for placeholders first so
+   escaping and KaTeX never see it, and only a small allow-list of tags
+   (sub, sup, b, i, br, video) survives from embedded HTML. */
+function inline(raw, images = []) {
+  const held = [];
+  const hold = (html) => `@@H${held.push(html) - 1}@@`;
+  let text = raw;
+  text = text.replace(/<video\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>(?:[\s\S]*?<\/video>)?/gi, (_, url) => /^(https:\/\/|\/|\.\/|videos?\/)/i.test(url) ? hold(`<video controls preload="metadata" src="${escapeAttribute(url)}"></video>`) : "");
+  text = text.replace(/<(\/?)(sub|sup|b|strong|i|em)\s*>/gi, (_, close, tag) => hold(`<${close}${tag.toLowerCase()}>`)).replace(/<br\s*\/?>/gi, () => hold("<br>"));
+  text = text.replace(/`([^`\n]+)`/g, (_, code) => hold(`<code>${escapeHtml(decode(code))}</code>`));
+  text = text.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => hold(katex.renderToString(decode(a ?? b), { displayMode: true, throwOnError: false, strict: "ignore", trust: false })));
+  text = text.replace(/\\\(([\s\S]+?)\\\)|(^|[^\\$])\$([^$\n]+?)\$/g, (_, a, before, b) => a !== undefined ? hold(katex.renderToString(decode(a), { throwOnError: false, strict: "ignore", trust: false })) : `${before}${hold(katex.renderToString(decode(b), { throwOnError: false, strict: "ignore", trust: false }))}`);
+  text = text.replace(/<[^>]*>/g, " ").replace(/\[([^\]]+)\]\(([^)\s]*)[^)]*\)/g, (_, label, url) => /^https?:\/\//i.test(url) ? hold(`<a href="${escapeAttribute(url)}" rel="noopener noreferrer">${inline(label)}</a>`) : label);
+  let html = escapeHtml(decode(text)).replace(/\s+/g, " ").trim();
+  html = html.replace(/\*\*([^*]+?)\*\*|__([^_]+?)__/g, (_, a, b) => `<strong>${a ?? b}</strong>`).replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)|(^|[\s(])_([^_\s][^_]*?)_(?=[\s).,;:!?]|$)/g, (_, p1, a, p2, b) => `${p1 ?? p2}<em>${a ?? b}</em>`);
+  html = html.replace(/@@IMAGE(\d+)@@/g, (_, index) => images[Number(index)] ?? "");
+  for (let pass = 0; pass < 4 && /@@H\d+@@/.test(html); pass += 1) html = html.replace(/@@H(\d+)@@/g, (_, index) => held[Number(index)]);
+  return html;
 }
+
+const tableCells = (line) => line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|"));
+const isTable = (lines) => lines.length >= 2 && lines[0].includes("|") && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[1]);
 
 async function markdown(source) {
   const imageTokens = [];
   const working = source.replace(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi, (_, url) => `@@IMAGE${imageTokens.push({ url, alt: "" }) - 1}@@`).replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, alt, url) => `@@IMAGE${imageTokens.push({ url, alt }) - 1}@@`);
   const images = await Promise.all(imageTokens.map((image) => imageSource(image.url, image.alt)));
   return working.split(/\n{2,}/).map((block) => {
+    const lines = block.split("\n").filter((line) => line.trim());
+    if (isTable(lines)) {
+      const head = tableCells(lines[0]);
+      const rows = lines.slice(2).map(tableCells);
+      return `<div class="table-wrap"><table><thead><tr>${head.map((cell) => `<th>${inline(cell, images)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${head.map((_, i) => `<td>${inline(row[i] ?? "", images)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    if (lines.length && lines.every((line) => /^\s*([-*+]|\d+[.)])\s+/.test(line))) {
+      const tag = /^\s*\d/.test(lines[0]) ? "ol" : "ul";
+      return `<${tag}>${lines.map((line) => `<li>${inline(line.replace(/^\s*([-*+]|\d+[.)])\s+/, ""), images)}</li>`).join("")}</${tag}>`;
+    }
     const text = plain(block);
-    if (!text && !/@@IMAGE/.test(block)) return "";
-    const content = math(text).replace(/@@IMAGE(\d+)@@/g, (_, index) => images[Number(index)] ?? "");
-    if (block.trimStart().startsWith("#")) return `<h2>${content}</h2>`;
+    if (!text && !/@@IMAGE|<video/i.test(block)) return "";
+    if (block.trimStart().startsWith("#")) return `<h2>${inline(block.replace(/^\s*#+\s*/, ""), images)}</h2>`;
+    const content = inline(block, images);
     return boilerplate(text) ? `<p class="fine">${content}</p>` : `<p>${content}</p>`;
   }).join("");
 }
 
+const richStyle = "<style>img,video,svg,canvas{max-width:100%;height:auto}</style>";
 function outputHtml(output) {
   const data = output.data ?? {};
   const text = (value) => Array.isArray(value) ? value.join("") : String(value ?? "");
-  if (data["image/png"]) return `<img src="data:image/png;base64,${text(data["image/png"])}" alt="Notebook output">`;
-  if (data["image/jpeg"]) return `<img src="data:image/jpeg;base64,${text(data["image/jpeg"])}" alt="Notebook output">`;
-  if (data["image/svg+xml"]) return `<img src="data:image/svg+xml,${encodeURIComponent(text(data["image/svg+xml"]))}" alt="Notebook output">`;
-  if (data["text/html"]) return `<iframe class="rich-output" sandbox="allow-scripts" srcdoc="${escapeAttribute(text(data["text/html"]))}" title="Notebook rich output"></iframe>`;
+  if (data["image/png"]) return media(`<img src="data:image/png;base64,${text(data["image/png"])}" alt="Notebook output">`);
+  if (data["image/jpeg"]) return media(`<img src="data:image/jpeg;base64,${text(data["image/jpeg"])}" alt="Notebook output">`);
+  if (data["image/svg+xml"]) return media(`<img src="data:image/svg+xml,${encodeURIComponent(text(data["image/svg+xml"]))}" alt="Notebook output">`);
+  if (data["text/html"]) return `<iframe class="rich-output" sandbox="allow-scripts" srcdoc="${escapeAttribute(richStyle + text(data["text/html"]))}" title="Notebook rich output"></iframe>`;
   if (output.output_type === "error") return `<pre class="output">${escapeHtml(text(output.traceback))}</pre>`;
   const value = output.text ?? data["text/plain"];
   return value ? `<pre class="output">${escapeHtml(text(value))}</pre>` : "";
