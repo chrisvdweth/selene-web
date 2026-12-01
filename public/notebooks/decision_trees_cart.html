@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Decision Trees Cart</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Decision Trees — CART (Classification and Regression Trees)</h2><p>The Classification and Regression Trees (CART) algorithm was introduced by Breiman, Friedman, Olshen, and Stone in 1984, and it is one of the most influential methods for building decision trees in machine learning. Like most other decision tree learning algorithms, CART recursively partitions the feature space into regions that are as homogeneous as possible with respect to the target variable. What makes CART unique is its use of binary splits and impurity reduction as a unifying principle for both classification and regression. While some earlier algorithms, such as ID3, focused only on classification with categorical features, CART was designed from the start to handle both discrete and continuous variables, making it more versatile. Its greedy approach — evaluating all possible features and split points to choose the best one at each step — ensures that the tree can adapt to the structure of the data, even if the true relationship between variables is complex and nonlinear.</p><p>In practice, CART is highly relevant because it is not only a powerful standalone model but also the foundation of many modern ensemble methods, such as <strong>Random Forests</strong> and <strong>Gradient Boosted Trees</strong>. These ensemble methods have become state-of-the-art for tabular data tasks across industries, from finance and healthcare to recommendation systems and fraud detection. Without CART, these widely used techniques would not exist in their current form. Its influence extends beyond tree-based ensembles, since the ideas of recursive partitioning and greedy search for splits remain central in machine learning.</p><p>Learning about CART is important for two reasons. First, it provides a clear and intuitive understanding of how decision trees work, which makes it easier to interpret more complex algorithms that build on them. Decision trees are also among the most interpretable machine learning models, making them invaluable in contexts where transparency and explainability are required. Second, studying CART helps practitioners appreciate the trade-offs between interpretability, computational efficiency, and predictive power. This understanding is essential when deciding whether to use a simple tree, an ensemble, or alternative models for a given problem. So let's dive in and see how the algorithms works.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Decision Trees Cart</h1><h2>Decision Trees — CART (Classification and Regression Trees)</h2><p>The Classification and Regression Trees (CART) algorithm was introduced by Breiman, Friedman, Olshen, and Stone in 1984, and it is one of the most influential methods for building decision trees in machine learning. Like most other decision tree learning algorithms, CART recursively partitions the feature space into regions that are as homogeneous as possible with respect to the target variable. What makes CART unique is its use of binary splits and impurity reduction as a unifying principle for both classification and regression. While some earlier algorithms, such as ID3, focused only on classification with categorical features, CART was designed from the start to handle both discrete and continuous variables, making it more versatile. Its greedy approach — evaluating all possible features and split points to choose the best one at each step — ensures that the tree can adapt to the structure of the data, even if the true relationship between variables is complex and nonlinear.</p><p>In practice, CART is highly relevant because it is not only a powerful standalone model but also the foundation of many modern ensemble methods, such as <strong>Random Forests</strong> and <strong>Gradient Boosted Trees</strong>. These ensemble methods have become state-of-the-art for tabular data tasks across industries, from finance and healthcare to recommendation systems and fraud detection. Without CART, these widely used techniques would not exist in their current form. Its influence extends beyond tree-based ensembles, since the ideas of recursive partitioning and greedy search for splits remain central in machine learning.</p><p>Learning about CART is important for two reasons. First, it provides a clear and intuitive understanding of how decision trees work, which makes it easier to interpret more complex algorithms that build on them. Decision trees are also among the most interpretable machine learning models, making them invaluable in contexts where transparency and explainability are required. Second, studying CART helps practitioners appreciate the trade-offs between interpretability, computational efficiency, and predictive power. This understanding is essential when deciding whether to use a simple tree, an ensemble, or alternative models for a given problem. So let's dive in and see how the algorithms works.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">from</span> src.utils.libimports.cart <span class="tk-kw">import</span> <span class="tk-op">*</span>
 <span class="tk-kw">from</span> src.utils.plotting.cart <span class="tk-kw">import</span> <span class="tk-op">*</span>
@@ -680,5 +682,117 @@ plot_decision_tree(model_maxdepth2)</code></pre><p class="cell-label">Output</p>
 <p><strong>Summary.</strong> The table below provides a brief summary of the main differences between the original CART learning algrithms and (most) practical implementations. The difference mainly address practical considerations such training and inference efficiency but also data-related issues such as missing values.</p>
 <div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Original CART (Breiman et al., 1984)</th><th>Practical Implementations (e.g., scikit-learn, XGBoost)</th></tr></thead><tbody><tr><td><strong>Splitting Criterion</strong></td><td>Binary splits based on impurity (Gini, variance)</td><td>Same, but may include optimizations (e.g., approximate splits, histogram binning)</td></tr><tr><td><strong>Handling Missing Values</strong></td><td>Assumes complete data</td><td>Imputation during preprocessing, surrogate splits,</td></tr><tr><td><strong>Tree Growth</strong></td><td>Grows full tree, post-pruning</td><td>Typically pre-pruning through early stopping with constraints (but post-pruning still applicable)</td></tr><tr><td><strong>Categorical Features</strong></td><td>Arbitrary partitions of categories</td><td>Data encoding during preprocessing (e.g., one-hot encoding), grouping, or restricted partitions</td></tr><tr><td><strong>Computational Cost</strong></td><td>Exhaustive search for best split</td><td>Approximation techniques (quantiles, binning) to improve speed</td></tr><tr><td><strong>Interpretability</strong></td><td>Simple yes/no binary splits</td><td>Still binary, but may be constrained for readability in practice</td></tr><tr><td><strong>Usage</strong></td><td>Standalone decision tree</td><td>Often used as base learners in ensembles (Random Forests, Gradient Boosted Trees)</td></tr></tbody></table></div>
 <hr>
-<h2>Summary</h2><p>The Classification and Regression Trees (CART) algorithm, introduced by Breiman et al. in 1984, is one of the foundational methods for training decision trees. CART formalized the idea of recursively splitting data into subsets that are increasingly homogeneous with respect to the target variable, using measures of impurity such as the Gini index for classification or variance reduction for regression. By applying binary splits at each node, CART constructs an interpretable tree structure that can capture nonlinear relationships and complex interactions between features without requiring extensive preprocessing.</p><p>One of CART's key contributions is the framework of cost-complexity pruning, which prevents trees from growing overly large and overfitting the training data. Instead of stopping early based on heuristics, CART first grows a large tree and then prunes it back by balancing accuracy against model simplicity. This principle of controlling model complexity remains central in decision tree learning today. CART also introduced systematic approaches to handle practical issues such as missing values (through surrogate splits), and the ability to work with both categorical and numerical data, which made it widely applicable.</p><p>However, there are important differences between the original CART algorithm and modern practical implementations found in libraries like scikit-learn, XGBoost, or LightGBM. While CART is a clean, theoretical framework, practical implementations often make approximations for efficiency. For example, instead of evaluating all possible splits for continuous features, many implementations consider only candidate thresholds (e.g., midpoints between sorted unique values, or quantile-based bins). Similarly, surrogate splits are rarely implemented in practice due to their computational cost. Instead, missing values are often handled through imputation, specialized split rules, or default directions in the tree. These adaptations allow decision tree training to scale to large datasets with high-dimensional feature spaces.</p><p>Despite being a relatively old algorithm, decision trees remain highly relevant. Their interpretability makes them valuable on their own, but more importantly, they serve as the foundation for powerful ensemble methods such as Random Forests and Gradient Boosted Trees (e.g., XGBoost, LightGBM, CatBoost). These ensemble approaches combine many trees to achieve robustness and accuracy far beyond that of a single tree, and they consistently achieve state-of-the-art results on structured, tabular data — often outperforming deep learning in these domains. This enduring success highlights both the elegance of CART's original design and its lasting influence on modern machine learning.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>The Classification and Regression Trees (CART) algorithm, introduced by Breiman et al. in 1984, is one of the foundational methods for training decision trees. CART formalized the idea of recursively splitting data into subsets that are increasingly homogeneous with respect to the target variable, using measures of impurity such as the Gini index for classification or variance reduction for regression. By applying binary splits at each node, CART constructs an interpretable tree structure that can capture nonlinear relationships and complex interactions between features without requiring extensive preprocessing.</p><p>One of CART's key contributions is the framework of cost-complexity pruning, which prevents trees from growing overly large and overfitting the training data. Instead of stopping early based on heuristics, CART first grows a large tree and then prunes it back by balancing accuracy against model simplicity. This principle of controlling model complexity remains central in decision tree learning today. CART also introduced systematic approaches to handle practical issues such as missing values (through surrogate splits), and the ability to work with both categorical and numerical data, which made it widely applicable.</p><p>However, there are important differences between the original CART algorithm and modern practical implementations found in libraries like scikit-learn, XGBoost, or LightGBM. While CART is a clean, theoretical framework, practical implementations often make approximations for efficiency. For example, instead of evaluating all possible splits for continuous features, many implementations consider only candidate thresholds (e.g., midpoints between sorted unique values, or quantile-based bins). Similarly, surrogate splits are rarely implemented in practice due to their computational cost. Instead, missing values are often handled through imputation, specialized split rules, or default directions in the tree. These adaptations allow decision tree training to scale to large datasets with high-dimensional feature spaces.</p><p>Despite being a relatively old algorithm, decision trees remain highly relevant. Their interpretability makes them valuable on their own, but more importantly, they serve as the foundation for powerful ensemble methods such as Random Forests and Gradient Boosted Trees (e.g., XGBoost, LightGBM, CatBoost). These ensemble approaches combine many trees to achieve robustness and accuracy far beyond that of a single tree, and they consistently achieve state-of-the-art results on structured, tabular data — often outperforming deep learning in these domains. This enduring success highlights both the elegance of CART's original design and its lasting influence on modern machine learning.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("decision_trees_cart.ipynb")</script></body></html>

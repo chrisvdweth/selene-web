@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Boosting Machine Learning Overview</h1><p><span class="media"><img src="https://raw.githubusercontent.com/chrisvdweth/selene/refs/heads/master/notebooks/images/logo/selene-logo-640.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Boosting in Machine Learning — Overview</h2><p>Boosting is one of the most influential and successful ensemble learning paradigms in modern machine learning. The central idea is to combine a sequence of relatively simple models, often referred to as <em>weak learners</em>, into a single, highly accurate predictive model. Unlike bagging methods, which train individual models independently and aggregate their predictions, boosting constructs learners sequentially, with each new model focusing on the mistakes made by the current ensemble. This iterative error-correction mechanism enables boosting methods to achieve remarkable predictive performance across a wide range of classification and regression tasks.</p><p>This notebook introduces the fundamental concepts underlying boosting and provides an overview of the most important boosting strategies. We begin with <strong>AdaBoost</strong>, one of the earliest and most influential boosting algorithms, which improves performance by repeatedly reweighting the training data so that incorrectly predicted examples receive greater emphasis in subsequent iterations. We then turn our attention to <strong>Gradient Boosting Machines (GBMs)</strong>, a more general framework in which each new learner is trained to predict the residual errors — or more generally, the gradients of a loss function — of the current ensemble. This perspective connects boosting to optimization and forms the foundation of many modern boosting algorithms.</p><p>Building on the basic GBM framework, the notebook also discusses the key innovations introduced by several state-of-the-art boosting libraries. In particular, we examine how <strong>XGBoost</strong> improves predictive performance and computational efficiency through regularization and second-order optimization, how <strong>LightGBM</strong> scales boosting to large datasets through efficient tree construction techniques, and how <strong>CatBoost</strong> addresses challenges associated with categorical features through ordered target encoding, ordered boosting, and oblivious trees. These methods illustrate how the core principles of boosting have been refined and extended to address practical challenges encountered in real-world machine learning applications.</p><p>Learning about boosting methods is particularly important because they consistently rank among the best-performing algorithms for <strong>structured (tabular) data</strong>. In many practical classification and regression problems, boosting models achieve state-of-the-art results and often serve as strong baseline models against which other approaches are compared. Understanding the principles, strengths, limitations, and key innovations of modern boosting algorithms is therefore an essential skill for anyone seeking to apply machine learning effectively to real-world data.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Boosting Machine Learning Overview</h1><h2>Boosting in Machine Learning — Overview</h2><p>Boosting is one of the most influential and successful ensemble learning paradigms in modern machine learning. The central idea is to combine a sequence of relatively simple models, often referred to as <em>weak learners</em>, into a single, highly accurate predictive model. Unlike bagging methods, which train individual models independently and aggregate their predictions, boosting constructs learners sequentially, with each new model focusing on the mistakes made by the current ensemble. This iterative error-correction mechanism enables boosting methods to achieve remarkable predictive performance across a wide range of classification and regression tasks.</p><p>This notebook introduces the fundamental concepts underlying boosting and provides an overview of the most important boosting strategies. We begin with <strong>AdaBoost</strong>, one of the earliest and most influential boosting algorithms, which improves performance by repeatedly reweighting the training data so that incorrectly predicted examples receive greater emphasis in subsequent iterations. We then turn our attention to <strong>Gradient Boosting Machines (GBMs)</strong>, a more general framework in which each new learner is trained to predict the residual errors — or more generally, the gradients of a loss function — of the current ensemble. This perspective connects boosting to optimization and forms the foundation of many modern boosting algorithms.</p><p>Building on the basic GBM framework, the notebook also discusses the key innovations introduced by several state-of-the-art boosting libraries. In particular, we examine how <strong>XGBoost</strong> improves predictive performance and computational efficiency through regularization and second-order optimization, how <strong>LightGBM</strong> scales boosting to large datasets through efficient tree construction techniques, and how <strong>CatBoost</strong> addresses challenges associated with categorical features through ordered target encoding, ordered boosting, and oblivious trees. These methods illustrate how the core principles of boosting have been refined and extended to address practical challenges encountered in real-world machine learning applications.</p><p>Learning about boosting methods is particularly important because they consistently rank among the best-performing algorithms for <strong>structured (tabular) data</strong>. In many practical classification and regression problems, boosting models achieve state-of-the-art results and often serve as strong baseline models against which other approaches are compared. Understanding the principles, strengths, limitations, and key innovations of modern boosting algorithms is therefore an essential skill for anyone seeking to apply machine learning effectively to real-world data.</p>
 <h2>Setting up the Notebook</h2><p>This notebook does not contain any code, so there is no need to import any libraries.</p>
 <h2>Preliminaries</h2><p>Before checking out this notebook, please consider the following:</p><ul><li>The focus of the notebook is to provide an overview of popular boosting techniques. The notebook makes no claim to be comprehensive.</li></ul><ul><li>The different boost strategies are covered in such a way to highlight their individual key contributions, including using illustrative examples. While the notebook includes some mathematical foundations, many (implementation) details are beyond the its scope</li></ul><ul><li>As most practical boosting techniques use Decision Trees as their base learners, a solid knowledge about Decision Trees is recommended.</li></ul><ul><li>This notebook assumes a basic understanding of calculus and concepts of derivatives and partial derivatives.</li></ul>
 <hr>
@@ -385,5 +387,117 @@ M347 1759 V0 H263 V1759 v600 v1759 h84z"/></svg></span></span></span><span class
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>GBM</th><th>XGBoost</th><th>LightGBM</th><th>CatBoost</th></tr></thead><tbody><tr><td>Gradient boosting</td><td>&amp;check;</td><td>&amp;check;</td><td>&amp;check;</td><td>&amp;check;</td></tr><tr><td>Regularization</td><td>Basic</td><td>Strong</td><td>Strong</td><td>Strong</td></tr><tr><td>Uses Hessians</td><td>Usually no</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Training speed</td><td>Slow</td><td>Fast</td><td>Very fast</td><td>Fast</td></tr><tr><td>Memory efficiency</td><td>Low</td><td>Medium</td><td>High</td><td>Medium</td></tr><tr><td>Large datasets</td><td>Fair</td><td>Good</td><td>Excellent</td><td>Good</td></tr><tr><td>Categorical features</td><td>Manual encoding</td><td>Manual encoding</td><td>Limited support</td><td>Excellent</td></tr><tr><td>Default performance</td><td>Moderate</td><td>Strong</td><td>Strong</td><td>Strong</td></tr><tr><td>Risk of overfitting</td><td>Moderate</td><td>Moderate</td><td>Higher (leaf-wise growth)</td><td>Lower</td></tr></tbody></table></div>
 <p>Although there is typically no reliable way to say a-priori which model will perform best on a specific dataset for a specific task, here are some very crude rules of thumb to gauge which model is more suitable in which situation.</p><p>* Learning gradient boosting concepts: <strong>GBM</strong> * General-purpose tabular data: <strong>XGBoost</strong> * Very large datasets or speed-critical training: <strong>LightGBM</strong> * Many categorical features: <strong>CatBoost</strong> In practice, of course, you will likely try and compare various models. Despite their strong predictive performance, however, gradient boosting methods are generally more computationally expensive than many other machine learning models. Unlike models that can be trained in a single optimization step or whose components can be learned independently, boosting algorithms build learners sequentially, with each iteration depending on the results of all previous iterations. As a result, training often requires constructing hundreds or even thousands of trees, leading to substantial computational and memory demands, particularly for large datasets.</p>
 <hr>
-<h2>Summary</h2><p>This notebook introduced the fundamental ideas behind <strong>boosting</strong>, a powerful ensemble learning strategy that combines many weak learners into a strong predictive model. Unlike bagging methods, which train models independently and aggregate their predictions, boosting constructs models sequentially, with each new learner focusing on the mistakes made by the existing ensemble. We examined two of the most influential boosting paradigms: <strong>AdaBoost</strong>, which adapts by reweighting training examples so that misclassified observations receive greater attention in subsequent iterations, and <strong>Gradient Boosting Machines (GBMs)</strong>, which iteratively fit new learners to the residual errors or gradients of the current model.</p><p>Building on these foundations, we explored how modern gradient boosting algorithms extend the original GBM framework. While traditional GBMs already achieve excellent predictive performance, practical challenges such as computational efficiency, scalability, overfitting, and the handling of categorical features have motivated the development of more sophisticated methods. Algorithms such as <strong>XGBoost</strong>, <strong>LightGBM</strong>, and <strong>CatBoost</strong> retain the core principle of sequential error correction while introducing innovations that make boosting faster, more robust, and better suited to different types of data and machine learning tasks.</p><p>Boosting models are among the most successful machine learning techniques for <strong>structured (tabular) data</strong>, where they frequently achieve state-of-the-art results in both classification and regression problems. Their ability to model complex nonlinear relationships, capture feature interactions automatically, and adaptively focus on difficult observations often allows them to outperform simpler linear models as well as many alternative machine learning approaches. As a result, boosting algorithms have become a standard tool in applied machine learning, data science competitions, and industrial predictive modeling applications.</p><p>Despite their impressive performance, boosting methods also come with important trade-offs. Compared with many other model families, they are computationally more expensive, require careful hyperparameter tuning, and can be more difficult to interpret. Understanding the strengths and limitations of boosting, as well as the key innovations underlying popular frameworks such as XGBoost, LightGBM, and CatBoost, is therefore an essential skill for practitioners seeking to build high-performing predictive models on real-world datasets.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>This notebook introduced the fundamental ideas behind <strong>boosting</strong>, a powerful ensemble learning strategy that combines many weak learners into a strong predictive model. Unlike bagging methods, which train models independently and aggregate their predictions, boosting constructs models sequentially, with each new learner focusing on the mistakes made by the existing ensemble. We examined two of the most influential boosting paradigms: <strong>AdaBoost</strong>, which adapts by reweighting training examples so that misclassified observations receive greater attention in subsequent iterations, and <strong>Gradient Boosting Machines (GBMs)</strong>, which iteratively fit new learners to the residual errors or gradients of the current model.</p><p>Building on these foundations, we explored how modern gradient boosting algorithms extend the original GBM framework. While traditional GBMs already achieve excellent predictive performance, practical challenges such as computational efficiency, scalability, overfitting, and the handling of categorical features have motivated the development of more sophisticated methods. Algorithms such as <strong>XGBoost</strong>, <strong>LightGBM</strong>, and <strong>CatBoost</strong> retain the core principle of sequential error correction while introducing innovations that make boosting faster, more robust, and better suited to different types of data and machine learning tasks.</p><p>Boosting models are among the most successful machine learning techniques for <strong>structured (tabular) data</strong>, where they frequently achieve state-of-the-art results in both classification and regression problems. Their ability to model complex nonlinear relationships, capture feature interactions automatically, and adaptively focus on difficult observations often allows them to outperform simpler linear models as well as many alternative machine learning approaches. As a result, boosting algorithms have become a standard tool in applied machine learning, data science competitions, and industrial predictive modeling applications.</p><p>Despite their impressive performance, boosting methods also come with important trade-offs. Compared with many other model families, they are computationally more expensive, require careful hyperparameter tuning, and can be more difficult to interpret. Understanding the strengths and limitations of boosting, as well as the key innovations underlying popular frameworks such as XGBoost, LightGBM, and CatBoost, is therefore an essential skill for practitioners seeking to build high-performing predictive models on real-world datasets.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("boosting_machine_learning_overview.ipynb")</script></body></html>

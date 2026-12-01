@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Convolutional Neural Networks Basics</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Convolutional Neural Networks — An Introduction</h2><p>Images are an important source of information for many machine learning tasks, including image classification, object detection, and semantic segmentation. However, images have characteristics that make them fundamentally different from many traditional tabular data sets. They are typically high-dimensional, spatially structured, and contain strong local correlations: neighboring pixels are often related, while the meaning of a pixel depends heavily on its location and surrounding context. A basic multilayer perceptron (MLP) does not naturally account for these properties. After flattening an image into a vector, an MLP treats each pixel as an independent input feature and connects it to every neuron in the next layer. This can result in a very large number of parameters, while also making the model sensitive to small shifts or changes in the position of objects.</p><p><strong>Convolutional Neural Networks (CNNs)</strong> address these challenges by incorporating ideas that are well suited to image data. To develop the intuition behind CNNs, this notebook first introduces the basic image convolution operation, a classical image-processing technique. In image convolution, a small kernel is moved across an image, and for each local image patch, a weighted sum of the pixel values is computed. Depending on the values in the kernel, this operation can highlight edges, sharpen images, blur regions, or detect other local patterns. The same kernel is applied at every image location, which allows the operation to detect a pattern regardless of where it occurs and keeps the number of parameters independent of the image size.</p><p>CNNs adopt this idea by treating the <strong>convolution operation as a learnable linear layer</strong>. Instead of using manually designed image-processing kernels, a CNN learns the kernel values during training. By applying multiple learned filters, a convolutional layer can detect different local features, such as edges, textures, and simple shapes. These feature maps can then be processed by additional convolutional layers, allowing the network to build increasingly complex representations from local patterns. The notebook concludes by presenting the general blueprint of CNN architectures, typically consisting of convolutional layers, optional pooling or other downsampling operations, nonlinear activation functions, and a final prediction component. It also briefly outlines common extensions, such as normalization layers, residual connections, and more advanced architectural designs.</p><p>This notebook is intended as a starting point for learning about CNNs and focuses on developing an intuitive understanding of their central ideas. It deliberately omits several important topics, including the detailed derivation of backpropagation through convolutional layers and practical examples of training CNNs on real data. Those topics are valuable next steps, but introducing them here would distract from the main goal: understanding why convolution is useful for images and how this operation forms the foundation of CNN architectures.</p><p>So let's get started!</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Convolutional Neural Networks Basics</h1><h2>Convolutional Neural Networks — An Introduction</h2><p>Images are an important source of information for many machine learning tasks, including image classification, object detection, and semantic segmentation. However, images have characteristics that make them fundamentally different from many traditional tabular data sets. They are typically high-dimensional, spatially structured, and contain strong local correlations: neighboring pixels are often related, while the meaning of a pixel depends heavily on its location and surrounding context. A basic multilayer perceptron (MLP) does not naturally account for these properties. After flattening an image into a vector, an MLP treats each pixel as an independent input feature and connects it to every neuron in the next layer. This can result in a very large number of parameters, while also making the model sensitive to small shifts or changes in the position of objects.</p><p><strong>Convolutional Neural Networks (CNNs)</strong> address these challenges by incorporating ideas that are well suited to image data. To develop the intuition behind CNNs, this notebook first introduces the basic image convolution operation, a classical image-processing technique. In image convolution, a small kernel is moved across an image, and for each local image patch, a weighted sum of the pixel values is computed. Depending on the values in the kernel, this operation can highlight edges, sharpen images, blur regions, or detect other local patterns. The same kernel is applied at every image location, which allows the operation to detect a pattern regardless of where it occurs and keeps the number of parameters independent of the image size.</p><p>CNNs adopt this idea by treating the <strong>convolution operation as a learnable linear layer</strong>. Instead of using manually designed image-processing kernels, a CNN learns the kernel values during training. By applying multiple learned filters, a convolutional layer can detect different local features, such as edges, textures, and simple shapes. These feature maps can then be processed by additional convolutional layers, allowing the network to build increasingly complex representations from local patterns. The notebook concludes by presenting the general blueprint of CNN architectures, typically consisting of convolutional layers, optional pooling or other downsampling operations, nonlinear activation functions, and a final prediction component. It also briefly outlines common extensions, such as normalization layers, residual connections, and more advanced architectural designs.</p><p>This notebook is intended as a starting point for learning about CNNs and focuses on developing an intuitive understanding of their central ideas. It deliberately omits several important topics, including the detailed derivation of backpropagation through convolutional layers and practical examples of training CNNs on real data. Those topics are valuable next steps, but introducing them here would distract from the main goal: understanding why convolution is useful for images and how this operation forms the foundation of CNN architectures.</p><p>So let's get started!</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
 
@@ -418,5 +420,117 @@ show_image_from_array(output[<span class="tk-num">0</span>,<span class="tk-num">
 <hr>
 <h2>Discussion — What's Next?</h2><p>The emphasis of this notebook was on the motivation and intuition behind CNNs why they offer a much more specifically designed architecture compared to basic neural networks when working with images. While you should now have a good understanding of what CNNs are and how they fundamentally work, this is just the starting point for becoming truly familiar with CNNs. To this end, here is a very briefly outline of follow-up topics to continue your learning journey.</p><ul><li><strong>Backward pass.</strong> A complete understanding of the inner workings of CNNs requires examining not only their forward pass, but also how gradients are computed during the backward pass. The backward pass of a convolutional layer is less straightforward than that of a fully connected layer because the gradient computation must account for the repeated use of the same kernel at different spatial locations. The operations performed during the forward pass must effectively be reversed while preserving the same movement of the kernels across the input. Consequently, computing the gradients involves accumulating contributions from all input patches that use a particular weight and distributing the output gradients back to the corresponding input positions. The associated mathematics provides important insight into how CNNs learn spatial features, although it is more involved than the gradient calculations for fully connected layers.</li></ul><ul><li><strong>Practical applications.</strong> This notebook does not include the actual training of a CNN on a data set. Instead, it focuses on developing an understanding of the main concepts and operations that form the foundation of convolutional architectures. Training a CNN in practice involves several additional considerations that are beyond the scope of this notebook. For example, input images are often normalized to produce a more suitable value range for optimization, and practical training typically requires choices about data augmentation, batch sizes, learning rates, optimizers, regularization, and learning-rate schedules. These strategies can have a substantial effect on training stability, generalization, and final model performance. Understanding the core mechanics of convolutions is therefore an important first step, but successfully applying CNNs also requires learning how to design and train them effectively in practice.</li></ul><ul><li><strong>Spatial &amp; temporal structures.</strong> Although CNNs are commonly introduced as models for capturing spatial structure in images, the same underlying idea can also be applied to temporal structure. Many data sets contain observations that evolve over time, such as video sequences, medical scans acquired across time, sensor measurements, and audio representations. In these cases, meaningful patterns may depend not only on neighboring values in space, but also on how those values change across consecutive time steps. For such applications, the input is genuinely three-dimensional: two dimensions describe spatial locations, while the third represents time. This should be distinguished from an RGB image, which is often stored as a three-dimensional array but uses its third dimension only for color channels.</li></ul><ul><li><strong>Advanced architectures.</strong> As we briefly covered above, many extensions to the basic CNN architecture have been proposed to improve its performance in terms of both effectiveness and efficiency. These developments address challenges such as learning more expressive representations, capturing broader spatial or temporal context, reducing the number of parameters and computational cost, and improving training stability. Examples include deeper and wider architectures, residual connections, normalization layers, attention mechanisms, dilated convolutions, and more efficient convolutional operations. Understanding the basic CNN architecture provides an important foundation for appreciating why these extensions are useful and what limitations they are designed to overcome.</li></ul>
 <hr>
-<h2>Summary</h2><p>This notebook introduced the challenges of working with images in machine learning and explained why their high dimensionality and spatial structure can make basic architectures such as multilayer perceptrons a poor fit. By treating each pixel as an independent input after flattening, an MLP can lose useful spatial relationships and require many parameters. These limitations motivate architectures that take advantage of the patterns and relationships found in image data.</p><p>To build that intuition, we first explored image convolution as a traditional image-processing operation: a small kernel moves across an image and computes a response from each local patch. We then saw how Convolutional Neural Networks make this operation learnable. Rather than relying on manually designed kernels, CNNs learn filters that detect useful patterns, and combine convolutional layers with other components to build a general architecture for image tasks. We also briefly surveyed common extensions that adapt this basic design.</p><p>The goal of the notebook was to lay the groundwork for understanding and working with CNNs by explaining their central ideas and the role convolution plays in them. It is a starting point, rather than a complete treatment: detailed backpropagation through convolutional layers and practical CNN training examples were left for further study. With this foundation, you are better prepared to explore those topics and understand how CNNs are applied in practice.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>This notebook introduced the challenges of working with images in machine learning and explained why their high dimensionality and spatial structure can make basic architectures such as multilayer perceptrons a poor fit. By treating each pixel as an independent input after flattening, an MLP can lose useful spatial relationships and require many parameters. These limitations motivate architectures that take advantage of the patterns and relationships found in image data.</p><p>To build that intuition, we first explored image convolution as a traditional image-processing operation: a small kernel moves across an image and computes a response from each local patch. We then saw how Convolutional Neural Networks make this operation learnable. Rather than relying on manually designed kernels, CNNs learn filters that detect useful patterns, and combine convolutional layers with other components to build a general architecture for image tasks. We also briefly surveyed common extensions that adapt this basic design.</p><p>The goal of the notebook was to lay the groundwork for understanding and working with CNNs by explaining their central ideas and the role convolution plays in them. It is a starting point, rather than a complete treatment: detailed backpropagation through convolutional layers and practical CNN training examples were left for further study. With this foundation, you are better prepared to explore those topics and understand how CNNs are applied in practice.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("convolutional_neural_networks_basics.ipynb")</script></body></html>

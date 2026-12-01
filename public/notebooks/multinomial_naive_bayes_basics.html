@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Multinomial Naive Bayes Basics</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Multinomial Naive Bayes (Basics)</h2><p>Multinomial Naive Bayes (MNB) is a specialized variant of the Naive Bayes algorithm, primarily designed for classification tasks involving discrete data, such as text and document classification. It operates on the assumption that the features (e.g., words in a document) follow a multinomial distribution, making it particularly effective in contexts where data is represented as counts or frequencies. MNB calculates the probability of a given class based on the product of the conditional probabilities of its features, weighted by their frequencies in the data.</p><h2>Difference from General Naive Bayes</h2><p>The general Naive Bayes algorithm includes a family of classifiers that assume independence among features but differ in the probability distributions they use. For example, Gaussian Naive Bayes assumes features follow a normal distribution, making it suitable for continuous data. In contrast, Multinomial Naive Bayes assumes a multinomial distribution, explicitly designed for discrete data, such as word occurrences or categorical variables. This makes MNB particularly adept at tasks like spam detection, sentiment analysis, or topic classification, where data is often in the form of word counts or term frequencies. A critical distinction lies in how these algorithms handle data representation. While Gaussian Naive Bayes can handle continuous variables, MNB is optimized for integer or non-negative data, such as word counts. This optimization allows MNB to outperform other Naive Bayes variants in tasks where text data or categorical features are involved.</p><h2>Importance of Learning Multinomial Naive Bayes</h2><p>Understanding Multinomial Naive Bayes is crucial for anyone working in natural language processing (NLP) or text mining. It is a cornerstone algorithm for text classification problems, offering simplicity, efficiency, and effectiveness. For example, when dealing with large-scale datasets like emails, news articles, or customer reviews, MNB provides a computationally efficient method to build reliable models without extensive preprocessing or computational overhead. Moreover, learning MNB provides insights into probabilistic reasoning, feature independence assumptions, and how distributions can be tailored to specific data types. It often serves as a benchmark for evaluating more complex machine learning algorithms, helping practitioners assess the trade-offs between simplicity and performance. Understanding MNB also aids in comprehending fundamental NLP techniques like the bag-of-words and TF-IDF representations. By mastering MNB, learners gain a practical and theoretical foundation for tackling real-world problems in text analytics, paving the way for advanced exploration of machine learning models. Its simplicity, combined with its practical relevance, makes it a vital tool in the machine learning toolkit.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Multinomial Naive Bayes Basics</h1><h2>Multinomial Naive Bayes (Basics)</h2><p>Multinomial Naive Bayes (MNB) is a specialized variant of the Naive Bayes algorithm, primarily designed for classification tasks involving discrete data, such as text and document classification. It operates on the assumption that the features (e.g., words in a document) follow a multinomial distribution, making it particularly effective in contexts where data is represented as counts or frequencies. MNB calculates the probability of a given class based on the product of the conditional probabilities of its features, weighted by their frequencies in the data.</p><h2>Difference from General Naive Bayes</h2><p>The general Naive Bayes algorithm includes a family of classifiers that assume independence among features but differ in the probability distributions they use. For example, Gaussian Naive Bayes assumes features follow a normal distribution, making it suitable for continuous data. In contrast, Multinomial Naive Bayes assumes a multinomial distribution, explicitly designed for discrete data, such as word occurrences or categorical variables. This makes MNB particularly adept at tasks like spam detection, sentiment analysis, or topic classification, where data is often in the form of word counts or term frequencies. A critical distinction lies in how these algorithms handle data representation. While Gaussian Naive Bayes can handle continuous variables, MNB is optimized for integer or non-negative data, such as word counts. This optimization allows MNB to outperform other Naive Bayes variants in tasks where text data or categorical features are involved.</p><h2>Importance of Learning Multinomial Naive Bayes</h2><p>Understanding Multinomial Naive Bayes is crucial for anyone working in natural language processing (NLP) or text mining. It is a cornerstone algorithm for text classification problems, offering simplicity, efficiency, and effectiveness. For example, when dealing with large-scale datasets like emails, news articles, or customer reviews, MNB provides a computationally efficient method to build reliable models without extensive preprocessing or computational overhead. Moreover, learning MNB provides insights into probabilistic reasoning, feature independence assumptions, and how distributions can be tailored to specific data types. It often serves as a benchmark for evaluating more complex machine learning algorithms, helping practitioners assess the trade-offs between simplicity and performance. Understanding MNB also aids in comprehending fundamental NLP techniques like the bag-of-words and TF-IDF representations. By mastering MNB, learners gain a practical and theoretical foundation for tackling real-world problems in text analytics, paving the way for advanced exploration of machine learning models. Its simplicity, combined with its practical relevance, makes it a vital tool in the machine learning toolkit.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">from</span> src.utils.libimports.multinomialnb <span class="tk-kw">import</span> <span class="tk-op">*</span></code></pre></section>
 <hr>
@@ -782,5 +784,117 @@ df_tdm_unibitrigrams</code></pre><p class="cell-label">Output</p><iframe class="
 &lt;/div&gt;" title="Notebook rich output"></iframe></section>
 <p>With the same input parameter <code>ngram_range=(1,3)</code> as before, we again get 113 features representing all unigrams, bigrams, and trigrams. However, the feature values are now no longer integers representing the n-gram counts but real values representing the TF-IDF weights. Still, this feature matrix is a valid input for the <code>MultinomialNB</code> class of scikit-learn implementing the MNB classification algorithm.</p>
 <hr>
-<h2>Summary</h2><p>The Multinomial Naive Bayes (MNB) algorithm is a probabilistic machine learning model widely used for document classification tasks such as spam filtering, sentiment analysis, and topic classification. It belongs to the family of Naive Bayes algorithms and is particularly well-suited for text data because it assumes that features follow a multinomial distribution. In this context, the features are typically word frequencies or occurrences derived from the documents, making MNB a natural fit for bag-of-words or term-frequency representations. The algorithm operates on the Bayes' theorem, which calculates the posterior probability of a class given a document based on the prior probability of the class and the likelihood of the document under that class. The "naive" assumption in Naive Bayes is that all features (e.g., words) are conditionally independent of each other given the class label. While this assumption is often violated in real-world text data, the model still performs surprisingly well in many applications due to its simplicity and efficiency.</p><p>MNB computes the likelihood of a document belonging to a class by analyzing the frequency of words in the document and comparing it to the word distributions in the training data for each class. Specifically, it estimates the probability of each word occurring in each class using Maximum Likelihood Estimation (MLE) with additive smoothing (commonly Laplace smoothing) to handle words that may not appear in the training data. This ensures the algorithm can handle unseen words gracefully and avoids assigning zero probabilities.</p><p>One of the key advantages of Multinomial Naive Bayes is its computational efficiency, as it requires minimal resources to train and predict. It works well with high-dimensional data, such as text corpora, and scales effectively to large datasets. However, it assumes that all features contribute equally to the outcome, which can sometimes limit its performance when more complex patterns exist in the data. Additionally, MNB is sensitive to how the text is preprocessed (e.g., tokenization, stop-word removal, or n-gram representation) and typically works better with normalized features like term frequency-inverse document frequency (TF-IDF). In summary, Multinomial Naive Bayes is a robust, simple-to-implement algorithm for text classification that balances performance and computational efficiency. Its effectiveness in real-world applications, despite its simplicity, has made it a cornerstone of many NLP pipelines, especially in situations where interpretability and speed are critical.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>The Multinomial Naive Bayes (MNB) algorithm is a probabilistic machine learning model widely used for document classification tasks such as spam filtering, sentiment analysis, and topic classification. It belongs to the family of Naive Bayes algorithms and is particularly well-suited for text data because it assumes that features follow a multinomial distribution. In this context, the features are typically word frequencies or occurrences derived from the documents, making MNB a natural fit for bag-of-words or term-frequency representations. The algorithm operates on the Bayes' theorem, which calculates the posterior probability of a class given a document based on the prior probability of the class and the likelihood of the document under that class. The "naive" assumption in Naive Bayes is that all features (e.g., words) are conditionally independent of each other given the class label. While this assumption is often violated in real-world text data, the model still performs surprisingly well in many applications due to its simplicity and efficiency.</p><p>MNB computes the likelihood of a document belonging to a class by analyzing the frequency of words in the document and comparing it to the word distributions in the training data for each class. Specifically, it estimates the probability of each word occurring in each class using Maximum Likelihood Estimation (MLE) with additive smoothing (commonly Laplace smoothing) to handle words that may not appear in the training data. This ensures the algorithm can handle unseen words gracefully and avoids assigning zero probabilities.</p><p>One of the key advantages of Multinomial Naive Bayes is its computational efficiency, as it requires minimal resources to train and predict. It works well with high-dimensional data, such as text corpora, and scales effectively to large datasets. However, it assumes that all features contribute equally to the outcome, which can sometimes limit its performance when more complex patterns exist in the data. Additionally, MNB is sensitive to how the text is preprocessed (e.g., tokenization, stop-word removal, or n-gram representation) and typically works better with normalized features like term frequency-inverse document frequency (TF-IDF). In summary, Multinomial Naive Bayes is a robust, simple-to-implement algorithm for text classification that balances performance and computational efficiency. Its effectiveness in real-world applications, despite its simplicity, has made it a cornerstone of many NLP pipelines, especially in situations where interpretability and speed are critical.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("multinomial_naive_bayes_basics.ipynb")</script></body></html>

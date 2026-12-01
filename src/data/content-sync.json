@@ -1,0 +1,5 @@
+{
+  "repository": "chrisvdweth/selene-web",
+  "workflow": "sync-content.yml",
+  "branch": "master"
+}

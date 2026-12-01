@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Logistic Regression Basics</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Logistic Regression — Basics</h2><p>Logistic Regression is one of the foundational techniques in the field of machine learning and statistics, commonly used for solving classification problems. Unlike linear regression, which predicts a continuous value, Logistic Regression focuses on predicting discrete outcomes, such as binary classifications (e.g., yes/no, success/failure). The model is based on the logistic function, or sigmoid curve, which maps predicted values to probabilities between 0 and 1. These probabilities can then be used to assign class labels, making Logistic Regression an intuitive and effective choice for a wide range of applications.</p><p>One of the key reasons Logistic Regression is so popular is its simplicity and interpretability. It is straightforward to implement, computationally efficient, and provides meaningful coefficients that indicate the influence of each predictor on the outcome. This clarity makes it a go-to model for beginners in machine learning and for scenarios where understanding the model's behavior is critical, such as in healthcare, finance, and social sciences. Unlike more complex machine learning models like neural networks, Logistic Regression offers a clear and explainable decision boundary.</p><p>Logistic Regression is also incredibly versatile. It can handle binary classifications (e.g., determining whether an email is spam or not), multi-class classifications (e.g., identifying handwritten digits), and even ordered outcomes (ordinal Logistic Regression). Additionally, it can incorporate regularization techniques like L1 (Lasso) and L2 (Ridge) to prevent overfitting and enhance performance on large datasets. Its adaptability ensures that it remains relevant despite the rise of more complex models.</p><p>Another reason to learn Logistic Regression is its foundational role in understanding advanced machine learning techniques. Many algorithms, such as support vector machines and neural networks, build on concepts introduced in Logistic Regression, such as decision boundaries, probabilities, and optimization techniques like gradient descent. By mastering Logistic Regression, learners gain insights into these underlying principles, making it easier to grasp more complex models.</p><p>Finally, Logistic Regression's importance lies in its practical applications and real-world impact. From predicting customer churn in business to diagnosing diseases in medicine, Logistic Regression offers a reliable way to make data-driven decisions. Its ability to balance simplicity with power ensures it remains a cornerstone in the machine learning toolkit. Learning Logistic Regression equips individuals with the skills to tackle numerous classification problems while building a strong foundation for exploring the broader landscape of machine learning.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Logistic Regression Basics</h1><h2>Logistic Regression — Basics</h2><p>Logistic Regression is one of the foundational techniques in the field of machine learning and statistics, commonly used for solving classification problems. Unlike linear regression, which predicts a continuous value, Logistic Regression focuses on predicting discrete outcomes, such as binary classifications (e.g., yes/no, success/failure). The model is based on the logistic function, or sigmoid curve, which maps predicted values to probabilities between 0 and 1. These probabilities can then be used to assign class labels, making Logistic Regression an intuitive and effective choice for a wide range of applications.</p><p>One of the key reasons Logistic Regression is so popular is its simplicity and interpretability. It is straightforward to implement, computationally efficient, and provides meaningful coefficients that indicate the influence of each predictor on the outcome. This clarity makes it a go-to model for beginners in machine learning and for scenarios where understanding the model's behavior is critical, such as in healthcare, finance, and social sciences. Unlike more complex machine learning models like neural networks, Logistic Regression offers a clear and explainable decision boundary.</p><p>Logistic Regression is also incredibly versatile. It can handle binary classifications (e.g., determining whether an email is spam or not), multi-class classifications (e.g., identifying handwritten digits), and even ordered outcomes (ordinal Logistic Regression). Additionally, it can incorporate regularization techniques like L1 (Lasso) and L2 (Ridge) to prevent overfitting and enhance performance on large datasets. Its adaptability ensures that it remains relevant despite the rise of more complex models.</p><p>Another reason to learn Logistic Regression is its foundational role in understanding advanced machine learning techniques. Many algorithms, such as support vector machines and neural networks, build on concepts introduced in Logistic Regression, such as decision boundaries, probabilities, and optimization techniques like gradient descent. By mastering Logistic Regression, learners gain insights into these underlying principles, making it easier to grasp more complex models.</p><p>Finally, Logistic Regression's importance lies in its practical applications and real-world impact. From predicting customer churn in business to diagnosing diseases in medicine, Logistic Regression offers a reliable way to make data-driven decisions. Its ability to balance simplicity with power ensures it remains a cornerstone in the machine learning toolkit. Learning Logistic Regression equips individuals with the skills to tackle numerous classification problems while building a strong foundation for exploring the broader landscape of machine learning.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">from</span> src.utils.libimports.logreg <span class="tk-kw">import</span> <span class="tk-op">*</span>
 <span class="tk-kw">from</span> src.utils.data.files <span class="tk-kw">import</span> <span class="tk-op">*</span></code></pre></section>
@@ -922,5 +924,117 @@ features <span class="tk-op">=</span> [ (feature, weights[i], np.<span class="tk
 </pre></section>
 <p>The results show that the feature <code>concave_points1</code> (i.e., its value for a data sample) has the most effect on the model predictions. In contrast, <code>compactness1</code> has only a (limited) effect on the predictions.</p>
 <hr>
-<h2>Summary</h2><p>Logistic Regression is a statistical method used for modeling the probability of a binary or categorical outcome based on one or more predictor variables. Despite its name, it is not a regression technique in the traditional sense but rather a classification algorithm. Logistic Regression uses a Logistic function (or sigmoid curve) to map any real-valued input to a probability between 0 and 1, making it ideal for binary classification tasks like spam detection, medical diagnosis, and credit risk assessment.</p><p>The model estimates the relationship between the independent variables (features) and the dependent variable (outcome) using a set of coefficients. These coefficients are found by maximizing the likelihood of observing the given data, a process known as Maximum Likelihood Estimation (MLE). Logistic Regression can handle both linear relationships and, with feature engineering or extensions, non-linear relationships, making it versatile and applicable to various scenarios.</p><p>Learning Logistic Regression is important because it serves as a foundational tool in both statistics and machine learning. It is simple yet effective, offering interpretable results that help in understanding how different factors influence the predicted outcome. For example, the coefficients in Logistic Regression can reveal the relative importance of features in determining the outcome, which is especially valuable in fields like healthcare or social sciences, where interpretability is critical.</p><p>Moreover, Logistic Regression introduces key concepts like regularization, likelihood functions, and classification thresholds, which are fundamental to more advanced machine learning algorithms. It also demonstrates the importance of preprocessing techniques, such as standardization and feature scaling, which are common practices across many models. By learning Logistic Regression, practitioners gain a strong conceptual and practical foundation for tackling real-world classification problems and progressing to more sophisticated methods.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>Logistic Regression is a statistical method used for modeling the probability of a binary or categorical outcome based on one or more predictor variables. Despite its name, it is not a regression technique in the traditional sense but rather a classification algorithm. Logistic Regression uses a Logistic function (or sigmoid curve) to map any real-valued input to a probability between 0 and 1, making it ideal for binary classification tasks like spam detection, medical diagnosis, and credit risk assessment.</p><p>The model estimates the relationship between the independent variables (features) and the dependent variable (outcome) using a set of coefficients. These coefficients are found by maximizing the likelihood of observing the given data, a process known as Maximum Likelihood Estimation (MLE). Logistic Regression can handle both linear relationships and, with feature engineering or extensions, non-linear relationships, making it versatile and applicable to various scenarios.</p><p>Learning Logistic Regression is important because it serves as a foundational tool in both statistics and machine learning. It is simple yet effective, offering interpretable results that help in understanding how different factors influence the predicted outcome. For example, the coefficients in Logistic Regression can reveal the relative importance of features in determining the outcome, which is especially valuable in fields like healthcare or social sciences, where interpretability is critical.</p><p>Moreover, Logistic Regression introduces key concepts like regularization, likelihood functions, and classification thresholds, which are fundamental to more advanced machine learning algorithms. It also demonstrates the importance of preprocessing techniques, such as standardization and feature scaling, which are common practices across many models. By learning Logistic Regression, practitioners gain a strong conceptual and practical foundation for tackling real-world classification problems and progressing to more sophisticated methods.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("logistic_regression_basics.ipynb")</script></body></html>

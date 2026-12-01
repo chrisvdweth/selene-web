@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Machine Translation Transformers</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Machine Translation with Transformers</h2><p>In this notebook, we will build and train a machine translation model using the Transformer architecture <strong>entirely from scratch</strong>, using <strong>only PyTorch</strong> and Python's standard libraries. Rather than relying on high-level frameworks or pre-built models, we will implement each component step by step — from data preprocessing and tokenization, to positional encodings, multi-head attention, encoder–decoder blocks, and finally the training loop itself. This hands-on approach allows us to deeply understand how modern sequence-to-sequence neural models operate internally.</p><p>The goal of this notebook is <strong>not</strong> to develop a state-of-the-art machine translation system. Instead, the focus is on <strong>maximizing the learning experience</strong> by exposing every detail of the modeling and training process. For this reason, we intentionally work with a relatively simple dataset: pairs of image captions drawn from a multilingual captioning corpus. Although these captions are short and limited in vocabulary, they provide a clean and practical setting in which we can explore the mechanics of training a translation model without the heavy computational and engineering overhead of industrial-scale datasets.</p><p>By training the model on this small dataset, we will walk through all stages of the workflow: preparing batches, constructing masks, defining the loss function, computing gradients, and monitoring training progress. While the final model will not match the accuracy of large pretrained systems, the experience of constructing it piece by piece lays the foundation for understanding more advanced techniques and applying them confidently in real-world scenarios.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Machine Translation Transformers</h1><h2>Machine Translation with Transformers</h2><p>In this notebook, we will build and train a machine translation model using the Transformer architecture <strong>entirely from scratch</strong>, using <strong>only PyTorch</strong> and Python's standard libraries. Rather than relying on high-level frameworks or pre-built models, we will implement each component step by step — from data preprocessing and tokenization, to positional encodings, multi-head attention, encoder–decoder blocks, and finally the training loop itself. This hands-on approach allows us to deeply understand how modern sequence-to-sequence neural models operate internally.</p><p>The goal of this notebook is <strong>not</strong> to develop a state-of-the-art machine translation system. Instead, the focus is on <strong>maximizing the learning experience</strong> by exposing every detail of the modeling and training process. For this reason, we intentionally work with a relatively simple dataset: pairs of image captions drawn from a multilingual captioning corpus. Although these captions are short and limited in vocabulary, they provide a clean and practical setting in which we can explore the mechanics of training a translation model without the heavy computational and engineering overhead of industrial-scale datasets.</p><p>By training the model on this small dataset, we will walk through all stages of the workflow: preparing batches, constructing masks, defining the loss function, computing gradients, and monitoring training progress. While the final model will not match the accuracy of large pretrained systems, the experience of constructing it piece by piece lays the foundation for understanding more advanced techniques and applying them confidently in real-world scenarios.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
 <span class="tk-kw">import</span> pandas <span class="tk-kw">as</span> pd
@@ -583,5 +585,117 @@ losses <span class="tk-op">=</span> []
 <p><strong>Correct translation:</strong> <em>"A young boy is standing next to a sand sculpture of a pyramid"</em></p>
 <p>Chances are that the translations done by the model are not perfectly correct; although they should be overall pretty decent in most cases. We might be able to get much better results by tuning different hyperparameters including the model size (e.g., number of attention heads, number of encoder/decoder layers), the batch size, the learning rate, and other parameters. However, our goal is not to train the best possible model but cover and explain all core steps to train a Transformer-based machine learning model. Of course, you are very welcome to change different hyperparameters in the notebook and re-train the model to see the effects on the results.</p>
 <hr>
-<h2>Summary</h2><p>In this notebook, we built a complete machine translation model based on the Transformer architecture using only PyTorch and fundamental Python tools. Although our experiments focused specifically on translating short image captions, the methods demonstrated here generalize naturally to a wide range of <strong>sequence-to-sequence tasks</strong>. Any task that maps an input sequence to an output sequence (e.g., summarization, question answering, dialogue generation, code generation, and more) can leverage the same encoder and decoder structure. With only minor modifications to preprocessing and dataset design, the architecture and training process explored in this notebook can be adapted to many different applications.</p><p>It is important to recognize, however, that real-world machine translation systems rely on <strong>massive, highly diverse datasets</strong> containing millions of sentence pairs. Training such models introduces additional challenges: efficient data loading and preprocessing, distributed training across multiple GPUs, careful regularization, and extensive hyperparameter tuning. Practical systems also incorporate techniques like beam search, subword tokenization (e.g., BPE or SentencePiece), sophisticated scheduling strategies, and mixed-precision training for speed and memory efficiency.</p><p>In contrast, the goal of this notebook was not to replicate production-level performance, but to <strong>maximize clarity and learning</strong>. By working with a small dataset and simplified pipeline, we were able to trace every detail of the model's forward pass, observe how gradients flow during training, and understand how the encoder and decoder collaborate to generate meaningful translations. These foundational insights provide a strong basis for exploring more advanced architectures, scaling techniques, and real-world applications in the future.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>In this notebook, we built a complete machine translation model based on the Transformer architecture using only PyTorch and fundamental Python tools. Although our experiments focused specifically on translating short image captions, the methods demonstrated here generalize naturally to a wide range of <strong>sequence-to-sequence tasks</strong>. Any task that maps an input sequence to an output sequence (e.g., summarization, question answering, dialogue generation, code generation, and more) can leverage the same encoder and decoder structure. With only minor modifications to preprocessing and dataset design, the architecture and training process explored in this notebook can be adapted to many different applications.</p><p>It is important to recognize, however, that real-world machine translation systems rely on <strong>massive, highly diverse datasets</strong> containing millions of sentence pairs. Training such models introduces additional challenges: efficient data loading and preprocessing, distributed training across multiple GPUs, careful regularization, and extensive hyperparameter tuning. Practical systems also incorporate techniques like beam search, subword tokenization (e.g., BPE or SentencePiece), sophisticated scheduling strategies, and mixed-precision training for speed and memory efficiency.</p><p>In contrast, the goal of this notebook was not to replicate production-level performance, but to <strong>maximize clarity and learning</strong>. By working with a small dataset and simplified pipeline, we were able to trace every detail of the model's forward pass, observe how gradients flow during training, and understand how the encoder and decoder collaborate to generate meaningful translations. These foundational insights provide a strong basis for exploring more advanced architectures, scaling techniques, and real-world applications in the future.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("machine_translation_transformers.ipynb")</script></body></html>

@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Text Normalization Basics</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Text Normalization</h2><h2>Motivation</h2><p>Natural language is inherently expressive and exhibits significant variation due to its role as a primary medium for human communication. It allows individuals to convey not just factual information but also emotions, intentions, cultural nuances, and creativity. This expressiveness enables a rich diversity of expression, ranging from poetic language to technical jargon, informal slang, and structured academic writing. The same message can often be communicated in countless ways, influenced by context, culture, and personal style.</p><p>One main dimension of variation — the one that text normalization aims to address — arises from morphology and syntax. Morphological variation in text documents increases complexity for natural language processing (NLP) tasks because it introduces a high degree of word form variation that can make it difficult for machines to accurately understand and process language. Morphology refers to the structure and form of words, including how words are constructed from roots and affixes (such as prefixes, suffixes, and infixes). In languages with rich morphology, a single root word can take many different forms depending on tense, aspect, number, gender, case, and other grammatical features. The table below list some of the most common linguistic phenomena that results in morphological and syntactic variations.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Text Normalization Basics</h1><h2>Text Normalization</h2><h2>Motivation</h2><p>Natural language is inherently expressive and exhibits significant variation due to its role as a primary medium for human communication. It allows individuals to convey not just factual information but also emotions, intentions, cultural nuances, and creativity. This expressiveness enables a rich diversity of expression, ranging from poetic language to technical jargon, informal slang, and structured academic writing. The same message can often be communicated in countless ways, influenced by context, culture, and personal style.</p><p>One main dimension of variation — the one that text normalization aims to address — arises from morphology and syntax. Morphological variation in text documents increases complexity for natural language processing (NLP) tasks because it introduces a high degree of word form variation that can make it difficult for machines to accurately understand and process language. Morphology refers to the structure and form of words, including how words are constructed from roots and affixes (such as prefixes, suffixes, and infixes). In languages with rich morphology, a single root word can take many different forms depending on tense, aspect, number, gender, case, and other grammatical features. The table below list some of the most common linguistic phenomena that results in morphological and syntactic variations.</p>
 <div class="table-wrap"><table><thead><tr><th><strong>Linguistic Phenomenon</strong></th><th><strong>Description</strong></th><th><strong>Example Before Normalization</strong></th></tr></thead><tbody><tr><td><strong>Spelling Variations</strong></td><td>The same words may alternate spellings or regional differences.</td><td><em>"color/colour'</em></td></tr><tr><td><strong>Case Sensitivity</strong></td><td>.</td><td><em>"HELLO/hello"</em></td></tr><tr><td><strong>Inflected Forms</strong></td><td>Verbs may have different forms depending on the tense; nouns may have different forms in their singular and plural form.</td><td><em>"run/runs/ran/running"</em>, <em>"foot/feet"</em></td></tr><tr><td><strong>Contractions</strong></td><td>.</td><td><em>"I am / I'm"</em>, <em>"will no / won't"</em></td></tr><tr><td><strong>Stop Words</strong></td><td>Words may not contribute useful information to ....</td><td><em>"a/an"</em>, <em>"the"</em>, <em>"and"</em>, <em>"or"</em>, <em>"from"</em>, <em>"with"</em></td></tr><tr><td><strong>Punctuation</strong></td><td>Removes or standardizes punctuation that might interfere with tokenization or processing.</td><td></td></tr><tr><td><strong>Non-Standard Words</strong></td><td>A text may contain words that are not common dictionary words; particular in user-generated content on social media.</td><td><em>"u (you)"</em>, <em>"gr8 (great)"</em>, <em>"lol (laughing out loud)"</em></td></tr><tr><td><strong>Numerical Expressions</strong></td><td>The Number can be differently represented using digits and words.</td><td><em>"1000 / 1000.00 / 1,000 / 1k / one thousand"</em>,</td></tr><tr><td><strong>Compound Words</strong></td><td>Compounds may be spelled differently depending on conventions.</td><td>*"ice-cream / ice cream"*`</td></tr><tr><td><strong>Unicode Variants</strong></td><td>Characters to are visually similar maybe in fact be different Unicode characters.</td><td><code>ﬁ</code>, <code>fi</code> (ligature and standard)</td></tr><tr><td><strong>Diacritics and Accents</strong></td><td>The same word may be spelled with or without diacritical marks.</td><td><em>"café / cafe"</em></td></tr><tr><td><strong>Special Characters</strong></td><td>Removes or replaces characters like emojis, symbols, and hashtags.</td><td><em>"@Selene Hello 😊 #AI"</em></td></tr><tr><td><strong>Whitespace</strong></td><td>Removes unnecessary spaces or line breaks.</td><td><em>"Hello world!"</em></td></tr><tr><td><strong>Ambiguity in Abbreviations</strong></td><td>Expands or standardizes abbreviations for better comprehension.</td><td><em>"e.g."</em>, <em>"i.e."</em></td></tr></tbody></table></div>
 <p>These variations in text documents can complicate tasks like text classification, information retrieval, machine translation, and sentiment analysis since they introduce data sparsity issues, especially in languages with complex inflectional systems. A large corpus of text may contain many different forms of a single root word, making it difficult for machine learning models to capture the full range of forms. For example, a machine learning model trained on a corpus might encounter only a small subset of possible word forms, leading to problems when it needs to process unseen forms. If a model only encounters the word "run" during training, it may fail to understand the various forms such as "running," "ran," or "runner" in future documents.</p><p>The goal of text normalization is to reduce morphological and syntactic variations and convert documents into a canonical form. — that is, transforming raw, unstructured text into a standard, consistent representation that makes it easier for NLP systems to analyze and process. The goal is to reduce the complexity and variability inherent in natural language, simplifying the text to its most basic, meaningful components. This often means to remove different word forms, typographical errors, informal language, or inconsistencies that could confuse machine learning models or complicate analysis.</p>
 <h2>Preliminaries</h2><h2>Scope</h2><p>Text normalization is a crucial preprocessing step in NLP, but its implementation varies significantly depending on the specific task or application. For instance, in sentiment analysis, normalization might involve converting text to lowercase, removing punctuation, or expanding contractions to standardize inputs without altering the sentiment-bearing elements. In contrast, machine translation systems might require more nuanced normalization, such as handling diacritics or resolving locale-specific variations, to preserve linguistic accuracy and ensure correct translations.</p><p>The dependency on the application stems from the need to balance retaining meaningful information with simplifying the text for the model. In tasks like named entity recognition (NER), it may be essential to preserve case sensitivity and special characters that contribute to identifying entities. On the other hand, applications such as search engine optimization might focus on normalizing text for keyword matching by removing stop words or stemming words. This task-specific adaptability underscores the importance of tailoring normalization approaches to the objectives and constraints of the given NLP application.</p><p>As such, there is no single fixed series of normalization steps that need to be performed every time. In this notebook, we cover a wide range of the most common normalization steps and include some discussion for which use cases they are more suitable than others. Keep in mind, however, that the covered steps are not comprehensive. Many NLP tasks or applications might involve text that requires custom normalization (e.g., handling LaTeX math formulas, domain-specific vocabulary such as chemical compounds, or mixed-language content).</p><h2>Strings vs Token Lists</h2><p>Different normalization steps may be more easily applied before or after tokenization. For example, changing a text to all lowercase characters is equally straightforward when considering a text as a single string or as a list of tokens. Removing stopwords, numbers, or punctuation marks is generally easier when a text has already been tokenized — although doing so with a string is still very much possible. For the normalization steps covered in this notebook, we either look at both approaches or the more convenient one. Apart from showing the "manual" implementation of different normalization steps, we also show, if applicable, how they can be performed using common text processing libraries. In this notebook, we consider<a href="https://spacy.io/" rel="noopener noreferrer">spaCy</a> for those examples.</p>
@@ -613,5 +615,117 @@ beeerrrr
 </pre></section>
 <p>In the case of <em>"coooollll"</em> the algorithm first reduces the expressive lengthenings to <em>"cooll"</em>. Since this is not a proper word, it further reduced it the <em>"col"</em>. While this is a proper word, it is arguably not the correct one (which is most likely <em>"cool"</em>). In the case, of <em>"beeerrrr"</em>, both <em>"beerr"</em> after the first reduction step and <em>"ber"</em> after the second step are not valid words found in the vocabulary. There, the method falls back to returning the input token unchanged. In principle, many of such cases can be covered by improving the method <code>handle_expressive_lengthening()</code>. However, this would quickly increase its complexity, and in practice it is often not worth the effort. This includes the consideration that the more complex the method becomes, the more likely it will behave unexpectedly in other situations, including cases that work right now with the simple implementation.</p>
 <hr>
-<h2>Summary</h2><p>Text normalization is a vital preprocessing step in natural language processing (NLP) that involves transforming raw text into a standardized and consistent format. This process ensures compatibility and enhances the performance of NLP systems by addressing the inconsistencies, variations, and noise present in raw text. Such issues might include misspellings, abbreviations, slang, or irregular punctuation, all of which can hinder the accuracy and reliability of computational models.</p><p>The process typically begins with transforming text to lowercase to standardize its appearance, particularly in languages where case does not alter meaning. Another common step is removing unnecessary punctuation and special characters, which often do not contribute significantly to the semantic understanding of the text. Additionally, tokenization is employed to split the text into smaller units, such as words or sentences, which serve as the foundation for subsequent processing. Normalization often includes correcting misspellings or expanding contractions and abbreviations, such as converting <em>"u"</em> to <em>"you"</em> or <em>"can't"</em> to <em>"cannot"</em>. In some cases, words are reduced to their root forms through stemming or lemmatization, and uninformative words, like <em>"and"</em> or <em>"the"</em>, may be removed if they do not add value to the task.</p><p>Text normalization poses several challenges. Languages differ in their grammatical rules, syntax, and cultural nuances, making it essential to tailor normalization strategies for each language. Moreover, preserving context and meaning during normalization is difficult; for instance, indiscriminate removal of words or symbols might strip the text of valuable information, particularly in tasks like sentiment analysis. Social media and informal text add another layer of complexity, as they often include unconventional spellings, slang, and emojis. Named entities, such as names of people or brands, must often be retained in their original form, further complicating the process.</p><p>The exact approach to text normalization is highly dependent on the NLP task or application. For sentiment analysis, it is crucial to preserve elements like emojis, contractions, and slang, as these carry emotional nuance. In contrast, tasks like machine translation benefit from stricter uniformity in text, such as consistent casing and corrected spelling, to ensure accurate translations. Similarly, search engines rely on stemming or lemmatization to match user queries with indexed content effectively. Task-specific requirements emphasize the importance of tailoring normalization strategies. Over-normalizing can degrade performance in specialized applications; for instance, stemming might improve search retrieval but could impair readability in tasks like text summarization. A balanced and adaptive approach is essential to align text normalization with the specific goals of the NLP task, ensuring both computational efficiency and semantic fidelity. Ultimately, text normalization serves as a foundational step, bridging the gap between raw text data and sophisticated NLP analysis.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>Text normalization is a vital preprocessing step in natural language processing (NLP) that involves transforming raw text into a standardized and consistent format. This process ensures compatibility and enhances the performance of NLP systems by addressing the inconsistencies, variations, and noise present in raw text. Such issues might include misspellings, abbreviations, slang, or irregular punctuation, all of which can hinder the accuracy and reliability of computational models.</p><p>The process typically begins with transforming text to lowercase to standardize its appearance, particularly in languages where case does not alter meaning. Another common step is removing unnecessary punctuation and special characters, which often do not contribute significantly to the semantic understanding of the text. Additionally, tokenization is employed to split the text into smaller units, such as words or sentences, which serve as the foundation for subsequent processing. Normalization often includes correcting misspellings or expanding contractions and abbreviations, such as converting <em>"u"</em> to <em>"you"</em> or <em>"can't"</em> to <em>"cannot"</em>. In some cases, words are reduced to their root forms through stemming or lemmatization, and uninformative words, like <em>"and"</em> or <em>"the"</em>, may be removed if they do not add value to the task.</p><p>Text normalization poses several challenges. Languages differ in their grammatical rules, syntax, and cultural nuances, making it essential to tailor normalization strategies for each language. Moreover, preserving context and meaning during normalization is difficult; for instance, indiscriminate removal of words or symbols might strip the text of valuable information, particularly in tasks like sentiment analysis. Social media and informal text add another layer of complexity, as they often include unconventional spellings, slang, and emojis. Named entities, such as names of people or brands, must often be retained in their original form, further complicating the process.</p><p>The exact approach to text normalization is highly dependent on the NLP task or application. For sentiment analysis, it is crucial to preserve elements like emojis, contractions, and slang, as these carry emotional nuance. In contrast, tasks like machine translation benefit from stricter uniformity in text, such as consistent casing and corrected spelling, to ensure accurate translations. Similarly, search engines rely on stemming or lemmatization to match user queries with indexed content effectively. Task-specific requirements emphasize the importance of tailoring normalization strategies. Over-normalizing can degrade performance in specialized applications; for instance, stemming might improve search retrieval but could impair readability in tasks like text summarization. A balanced and adaptive approach is essential to align text normalization with the specific goals of the NLP task, ensuring both computational efficiency and semantic fidelity. Ultimately, text normalization serves as a foundational step, bridging the gap between raw text data and sophisticated NLP analysis.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("text_normalization_basics.ipynb")</script></body></html>

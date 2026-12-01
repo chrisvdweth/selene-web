@@ -1,0 +1,127 @@
+name: Sync content
+
+# Pulls the latest notebooks (GitHub chrisvdweth/selene) and the content Google Sheet,
+# re-renders the site data, runs every check, and then:
+#   - checks pass and something changed -> commits straight to master (Cloudflare Pages redeploys)
+#   - checks fail (or the push is refused) -> opens/updates a pull request instead and the run is marked failed
+#   - nothing changed -> does nothing
+# Triggers: the weekly schedule below, the "Run workflow" button in GitHub Actions, and the
+# "Sync now" button on the site's /admin page (which calls workflow_dispatch).
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://selene-web.pages.dev
+      # Optional repository variable (Settings > Secrets and variables > Actions > Variables).
+      # When empty, scripts/fetch-sheet.mjs uses "url" from src/data/sheet-source.json.
+      SELENE_SHEET_URL: ${{ vars.SELENE_SHEET_URL }}
+      CONTENT_PATHS: >-
+        public/notebooks
+        src/data/generated-topics.json
+        src/data/notebook-provenance.json
+        src/data/notebook-health.json
+        src/data/sheet-snapshot.json
+        src/data/sheet.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # A fetch or sheet-validation failure stops here: nothing is committed and the run shows red.
+      - name: Fetch notebooks and sheet
+        run: npm run content:sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Detect changes
+        id: changes
+        run: |
+          git add -A -- $CONTENT_PATHS
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No content changes."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat | tail -n 20
+          fi
+
+      - name: Run checks
+        id: checks
+        if: steps.changes.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          set -e
+          npm run validate:content
+          npm run test:links
+          npm run check
+          npm test
+          npm run build
+          npm run verify:release
+
+      - name: Commit to master (deploys the site)
+        id: push
+        if: steps.changes.outputs.changed == 'true' && steps.checks.outcome == 'success'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(jq -r .commit src/data/notebook-provenance.json)
+          hash=$(jq -r .contentHash src/data/sheet-snapshot.json)
+          git commit -m "chore(content): sync notebooks and sheet" \
+            -m "Notebooks: chrisvdweth/selene@${commit}" \
+            -m "Sheet: ${hash}" \
+            -m "Automated by the Sync content workflow (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). All checks passed."
+          # master may have moved while the checks ran; replay this commit on top of it.
+          if ! git pull --rebase --autostash origin master; then
+            git rebase --abort || true
+            echo "::warning::Could not rebase onto the latest master."
+            exit 1
+          fi
+          git push origin HEAD:master
+
+      - name: Open pull request instead (checks failed or push refused)
+        if: steps.changes.outputs.changed == 'true' && (steps.checks.outcome != 'success' || steps.push.outcome != 'success')
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/content-sync
+          base: master
+          delete-branch: true
+          title: "chore(content): sync notebooks and sheet (needs review)"
+          commit-message: "chore(content): sync notebooks and sheet"
+          body: |
+            The automated content sync could not publish directly to master.
+            Checks: **${{ steps.checks.outcome }}**. Direct push: **${{ steps.push.outcome || 'skipped' }}**.
+            See the run log for details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Fix the problem (in the Google Sheet, upstream notebooks, or this repository) and run the workflow again, or review and merge this PR.
+          add-paths: |
+            public/notebooks
+            src/data/generated-topics.json
+            src/data/notebook-provenance.json
+            src/data/notebook-health.json
+            src/data/sheet-snapshot.json
+            src/data/sheet.json
+
+      - name: Fail the run if the update was not published
+        if: steps.changes.outputs.changed == 'true' && (steps.checks.outcome != 'success' || steps.push.outcome != 'success')
+        run: |
+          echo "::error::Content was NOT published. Checks: ${{ steps.checks.outcome }}, push: ${{ steps.push.outcome }}. A pull request was opened instead."
+          exit 1

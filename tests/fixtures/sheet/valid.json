@@ -1,0 +1,26 @@
+{
+  "Notebooks": [
+    { "ID": "linear_regression_basics", "NAME": "  Linear Regression   (Basics) ", "TYPE": "" },
+    { "ID": "gradient_descent_basics", "NAME": "Gradient Descent (Basics)", "TYPE": "" },
+    { "ID": "neural_network_basics", "NAME": "Neural Networks (Basics)", "TYPE": "" }
+  ],
+  "Topics": [
+    { "ID": "machine_learning", "NAME": "Machine Learning", "TYPE": "" },
+    { "ID": "linear_regression", "NAME": "Linear Regression", "TYPE": "" },
+    { "ID": "gradient_descent", "NAME": "Gradient Descent", "TYPE": "" },
+    { "ID": "neural_networks", "NAME": "Neural Networks", "TYPE": "" }
+  ],
+  "TopicNotebooks": [
+    { "TOPIC": "neural_networks", "NOTEBOOK": "neural_network_basics", "POSITION": 0 },
+    { "TOPIC": "linear_regression", "NOTEBOOK": "linear_regression_basics", "POSITION": 0 },
+    { "TOPIC": "gradient_descent", "NOTEBOOK": "gradient_descent_basics", "POSITION": "0" }
+  ],
+  "TopicDependencies": [
+    { "SOURCE": "machine_learning", "TARGET": "neural_networks", "TYPE": "SUBTOPIC" },
+    { "SOURCE": "machine_learning", "TARGET": "linear_regression", "TYPE": "SUBTOPIC" },
+    { "SOURCE": "machine_learning", "TARGET": "gradient_descent", "TYPE": "SUBTOPIC" },
+    { "SOURCE": "linear_regression", "TARGET": "gradient_descent", "TYPE": "SUBTOPIC" },
+    { "SOURCE": "linear_regression", "TARGET": "neural_networks", "TYPE": "PREREQUISITE" },
+    { "SOURCE": "gradient_descent", "TARGET": "neural_networks", "TYPE": "PREREQUISITE" }
+  ]
+}

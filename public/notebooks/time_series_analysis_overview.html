@@ -80,9 +80,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Time Series Analysis Overview</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Time Series Analysis — An Overview</h2><p>Time series analysis is concerned with the study of data that are observed sequentially over time. Unlike cross-sectional data, where observations are typically assumed to be independent, time series often exhibit temporal dependencies, trends, seasonal effects, structural changes, and other dynamic patterns. Understanding these temporal relationships is essential for extracting meaningful information from data and for supporting informed decision-making across a wide range of domains.</p><p>Time series analysis plays a central role in numerous real-world applications. In healthcare, it is used to monitor patients' vital signs and detect early indicators of disease. In economics and finance, it supports the analysis of economic indicators, stock prices, and unemployment rates. In manufacturing and engineering, sensor measurements are continuously analyzed to detect faults and predict equipment failures, while in retail and energy systems, historical demand is used to optimize inventory management and resource planning. These diverse applications illustrate that time series analysis extends far beyond forecasting and encompasses tasks such as understanding historical behavior, monitoring evolving systems, and anticipating future developments.</p><p>This notebook provides a high-level overview of the field of time series analysis. It introduces common application areas involving temporal data, discusses the main types and characteristics of time series, and presents an overview of widely used methods and models for their analysis. Rather than focusing on implementation details or mathematical derivations, the notebook aims to develop an intuitive understanding of the concepts that underlie modern time series analysis.</p><p>The objective is not to provide an exhaustive treatment of every topic, but instead to establish a solid foundation for further study. By the end of this notebook, you should be familiar with the fundamental terminology, recognize common properties of time series data, understand the objectives of different analysis tasks, and gain an overview of the basic approaches that form the basis of more advanced time series methods.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Time Series Analysis Overview</h1><h2>Time Series Analysis — An Overview</h2><p>Time series analysis is concerned with the study of data that are observed sequentially over time. Unlike cross-sectional data, where observations are typically assumed to be independent, time series often exhibit temporal dependencies, trends, seasonal effects, structural changes, and other dynamic patterns. Understanding these temporal relationships is essential for extracting meaningful information from data and for supporting informed decision-making across a wide range of domains.</p><p>Time series analysis plays a central role in numerous real-world applications. In healthcare, it is used to monitor patients' vital signs and detect early indicators of disease. In economics and finance, it supports the analysis of economic indicators, stock prices, and unemployment rates. In manufacturing and engineering, sensor measurements are continuously analyzed to detect faults and predict equipment failures, while in retail and energy systems, historical demand is used to optimize inventory management and resource planning. These diverse applications illustrate that time series analysis extends far beyond forecasting and encompasses tasks such as understanding historical behavior, monitoring evolving systems, and anticipating future developments.</p><p>This notebook provides a high-level overview of the field of time series analysis. It introduces common application areas involving temporal data, discusses the main types and characteristics of time series, and presents an overview of widely used methods and models for their analysis. Rather than focusing on implementation details or mathematical derivations, the notebook aims to develop an intuitive understanding of the concepts that underlie modern time series analysis.</p><p>The objective is not to provide an exhaustive treatment of every topic, but instead to establish a solid foundation for further study. By the end of this notebook, you should be familiar with the fundamental terminology, recognize common properties of time series data, understand the objectives of different analysis tasks, and gain an overview of the basic approaches that form the basis of more advanced time series methods.</p>
 <h2>Setting up the Notebook</h2><p>This notebook does not contain any code, so there is no need to import any libraries.</p>
 <hr>
 <h2>Introduction</h2>
@@ -326,5 +328,117 @@ y =
 <div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Classical Statistical Models</th><th>State Space Models</th><th>Traditional Machine Learning</th><th>Deep Learning</th></tr></thead><tbody><tr><td><strong>Primary examples</strong></td><td>AR, MA, ARIMA, SARIMA, ETS</td><td>Local Level, DLM, STS, Kalman Filter</td><td>Linear Regression, Random Forest, XGBoost, SVR</td><td>MLP, LSTM, GRU, TCN, Transformer</td></tr><tr><td><strong>Designed for sequential data</strong></td><td>Yes</td><td>Yes</td><td>No</td><td>Mostly (except MLP)</td></tr><tr><td><strong>Input data</strong></td><td>Original time series</td><td>Original time series</td><td>Feature-engineered tabular data</td><td>Sequential windows (LSTM, TCN, Transformer) or engineered features (MLP)</td></tr><tr><td><strong>Feature engineering required</strong></td><td>No</td><td>No</td><td>Yes</td><td>Usually no (except MLP)</td></tr><tr><td><strong>Models temporal dependencies</strong></td><td>Directly through autoregressive and seasonal components</td><td>Through latent state evolution</td><td>Indirectly via engineered features</td><td>Directly through recurrent, convolutional, or attention mechanisms</td></tr><tr><td><strong>Handles nonlinear relationships</strong></td><td>Limited</td><td>Limited (linear models) to moderate (nonlinear extensions)</td><td>Yes</td><td>Yes</td></tr><tr><td><strong>Interpretability</strong></td><td>High</td><td>High</td><td>Moderate</td><td>Low</td></tr><tr><td><strong>Data requirements</strong></td><td>Small to moderate datasets</td><td>Small to moderate datasets</td><td>Moderate to large datasets</td><td>Large datasets</td></tr><tr><td><strong>Computational complexity</strong></td><td>Low</td><td>Low to moderate</td><td>Moderate</td><td>High</td></tr><tr><td><strong>Handles missing/noisy observations</strong></td><td>Limited</td><td>Excellent</td><td>Limited</td><td>Limited</td></tr><tr><td><strong>Supports online/recursive updating</strong></td><td>Limited</td><td>Excellent</td><td>Generally no</td><td>Possible but uncommon</td></tr><tr><td><strong>Typical application</strong></td><td>Forecasting stationary or seasonal series</td><td>Dynamic systems, filtering, forecasting</td><td>Tabular forecasting problems with engineered features</td><td>Complex, nonlinear, high-dimensional forecasting</td></tr></tbody></table></div>
 <p>Given the different assumptions and requirements, selecting an appropriate forecasting model requires first understanding the characteristics of the underlying time series, as different modeling approaches are suited to different temporal patterns and data properties. Important characteristics include the presence of trends, seasonality, autocorrelation, non-stationarity, missing values, noise, nonlinear relationships, structural changes, and the availability of external explanatory variables. For example, classical statistical models are well suited to stationary or seasonal series with linear dependencies, whereas machine learning and deep learning models are often preferred for complex nonlinear patterns or high-dimensional data.</p><p>In practice, the characteristics of a time series are typically identified through a combination of <strong>exploratory data analysis (EDA)</strong> and statistical diagnostics. This process commonly begins with visual inspection of the time series to identify trends, seasonal patterns, outliers, and structural breaks. Statistical techniques such as autocorrelation (ACF) and partial autocorrelation (PACF) plots are then used to assess temporal dependencies, while stationarity tests, such as the Augmented Dickey-Fuller (ADF) or KPSS test, help determine whether preprocessing steps such as differencing are required. Additional analyses may include decomposition into trend and seasonal components, distributional analysis, and the assessment of missing values or irregular sampling. Together, these exploratory and statistical analyses provide valuable insights into the data and guide the selection of an appropriate forecasting model and preprocessing strategy.</p>
 <hr>
-<h2>Summary</h2><p>In this notebook, we introduced the fundamental concepts of time series analysis and highlighted why temporal data play a central role in many scientific and industrial applications. We discussed how time series differ from conventional data by exhibiting temporal dependencies and explored the broad range of tasks they support, including understanding historical behavior, monitoring evolving systems, and predicting future outcomes.</p><p>We also examined the diverse characteristics of time series, including regular and irregular sampling, trends, seasonality, cycles, structural changes, regimes, additive and multiplicative behavior, and anomalies. Recognizing these properties is an important first step toward selecting appropriate analytical techniques and interpreting temporal data correctly. In addition, we provided an overview of commonly used methods and models for time series analysis, illustrating the variety of approaches available for different data characteristics and analytical objectives.</p><p>The purpose of this notebook was not to provide an exhaustive treatment of these topics, but rather to establish a conceptual foundation and common terminology. Many of the methods introduced here involve rich theoretical foundations, practical considerations, and specialized algorithms that extend well beyond the scope of an introductory overview.</p><p>This notebook should therefore be viewed as a starting point for further exploration of time series analysis. A solid understanding of the concepts and terminology presented here provides the basis for studying more advanced topics, including statistical time series models, state-space models, probabilistic forecasting, deep learning approaches, and domain-specific applications involving complex temporal data.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>In this notebook, we introduced the fundamental concepts of time series analysis and highlighted why temporal data play a central role in many scientific and industrial applications. We discussed how time series differ from conventional data by exhibiting temporal dependencies and explored the broad range of tasks they support, including understanding historical behavior, monitoring evolving systems, and predicting future outcomes.</p><p>We also examined the diverse characteristics of time series, including regular and irregular sampling, trends, seasonality, cycles, structural changes, regimes, additive and multiplicative behavior, and anomalies. Recognizing these properties is an important first step toward selecting appropriate analytical techniques and interpreting temporal data correctly. In addition, we provided an overview of commonly used methods and models for time series analysis, illustrating the variety of approaches available for different data characteristics and analytical objectives.</p><p>The purpose of this notebook was not to provide an exhaustive treatment of these topics, but rather to establish a conceptual foundation and common terminology. Many of the methods introduced here involve rich theoretical foundations, practical considerations, and specialized algorithms that extend well beyond the scope of an introductory overview.</p><p>This notebook should therefore be viewed as a starting point for further exploration of time series analysis. A solid understanding of the concepts and terminology presented here provides the basis for studying more advanced topics, including statistical time series models, state-space models, probabilistic forecasting, deep learning approaches, and domain-specific applications involving complex temporal data.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("time_series_analysis_overview.ipynb")</script></body></html>
