@@ -272,7 +272,7 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
         <button type="button" className="button-ghost" onClick={fit}>
           {focus ? "Fit to path" : "Fit to view"}
         </button>
-        <span className="data">{completed.size} completed on this device</span>
+        <span className="data">{completed.size} completed</span>
       </div>
 
       <svg
