@@ -30,6 +30,23 @@ const plain = (value) => decode(String(value).replace(/<[^>]*>/g, " ").replace(/
 const substantive = (value) => { const text = plain(value); return text.length > 40 && !/^(disclaimer|copyright|license|selene\b)/i.test(text) && !/\b(disclaimer|all rights reserved)\b/i.test(text); };
 const trim = (value, limit) => value.length <= limit ? value : `${value.slice(0, limit).replace(/\s+\S*$/, "").replace(/[\s,;:.!?-]+$/, "")}…`;
 const boilerplate = (value) => /^(disclaimer|copyright|licen[cs]e)\b/i.test(value) || /\b(all rights reserved|content generated with the assistance of ai)\b/i.test(value);
+/* Upstream notebooks open with the SELENE logo, either as a repo-relative
+   images/logo/selene-logo-*.png or as a raw.githubusercontent URL to it, so it
+   is matched by file name or by its "SELENE Logo" alt text. The site already
+   carries the brand, so the logo is dropped; every other image is kept. */
+const logoImage = /<img\b(?=[^>]*\b(?:src=["'][^"']*selene[-_]?logo|alt=["']\s*selene\s+logo\s*["']))[^>]*>/gi;
+const logoMarkdown = /!\[[^\]]*\]\([^)]*selene[-_]?logo[^)]*\)|!\[\s*selene\s+logo\s*\]\([^)]*\)/gi;
+const withoutLogo = (text) => text.replace(logoImage, "").replace(logoMarkdown, "");
+/* The AI-assistance disclaimer sits in the first cell of most notebooks (with
+   the logo) and in a closing cell of a few. Either way it is pulled out block by
+   block and set once at the end, so the page opens on the introduction. */
+const isDisclaimer = (block) => { const text = plain(block); return /^disclaimer\s*:/i.test(text) || /\bcontent generated with the assistance of ai\b/i.test(text); };
+function splitDisclaimer(text) {
+  const kept = [];
+  const moved = [];
+  for (const block of text.split(/\n{2,}/)) (isDisclaimer(block) ? moved : kept).push(block);
+  return { kept: kept.join("\n\n"), moved };
+}
 
 const faces = (await readFile("src/styles/fonts/fonts.css", "utf8")).replaceAll('url("./', 'url("/notebooks/fonts/');
 const katexCss = (await readFile("node_modules/katex/dist/katex.min.css", "utf8")).replaceAll("url(fonts/", "url(/notebooks/katex/fonts/");
@@ -59,7 +76,10 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
 `;
 /* Runs before first paint: a saved SELENE choice wins, otherwise the CSS
    prefers-color-scheme fallback applies. Embedded frames are themed by the
@@ -73,7 +93,121 @@ const outputResize = `addEventListener("message",function(event){
     if(frame.contentWindow===event.source){frame.style.height=Math.ceil(event.data.height)+2+"px";break}
   }
 });`;
-const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
+function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+}
+const page = (title, body, file) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main><script>(${resumeReading})(${JSON.stringify(file).replaceAll("<", "\\u003c")})</script></body></html>`;
 
 /* Transparent PNG/SVG artwork is drawn for a light page, so it always sits on a light bluish panel. */
 const media = (inner) => `<span class="media">${inner}</span>`;
@@ -194,19 +328,30 @@ const manifest = [];
 for (const file of fixtures) {
   const notebook = JSON.parse(await readFile(resolve(source, file), "utf8"));
   const cells = notebook.cells ?? [];
-  const first = cells.find((cell) => cell.cell_type === "markdown" && substantive(cellText(cell)));
+  const disclaimers = new Map();
+  const prose = cells.map((cell) => {
+    if (cell.cell_type !== "markdown") return null;
+    const { kept, moved } = splitDisclaimer(withoutLogo(cellText(cell)));
+    for (const block of moved) disclaimers.set(plain(block), block);
+    return kept;
+  });
+  const first = prose.find((text) => text !== null && substantive(text));
   const title = titleOf(file);
-  const intro = first ? trim(plain(cellText(first)), 220) : `A hands-on SELENE notebook about ${title.toLowerCase()}.`;
+  const intro = first ? trim(plain(first), 220) : `A hands-on SELENE notebook about ${title.toLowerCase()}.`;
   const name = file.toLowerCase();
   const category = /llm|token|word|text|language|transformer|attention|rag|pos|stemming/.test(name) ? "Language AI" : /neural|backprop|optimizer|dropout|rnn|mlp/.test(name) ? "Deep Learning" : "Foundations";
   const difficulty = /overview|basics|introduction/.test(name) ? "Beginner" : /implementation|from_scratch|advanced/.test(name) ? "Advanced" : "Intermediate";
-  const body = (await Promise.all(cells.map(async (cell) => {
-    if (cell.cell_type === "markdown") return markdown(cellText(cell));
+  const rendered = (await Promise.all(cells.map(async (cell, index) => {
+    if (cell.cell_type === "markdown") return markdown(prose[index]);
     if (cell.cell_type !== "code") return "";
     const outputs = (cell.outputs ?? []).map(outputHtml).join("");
+    if (!cellText(cell).trim() && !outputs) return "";
     return `<section class="cell code"><pre><code>${highlight(cellText(cell))}</code></pre>${outputs ? `<p class="cell-label">Output</p>${outputs}` : ""}</section>`;
-  }))).join("\n");
-  await writeFile(resolve(output, file.replace(".ipynb", ".html")), page(title, body).replace(/[ \t]+$/gm, ""));
+  }))).filter(Boolean).join("\n");
+  /* With the logo and disclaimer gone, a rule can be left at either edge. */
+  const body = rendered.replace(/^(\s*<hr>)+/, "").replace(/(<hr>\s*)+$/, "");
+  const endMatter = disclaimers.size ? `<footer class="end-matter">${await markdown([...disclaimers.values()].join("\n\n"))}</footer>` : "";
+  await writeFile(resolve(output, file.replace(".ipynb", ".html")), page(title, body + endMatter, file).replace(/[ \t]+$/gm, ""));
   manifest.push({ id: slugOf(file), title, category, subtopic: category === "Language AI" ? "Language systems" : category === "Deep Learning" ? "Neural systems" : "Machine learning", difficulty, intro, notebook: file, prerequisites: [] });
 }
 await writeFile("src/data/generated-topics.json", `${JSON.stringify(manifest, null, 2)}\n`);

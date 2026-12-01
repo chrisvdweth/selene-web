@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Numpy Basic Tutorial</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>NumPy — Basic Tutorial</h2><p>This notebook provides a <strong>basic tutorial on NumPy</strong>, one of the most essential libraries in the Python data science and machine learning ecosystem. NumPy (short for <em>Numerical Python</em>) provides powerful tools for working with numerical data, enabling efficient storage, manipulation, and computation on large arrays and matrices. Its performance and flexibility make it the foundation upon which many higher-level libraries such as Pandas, SciPy, and scikit-learn are built.</p><p>At its core, NumPy introduces the <strong><code>ndarray</code></strong> (n-dimensional array), a data structure that is both memory-efficient and fast. Unlike Python's built-in lists, NumPy arrays allow for <strong>vectorized operations</strong>, meaning that computations can be applied to entire arrays at once without writing explicit loops. This not only results in cleaner and more readable code but also achieves significant performance improvements due to optimized implementations in C and Fortran under the hood.</p><p>Learning NumPy is essential for anyone interested in data analysis, scientific computing, or machine learning. It provides the mathematical foundation for many algorithms and models, and understanding how to efficiently manipulate arrays is a skill that translates directly into better performance and cleaner implementations in applied projects. Even when working with more abstract or high-level frameworks, a solid grasp of NumPy concepts allows you to understand what happens behind the scenes.</p><p>Moreover, popular deep learning libraries such as <strong>PyTorch</strong> and <strong>TensorFlow</strong> adopt much of NumPy's naming conventions and array semantics. Functions like <code>reshape</code>, <code>sum</code>, or <code>transpose</code> behave very similarly in both NumPy and PyTorch, making the <strong>transition from NumPy to deep learning frameworks smooth and intuitive</strong>. For this reason, learning NumPy is not just about understanding one library but also about building a strong conceptual foundation for the entire Python scientific computing stack.</p><p>In this tutorial, we will explore the core features of NumPy, including array creation, indexing, slicing, reshaping, broadcasting, and basic mathematical operations. By the end, you will have a practical understanding of how to work efficiently with numerical data and be well-prepared to apply these concepts to more advanced libraries and real-world problems.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Numpy Basic Tutorial</h1><h2>NumPy — Basic Tutorial</h2><p>This notebook provides a <strong>basic tutorial on NumPy</strong>, one of the most essential libraries in the Python data science and machine learning ecosystem. NumPy (short for <em>Numerical Python</em>) provides powerful tools for working with numerical data, enabling efficient storage, manipulation, and computation on large arrays and matrices. Its performance and flexibility make it the foundation upon which many higher-level libraries such as Pandas, SciPy, and scikit-learn are built.</p><p>At its core, NumPy introduces the <strong><code>ndarray</code></strong> (n-dimensional array), a data structure that is both memory-efficient and fast. Unlike Python's built-in lists, NumPy arrays allow for <strong>vectorized operations</strong>, meaning that computations can be applied to entire arrays at once without writing explicit loops. This not only results in cleaner and more readable code but also achieves significant performance improvements due to optimized implementations in C and Fortran under the hood.</p><p>Learning NumPy is essential for anyone interested in data analysis, scientific computing, or machine learning. It provides the mathematical foundation for many algorithms and models, and understanding how to efficiently manipulate arrays is a skill that translates directly into better performance and cleaner implementations in applied projects. Even when working with more abstract or high-level frameworks, a solid grasp of NumPy concepts allows you to understand what happens behind the scenes.</p><p>Moreover, popular deep learning libraries such as <strong>PyTorch</strong> and <strong>TensorFlow</strong> adopt much of NumPy's naming conventions and array semantics. Functions like <code>reshape</code>, <code>sum</code>, or <code>transpose</code> behave very similarly in both NumPy and PyTorch, making the <strong>transition from NumPy to deep learning frameworks smooth and intuitive</strong>. For this reason, learning NumPy is not just about understanding one library but also about building a strong conceptual foundation for the entire Python scientific computing stack.</p><p>In this tutorial, we will explore the core features of NumPy, including array creation, indexing, slicing, reshaping, broadcasting, and basic mathematical operations. By the end, you will have a practical understanding of how to work efficiently with numerical data and be well-prepared to apply these concepts to more advanced libraries and real-world problems.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
 
@@ -1451,5 +1453,117 @@ D_standardized_sklearn <span class="tk-op">=</span> scaler.fit_transform(D)
  [ 0.989 -0.463  1.155 -0.699 -1.112]]
 </pre></section>
 <hr>
-<h2>Summary</h2><p>NumPy is a fundamental Python library for <strong>numerical computing</strong> that provides support for efficient manipulation of large arrays and matrices, along with a wide range of mathematical operations. At its core, NumPy introduces the <strong>ndarray</strong>, a high-performance multidimensional array object, which allows for fast, vectorized operations on large datasets. Unlike Python's native lists, NumPy arrays are <strong>memory-efficient</strong>, support <strong>element-wise arithmetic</strong>, and integrate seamlessly with low-level optimized code, making them ideal for computationally intensive tasks.</p><p>One of the key strengths of NumPy is its comprehensive set of <strong>array manipulation and mathematical functions</strong>, including element-wise operations, aggregate functions, and linear algebra routines. Its support for <strong>broadcasting</strong> allows arithmetic between arrays of different shapes without explicit loops, enabling concise and readable code. Additionally, NumPy's <code>arg*</code> methods, matrix operations, and random number generation utilities make it invaluable for <strong>data preprocessing, statistical analysis, and simulation</strong> tasks, which are common in data science and scientific computing.</p><p>Another major advantage of NumPy is its <strong>efficiency and speed</strong>. Because most operations are implemented in optimized C and Fortran code under the hood, array computations are often orders of magnitude faster than equivalent Python code using loops. This performance is crucial when working with large datasets, performing numerical simulations, or training machine learning models, where computational bottlenecks can otherwise slow down workflows significantly.</p><p>Being proficient in NumPy is particularly important for <strong>machine learning and deep learning</strong> because it forms the foundation for more advanced frameworks such as <strong>PyTorch</strong> and <strong>TensorFlow</strong>. These frameworks use concepts like multidimensional tensors, broadcasting, and vectorized operations that are directly inspired by NumPy. A solid understanding of NumPy not only helps in <strong>writing efficient code</strong> but also makes it easier to learn and understand the behavior of these libraries, enabling faster experimentation and model development.</p><p>In summary, NumPy is more than just a library for arrays, it is a <strong>cornerstone of modern data science and scientific computing</strong>. Its strengths in efficient array manipulation, fast mathematical operations, and support for linear algebra make it indispensable for tasks ranging from data analysis to machine learning. Mastering NumPy provides a strong foundation for working with other Python-based computational frameworks and is an essential skill for anyone pursuing careers in <strong>data science, machine learning, artificial intelligence, or scientific research</strong>.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>NumPy is a fundamental Python library for <strong>numerical computing</strong> that provides support for efficient manipulation of large arrays and matrices, along with a wide range of mathematical operations. At its core, NumPy introduces the <strong>ndarray</strong>, a high-performance multidimensional array object, which allows for fast, vectorized operations on large datasets. Unlike Python's native lists, NumPy arrays are <strong>memory-efficient</strong>, support <strong>element-wise arithmetic</strong>, and integrate seamlessly with low-level optimized code, making them ideal for computationally intensive tasks.</p><p>One of the key strengths of NumPy is its comprehensive set of <strong>array manipulation and mathematical functions</strong>, including element-wise operations, aggregate functions, and linear algebra routines. Its support for <strong>broadcasting</strong> allows arithmetic between arrays of different shapes without explicit loops, enabling concise and readable code. Additionally, NumPy's <code>arg*</code> methods, matrix operations, and random number generation utilities make it invaluable for <strong>data preprocessing, statistical analysis, and simulation</strong> tasks, which are common in data science and scientific computing.</p><p>Another major advantage of NumPy is its <strong>efficiency and speed</strong>. Because most operations are implemented in optimized C and Fortran code under the hood, array computations are often orders of magnitude faster than equivalent Python code using loops. This performance is crucial when working with large datasets, performing numerical simulations, or training machine learning models, where computational bottlenecks can otherwise slow down workflows significantly.</p><p>Being proficient in NumPy is particularly important for <strong>machine learning and deep learning</strong> because it forms the foundation for more advanced frameworks such as <strong>PyTorch</strong> and <strong>TensorFlow</strong>. These frameworks use concepts like multidimensional tensors, broadcasting, and vectorized operations that are directly inspired by NumPy. A solid understanding of NumPy not only helps in <strong>writing efficient code</strong> but also makes it easier to learn and understand the behavior of these libraries, enabling faster experimentation and model development.</p><p>In summary, NumPy is more than just a library for arrays, it is a <strong>cornerstone of modern data science and scientific computing</strong>. Its strengths in efficient array manipulation, fast mathematical operations, and support for linear algebra make it indispensable for tasks ranging from data analysis to machine learning. Mastering NumPy provides a strong foundation for working with other Python-based computational frameworks and is an essential skill for anyone pursuing careers in <strong>data science, machine learning, artificial intelligence, or scientific research</strong>.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("numpy_basic_tutorial.ipynb")</script></body></html>

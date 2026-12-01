@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Apriori Algorithm Arm</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Apriori Algorithm (Association Rule Mining)</h2><p>Association Rule Mining (ARM) is a fundamental data mining technique for discovering relationships among items that frequently occur together in transactional data. One of the most influential and widely used algorithms for this task is the <strong>Apriori algorithm</strong>, which introduced an efficient strategy for identifying frequent itemsets and generating association rules. Although many algorithms have since been proposed to improve performance under specific conditions, Apriori remains the standard algorithm for teaching the core principles of association rule mining because of its simplicity, interpretability, and historical significance.</p><p>The primary focus of the Apriori algorithm is the discovery of <strong>frequent itemsets</strong>, that is, sets of items whose occurrence frequency exceeds a user-defined minimum support threshold. This step is computationally the most expensive part of association rule mining because the number of possible itemsets grows exponentially with the number of distinct items. Apriori addresses this challenge by exploiting the <strong>Apriori property</strong>, which states that every subset of a frequent itemset must also be frequent. This property enables the algorithm to prune large portions of the search space, making the mining process significantly more efficient.</p><p>To provide a deeper understanding of how Apriori works, this notebook includes a <strong>from-scratch implementation</strong> of the algorithm using Python. Rather than relying on existing data mining libraries, each step of the algorithm (from candidate itemset generation and support counting to pruning based on minimum support) is implemented explicitly. This approach makes the underlying logic transparent and helps illustrate how the algorithm systematically reduces the search space while identifying frequent itemsets.</p><p>Understanding the Apriori algorithm is important because it introduces several fundamental concepts that extend far beyond association rule mining. The ideas of candidate generation, search space pruning, and exploiting monotonicity properties are widely used in data mining, machine learning, and combinatorial optimization. Moreover, learning how Apriori operates provides valuable insight into the computational challenges of pattern discovery and serves as a strong foundation for understanding more advanced frequent pattern mining algorithms, such as FP-Growth and ECLAT.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Apriori Algorithm Arm</h1><h2>Apriori Algorithm (Association Rule Mining)</h2><p>Association Rule Mining (ARM) is a fundamental data mining technique for discovering relationships among items that frequently occur together in transactional data. One of the most influential and widely used algorithms for this task is the <strong>Apriori algorithm</strong>, which introduced an efficient strategy for identifying frequent itemsets and generating association rules. Although many algorithms have since been proposed to improve performance under specific conditions, Apriori remains the standard algorithm for teaching the core principles of association rule mining because of its simplicity, interpretability, and historical significance.</p><p>The primary focus of the Apriori algorithm is the discovery of <strong>frequent itemsets</strong>, that is, sets of items whose occurrence frequency exceeds a user-defined minimum support threshold. This step is computationally the most expensive part of association rule mining because the number of possible itemsets grows exponentially with the number of distinct items. Apriori addresses this challenge by exploiting the <strong>Apriori property</strong>, which states that every subset of a frequent itemset must also be frequent. This property enables the algorithm to prune large portions of the search space, making the mining process significantly more efficient.</p><p>To provide a deeper understanding of how Apriori works, this notebook includes a <strong>from-scratch implementation</strong> of the algorithm using Python. Rather than relying on existing data mining libraries, each step of the algorithm (from candidate itemset generation and support counting to pruning based on minimum support) is implemented explicitly. This approach makes the underlying logic transparent and helps illustrate how the algorithm systematically reduces the search space while identifying frequent itemsets.</p><p>Understanding the Apriori algorithm is important because it introduces several fundamental concepts that extend far beyond association rule mining. The ideas of candidate generation, search space pruning, and exploiting monotonicity properties are widely used in data mining, machine learning, and combinatorial optimization. Moreover, learning how Apriori operates provides valuable insight into the computational challenges of pattern discovery and serves as a strong foundation for understanding more advanced frequent pattern mining algorithms, such as FP-Growth and ECLAT.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">from</span> src.utils.helpers.arm <span class="tk-kw">import</span> <span class="tk-op">*</span></code></pre></section>
 <p>To provide some example code using existing and mature implementations of the Apriori algorithm, also import the <code>efficient-apriori</code> library. This library is not crucial for the purpose of this notebook, only some example code will not work without it.</p>
@@ -481,5 +483,117 @@ Frequent 3-itemsets:
 <hr>
 <h2>Limitations &amp; Extensions</h2><p>As we already briefly mentioned at the beginning, the basic Apriori algorithm as covered in this notebook makes a serious of simplifying assumption, mainly (using a Market Basket Analysis use case as an example):</p><ul><li>The algorithm only consider the presence or absence of items in a transaction but not any potentially relevant attributes such as quantity (e.g., <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn></mrow><annotation encoding="application/x-tex">10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> vs. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn></mrow><annotation encoding="application/x-tex">100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> eggs) or price (e.g., cheap vs expensive items)</li><li>Transactions are sets of items with no order. However, in online settings, it is very easy and can be very useful to track in which order items have been placed into the cart.</li><li>Transactions are considered independent without consideration that multiple transactions may belong to the same customer</li><li>The algorithm cannot handle incremental updates; by default, any change to the transaction based requires to run the algorithm again from scratch.</li><li>The algorithm considers the database as a set of transactions without any additional attributes such as time to capture, e.g., seasonal patterns. However, this can partially be addressed by first filtering the transaction before passing a subset to the algorithm</li></ul><p>While these assumptions greatly simplify the mining process and enable the efficient exploitation of the anti-monotonicity property of support, they are often too restrictive for real-world applications. Consequently, numerous extensions have been developed to incorporate additional information, such as item quantities, item utilities (e.g., profit or value), temporal and sequential information, product hierarchies, user characteristics, and continuously evolving or distributed datasets.</p><p>Despite these extensions, the fundamental idea underlying Apriori remains highly influential. Many Apriori variants, as well as entirely new frequent pattern mining algorithms, continue to exploit anti-monotonicity or closely related pruning principles to reduce the combinatorial search space efficiently. Consequently, the Apriori algorithm studied in this notebook should not be viewed merely as a single algorithm, but rather as the conceptual foundation of an entire family of algorithms for frequent pattern and association rule mining. Understanding its underlying principles therefore provides the basis for understanding many of the more advanced methods used in modern data mining.</p>
 <hr>
-<h2>Summary</h2><p>This notebook introduced the <strong>Apriori algorithm</strong> for <strong>Association Rule Mining (ARM)</strong> using a simple running example to illustrate its key ideas. It began by introducing the fundamental measures of <strong>support</strong> and <strong>confidence</strong>, which quantify how frequently itemsets occur and how reliably one itemset implies another. A central observation was the <strong>anti-monotonicity property of support</strong>: if an itemset is infrequent, then all of its supersets must also be infrequent. This property forms the basis of Apriori's pruning strategy and makes efficient mining of large transaction databases possible.</p><p>Building on these concepts, the notebook motivated the decomposition of association rule mining into two separate tasks: <strong>frequent itemset generation</strong> and <strong>association rule generation</strong>. The first step identifies all itemsets whose support exceeds a user-defined minimum threshold, while the second derives association rules from these frequent itemsets that satisfy a minimum confidence threshold. Particular emphasis was placed on frequent itemset generation, as it constitutes the computationally most expensive part of the overall mining process and therefore determines the algorithm's efficiency.</p><p>The notebook then presented the Apriori algorithm in detail. It explained the level-wise generation of candidate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>-itemsets from frequent <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mtext> ⁣</mtext><mo>−</mo><mtext> ⁣</mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k\!-\!1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>-itemsets, the pruning of candidates using the Apriori property, and the repeated support counting required to identify frequent itemsets. Subsequently, the generation of association rules from the discovered frequent itemsets was discussed, including the computation of confidence and the pruning of rules that do not satisfy the confidence threshold. Finally, all components were brought together in a complete <strong>from-scratch implementation</strong> of the Apriori algorithm, demonstrating how the theoretical concepts translate into executable code.</p><p>Although more advanced algorithms, such as <strong>FP-Growth</strong> and <strong>ECLAT</strong>, often outperform Apriori on large datasets, Apriori remains one of the most influential algorithms in data mining. Its simple yet powerful use of anti-monotonicity provides valuable insight into how combinatorial search problems can be solved efficiently through systematic pruning. Moreover, many modern frequent pattern mining algorithms build upon the same fundamental principles introduced by Apriori. For this reason, understanding the Apriori algorithm is essential for developing a solid foundation in association rule mining and data mining more broadly.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>This notebook introduced the <strong>Apriori algorithm</strong> for <strong>Association Rule Mining (ARM)</strong> using a simple running example to illustrate its key ideas. It began by introducing the fundamental measures of <strong>support</strong> and <strong>confidence</strong>, which quantify how frequently itemsets occur and how reliably one itemset implies another. A central observation was the <strong>anti-monotonicity property of support</strong>: if an itemset is infrequent, then all of its supersets must also be infrequent. This property forms the basis of Apriori's pruning strategy and makes efficient mining of large transaction databases possible.</p><p>Building on these concepts, the notebook motivated the decomposition of association rule mining into two separate tasks: <strong>frequent itemset generation</strong> and <strong>association rule generation</strong>. The first step identifies all itemsets whose support exceeds a user-defined minimum threshold, while the second derives association rules from these frequent itemsets that satisfy a minimum confidence threshold. Particular emphasis was placed on frequent itemset generation, as it constitutes the computationally most expensive part of the overall mining process and therefore determines the algorithm's efficiency.</p><p>The notebook then presented the Apriori algorithm in detail. It explained the level-wise generation of candidate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>-itemsets from frequent <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mtext> ⁣</mtext><mo>−</mo><mtext> ⁣</mtext><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k\!-\!1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>-itemsets, the pruning of candidates using the Apriori property, and the repeated support counting required to identify frequent itemsets. Subsequently, the generation of association rules from the discovered frequent itemsets was discussed, including the computation of confidence and the pruning of rules that do not satisfy the confidence threshold. Finally, all components were brought together in a complete <strong>from-scratch implementation</strong> of the Apriori algorithm, demonstrating how the theoretical concepts translate into executable code.</p><p>Although more advanced algorithms, such as <strong>FP-Growth</strong> and <strong>ECLAT</strong>, often outperform Apriori on large datasets, Apriori remains one of the most influential algorithms in data mining. Its simple yet powerful use of anti-monotonicity provides valuable insight into how combinatorial search problems can be solved efficiently through systematic pruning. Moreover, many modern frequent pattern mining algorithms build upon the same fundamental principles introduced by Apriori. For this reason, understanding the Apriori algorithm is essential for developing a solid foundation in association rule mining and data mining more broadly.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("apriori_algorithm_arm.ipynb")</script></body></html>

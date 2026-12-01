@@ -439,6 +439,46 @@
    "ID": "tsa_moving_average_models_basics",
    "NAME": "Moving Average Models for Time Series Analysis",
    "TYPE": ""
+  },
+  {
+   "ID": "ai_agents_building_ai_agent_from_scratch",
+   "NAME": "Building an AI Agent from Scratch",
+   "TYPE": ""
+  },
+  {
+   "ID": "ai_agents_building_plan_react_agent_from_scratch",
+   "NAME": "Bulding a Plan-then-ReAct AI Agent from Scratch",
+   "TYPE": ""
+  },
+  {
+   "ID": "ai_agents_overview",
+   "NAME": "AI Agents — An Introduction",
+   "TYPE": ""
+  },
+  {
+   "ID": "bert_basics",
+   "NAME": "BERT — Basics",
+   "TYPE": ""
+  },
+  {
+   "ID": "bert_finetuning_classification",
+   "NAME": "Fine-Tuning BERT for Classification",
+   "TYPE": ""
+  },
+  {
+   "ID": "bert_finetuning_ner",
+   "NAME": "Fine-Tuning BERT for Named Entity Recognition",
+   "TYPE": ""
+  },
+  {
+   "ID": "bert_training_from_scratch",
+   "NAME": "Training BERT from Scratch",
+   "TYPE": ""
+  },
+  {
+   "ID": "sentence_bert_basics",
+   "NAME": "Sentence-BERT (SBERT) — Basics",
+   "TYPE": ""
   }
  ],
  "Topics": [
@@ -896,6 +936,26 @@
    "ID": "clustering_overview",
    "NAME": "Clustering",
    "TYPE": ""
+  },
+  {
+   "ID": "bert",
+   "NAME": "BERT",
+   "TYPE": ""
+  },
+  {
+   "ID": "sentence_bert",
+   "NAME": "Sentence-BERT (SBERT)",
+   "TYPE": ""
+  },
+  {
+   "ID": "ai_agents_overview",
+   "NAME": "AI Agents — An Introduction",
+   "TYPE": ""
+  },
+  {
+   "ID": "ai_agents_implementation",
+   "NAME": "AI Agents — Implementations",
+   "TYPE": ""
   }
  ],
  "TopicNotebooks": [
@@ -1333,6 +1393,46 @@
    "TOPIC": "association_rule_mining_overview",
    "NOTEBOOK": "association_rule_mining_overview",
    "POSITION": 0
+  },
+  {
+   "TOPIC": "bert",
+   "NOTEBOOK": "bert_basics",
+   "POSITION": 0
+  },
+  {
+   "TOPIC": "bert",
+   "NOTEBOOK": "bert_training_from_scratch",
+   "POSITION": 1
+  },
+  {
+   "TOPIC": "bert",
+   "NOTEBOOK": "bert_finetuning_classification",
+   "POSITION": 2
+  },
+  {
+   "TOPIC": "bert",
+   "NOTEBOOK": "bert_finetuning_ner",
+   "POSITION": 3
+  },
+  {
+   "TOPIC": "sentence_bert",
+   "NOTEBOOK": "sentence_bert_basics",
+   "POSITION": 4
+  },
+  {
+   "TOPIC": "ai_agents_overview",
+   "NOTEBOOK": "ai_agents_overview",
+   "POSITION": 0
+  },
+  {
+   "TOPIC": "ai_agents_implementation",
+   "NOTEBOOK": "ai_agents_building_ai_agent_from_scratch",
+   "POSITION": 0
+  },
+  {
+   "TOPIC": "ai_agents_implementation",
+   "NOTEBOOK": "ai_agents_building_plan_react_agent_from_scratch",
+   "POSITION": 1
   }
  ],
  "TopicDependencies": [
@@ -1859,6 +1959,26 @@
   {
    "SOURCE": "data_mining",
    "TARGET": "clustering_overview",
+   "TYPE": "SUBTOPIC"
+  },
+  {
+   "SOURCE": "language_models_transformers",
+   "TARGET": "bert",
+   "TYPE": "SUBTOPIC"
+  },
+  {
+   "SOURCE": "bert",
+   "TARGET": "sentence_bert",
+   "TYPE": "SUBTOPIC"
+  },
+  {
+   "SOURCE": "language_models_transformers",
+   "TARGET": "ai_agents_overview",
+   "TYPE": "SUBTOPIC"
+  },
+  {
+   "SOURCE": "ai_agents_overview",
+   "TARGET": "ai_agents_implementation",
    "TYPE": "SUBTOPIC"
   }
  ]

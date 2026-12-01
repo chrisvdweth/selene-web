@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Adagrad Optimizer</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>The AdaGrad Optimizer</h2><p>Training modern machine learning models often comes down to solving large-scale optimization problems, where we aim to minimize a loss function with respect to many parameters. The most fundamental approach to this is <strong>Gradient Descent</strong>, which iteratively updates parameters in the direction of the negative gradient. While simple and widely applicable, basic Gradient Descent uses a <em>single global learning rate</em> for all parameters and across all steps of training. This can be problematic, especially in high-dimensional settings or when the loss surface is ill-conditioned — some parameters may require large updates, while others need much smaller, more careful adjustments.</p><p>A key limitation of this uniform treatment is that Gradient Descent does not adapt to the <em>history</em> or <em>scale</em> of individual parameters. In practice, some parameters may consistently receive large gradients, causing unstable or oscillatory updates, while others may receive very small gradients and therefore learn extremely slowly. Ideally, we would like an optimization method that automatically adjusts the step size for each parameter based on how it behaves during training, rather than relying on a single manually tuned learning rate.</p><p>This is where <strong>AdaGrad (Adaptive Gradient Algorithm)</strong> comes in. AdaGrad modifies the standard update rule by scaling each parameter's learning rate according to the accumulated history of its past gradients. Parameters that have seen large or frequent gradients get smaller effective learning rates over time, while those with smaller or less frequent gradients retain relatively larger step sizes. This leads to a form of per-parameter adaptation that can be especially beneficial in settings with sparse features or highly uneven gradient distributions.</p><p>Although AdaGrad itself is not as commonly used in modern deep learning practice, it plays a crucial conceptual role in understanding more advanced optimizers such as RMSProp and Adam. In particular, AdaGrad's main limitation — its ever-decreasing learning rates due to the continual accumulation of squared gradients — motivates the development of methods that retain adaptive scaling while preventing the learning rate from shrinking too aggressively. Studying AdaGrad therefore provides valuable insight into the evolution of optimization algorithms and builds intuition for why later methods are designed the way they are.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Adagrad Optimizer</h1><h2>The AdaGrad Optimizer</h2><p>Training modern machine learning models often comes down to solving large-scale optimization problems, where we aim to minimize a loss function with respect to many parameters. The most fundamental approach to this is <strong>Gradient Descent</strong>, which iteratively updates parameters in the direction of the negative gradient. While simple and widely applicable, basic Gradient Descent uses a <em>single global learning rate</em> for all parameters and across all steps of training. This can be problematic, especially in high-dimensional settings or when the loss surface is ill-conditioned — some parameters may require large updates, while others need much smaller, more careful adjustments.</p><p>A key limitation of this uniform treatment is that Gradient Descent does not adapt to the <em>history</em> or <em>scale</em> of individual parameters. In practice, some parameters may consistently receive large gradients, causing unstable or oscillatory updates, while others may receive very small gradients and therefore learn extremely slowly. Ideally, we would like an optimization method that automatically adjusts the step size for each parameter based on how it behaves during training, rather than relying on a single manually tuned learning rate.</p><p>This is where <strong>AdaGrad (Adaptive Gradient Algorithm)</strong> comes in. AdaGrad modifies the standard update rule by scaling each parameter's learning rate according to the accumulated history of its past gradients. Parameters that have seen large or frequent gradients get smaller effective learning rates over time, while those with smaller or less frequent gradients retain relatively larger step sizes. This leads to a form of per-parameter adaptation that can be especially beneficial in settings with sparse features or highly uneven gradient distributions.</p><p>Although AdaGrad itself is not as commonly used in modern deep learning practice, it plays a crucial conceptual role in understanding more advanced optimizers such as RMSProp and Adam. In particular, AdaGrad's main limitation — its ever-decreasing learning rates due to the continual accumulation of squared gradients — motivates the development of methods that retain adaptive scaling while preventing the learning rate from shrinking too aggressively. Studying AdaGrad therefore provides valuable insight into the evolution of optimization algorithms and builds intuition for why later methods are designed the way they are.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
 
@@ -2980,5 +2982,117 @@ reportSize();
 <p>As the plot shows, AdaGrad transitions toward a heterogeneous update trend where each parameter follows its own unique trajectory — compared with the plot for Gradient Descent which exhibits update trend biased towards steep directions. Parameters associated with frequently occurring features experience an aggressive, early "braking" effect as their squared gradient sums grow rapidly, preventing them from dominating the optimization process. Meanwhile, parameters for rare features maintain a relatively higher effective learning rate for much longer. This results in an automated balancing act where the model "invests" more movement into the dimensions that have been least explored, leading to a more nuanced and efficient convergence on datasets with uneven feature distributions.</p>
 <h2>Discussion</h2><p>AdaGrad provides as simple but quite intuitive extension to the basic Gradient Descent algorithm by enabling parameter-specific learning rates based on the information about past gradients. In practice, this often comes with many benefits, more specifically: * <em>Handling Sparse Data:</em> In learning tasks where most features are zero most of the time (e.g., in NLP or recommender systems), AdaGrad ensures that rare features get a large enough update to be learned, while common features do not overwhelm the model. * <em>Reduced Manual Tuning:</em> Because AdaGrad scales the learning rate for each parameter automatically, we do not have to spend as much time tweaking the learning rate or designing complex decay schedules. * <em>Stability in steep landscapes:</em> By penalizing dimensions with large gradients, AdaGrad naturally prevents the "exploding gradient" problem and dampens oscillations in steep areas of the loss surface. * <em>Better convergence on convex problems:</em> For many convex optimization tasks, AdaGrad has theoretical guarantees for convergence that are superior to standard SGD.</p><p>The main <strong>downside of AdaGrad</strong> is that its effective learning rate <strong>monotonically decreases over time</strong>. This happens because it accumulates the sum of all past squared gradients, which continuously grows as training progresses. Since each parameter update is scaled by the inverse of this accumulated value, the step sizes become smaller and smaller, regardless of whether the optimizer is close to a minimum or still far away. In the early stages, this behavior can be beneficial, as it stabilizes learning and prevents overly large updates. However, over time the learning rates can shrink so much that parameter updates become negligibly small.</p><p>In practice, this leads to a major problem: <strong>training can stall prematurely</strong>. Even if the model has not yet reached a good solution, AdaGrad may stop making meaningful progress because its updates have become too tiny. This is particularly problematic in complex, non-convex optimization landscapes such as those encountered in deep learning, where continued exploration and adjustment are necessary throughout training. Additionally, because AdaGrad never "forgets" past gradients, even early noisy updates permanently reduce future learning rates, making it difficult for the optimizer to adapt if the optimization dynamics change over time.</p><p>To address this limitation, more advanced optimizers modify how gradient history is accumulated. <strong>RMSProp</strong> replaces the cumulative sum with an exponentially weighted moving average of squared gradients, allowing the optimizer to “forget” older information and maintain a more stable, non-vanishing learning rate. <strong>Adam</strong> builds on this idea by combining RMSProp-style adaptive scaling with momentum, enabling both smoother updates and continued progress throughout training. These methods retain AdaGrad's key insight — per-parameter adaptive learning rates, while avoiding the problem of ever-shrinking step sizes.</p>
 <hr>
-<h2>Summary</h2><p>In this notebook, we explored <strong>AdaGrad (Adaptive Gradient Algorithm)</strong> as an extension of basic Gradient Descent, motivated by the need to overcome the limitations of using a single global learning rate for all parameters. While standard Gradient Descent applies uniform updates regardless of a parameter's behavior, AdaGrad introduces a simple but powerful idea: adapt the learning rate individually for each parameter based on its past gradients. By accumulating the squared gradients over time, AdaGrad scales updates such that frequently updated parameters receive smaller steps, while infrequent ones retain relatively larger learning rates.</p><p>The core intuition behind AdaGrad is to incorporate <strong>historical gradient information</strong> into the optimization process. Instead of reacting only to the current gradient, AdaGrad builds a memory of past updates, effectively normalizing parameter updates according to how "active" each parameter has been. This leads to more stable and tailored updates, particularly in high-dimensional or sparse settings, where different parameters may require very different learning dynamics. As a result, AdaGrad often performs well without extensive manual tuning of the learning rate.</p><p>We also examined the main advantages of AdaGrad, including its ability to handle sparse data efficiently, its reduced sensitivity to the initial learning rate, and its simplicity of implementation. However, these benefits come with an important drawback: because AdaGrad continuously accumulates squared gradients, its effective learning rates <strong>shrink monotonically over time</strong>. This can cause updates to become vanishingly small, leading to premature convergence or stalled training, especially in complex, non-convex problems such as deep neural networks.</p><p>This key limitation motivates the development of more advanced optimizers such as RMSProp and Adam. These methods retain AdaGrad's central idea of adaptive, per-parameter learning rates but address its shortcomings by introducing mechanisms to <strong>limit or forget past gradient information</strong>, preventing the learning rate from decaying too aggressively. Understanding AdaGrad therefore provides an essential foundation for appreciating how modern optimization algorithms are designed and why they are more effective in practice.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>In this notebook, we explored <strong>AdaGrad (Adaptive Gradient Algorithm)</strong> as an extension of basic Gradient Descent, motivated by the need to overcome the limitations of using a single global learning rate for all parameters. While standard Gradient Descent applies uniform updates regardless of a parameter's behavior, AdaGrad introduces a simple but powerful idea: adapt the learning rate individually for each parameter based on its past gradients. By accumulating the squared gradients over time, AdaGrad scales updates such that frequently updated parameters receive smaller steps, while infrequent ones retain relatively larger learning rates.</p><p>The core intuition behind AdaGrad is to incorporate <strong>historical gradient information</strong> into the optimization process. Instead of reacting only to the current gradient, AdaGrad builds a memory of past updates, effectively normalizing parameter updates according to how "active" each parameter has been. This leads to more stable and tailored updates, particularly in high-dimensional or sparse settings, where different parameters may require very different learning dynamics. As a result, AdaGrad often performs well without extensive manual tuning of the learning rate.</p><p>We also examined the main advantages of AdaGrad, including its ability to handle sparse data efficiently, its reduced sensitivity to the initial learning rate, and its simplicity of implementation. However, these benefits come with an important drawback: because AdaGrad continuously accumulates squared gradients, its effective learning rates <strong>shrink monotonically over time</strong>. This can cause updates to become vanishingly small, leading to premature convergence or stalled training, especially in complex, non-convex problems such as deep neural networks.</p><p>This key limitation motivates the development of more advanced optimizers such as RMSProp and Adam. These methods retain AdaGrad's central idea of adaptive, per-parameter learning rates but address its shortcomings by introducing mechanisms to <strong>limit or forget past gradient information</strong>, preventing the learning rate from decaying too aggressively. Understanding AdaGrad therefore provides an essential foundation for appreciating how modern optimization algorithms are designed and why they are more effective in practice.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("adagrad_optimizer.ipynb")</script></body></html>

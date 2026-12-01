@@ -14,11 +14,12 @@
     "validate:content": "node scripts/validate-content.mjs",
     "test:links": "node scripts/check-links.mjs",
     "verify:release": "node scripts/verify-release.mjs",
-    "import:sheet": "node scripts/import-sheet.mjs",
-    "import:sheets": "node scripts/import-sheets-csv.mjs",
+    "import:sheet": "node scripts/fetch-sheet.mjs",
     "build": "npm run notebooks:verify && npm run notebooks:health && npm run validate:content && astro build",
     "check": "astro check && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sheet:fetch": "node scripts/fetch-sheet.mjs",
+    "content:sync": "npm run notebooks:sync && npm run sheet:fetch"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",

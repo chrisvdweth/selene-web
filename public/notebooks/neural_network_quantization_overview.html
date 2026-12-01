@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Neural Network Quantization Overview</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Quantization for Neural Networks — Overview</h2><p>Large Language Models (LLMs) contain millions or even billions of parameters, making their memory footprint a major challenge during deployment. Storing and processing all weights and intermediate activations using FP32 requires substantial memory bandwidth, storage, and computational resources. Quantization addresses this challenge by representing values with fewer bits, such as INT8 or INT4, thereby reducing memory consumption and potentially improving inference speed and energy efficiency.</p><p>This notebook first introduces the basic numerical representation formats used by neural networks. It examines <strong>fixed-point and floating-point representations</strong> and explains the tradeoff between numerical range and precision. Understanding these formats provides the foundation for understanding how high-precision values are mapped to lower-precision representations and why this mapping can introduce rounding and representation errors.</p><p>The notebook then presents the two main quantization strategies: <strong>symmetric and asymmetric quantization</strong>. Symmetric quantization uses a zero-centered range and offers simpler integer arithmetic, while asymmetric quantization introduces a zero-point to represent distributions that are shifted or skewed. Particular attention is given to extreme values and outliers, which can dominate the quantization range. The notebook therefore discusses clipping and calibration as techniques for balancing the preservation of outliers against the precision available for more common values.</p><p>Finally, the notebook provides a brief overview of how quantization is applied in practice, focusing primarily on <strong>Post-Training Quantization (PTQ)</strong> and <strong>Quantization-Aware Training (QAT)</strong>. PTQ quantizes an already trained model using representative calibration data, whereas QAT simulates quantization during training so that the model can adapt to its effects. All concepts are illustrated through hands-on examples implemented with PyTorch, helping connect the mathematical ideas to practical model deployment.</p><p>Learning about quantization is increasingly important for running LLMs efficiently at scale. A clear understanding of its numerical foundations, benefits, and limitations makes it easier to select suitable quantization strategies and deploy capable models within realistic memory, latency, and energy constraints.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Neural Network Quantization Overview</h1><h2>Quantization for Neural Networks — Overview</h2><p>Large Language Models (LLMs) contain millions or even billions of parameters, making their memory footprint a major challenge during deployment. Storing and processing all weights and intermediate activations using FP32 requires substantial memory bandwidth, storage, and computational resources. Quantization addresses this challenge by representing values with fewer bits, such as INT8 or INT4, thereby reducing memory consumption and potentially improving inference speed and energy efficiency.</p><p>This notebook first introduces the basic numerical representation formats used by neural networks. It examines <strong>fixed-point and floating-point representations</strong> and explains the tradeoff between numerical range and precision. Understanding these formats provides the foundation for understanding how high-precision values are mapped to lower-precision representations and why this mapping can introduce rounding and representation errors.</p><p>The notebook then presents the two main quantization strategies: <strong>symmetric and asymmetric quantization</strong>. Symmetric quantization uses a zero-centered range and offers simpler integer arithmetic, while asymmetric quantization introduces a zero-point to represent distributions that are shifted or skewed. Particular attention is given to extreme values and outliers, which can dominate the quantization range. The notebook therefore discusses clipping and calibration as techniques for balancing the preservation of outliers against the precision available for more common values.</p><p>Finally, the notebook provides a brief overview of how quantization is applied in practice, focusing primarily on <strong>Post-Training Quantization (PTQ)</strong> and <strong>Quantization-Aware Training (QAT)</strong>. PTQ quantizes an already trained model using representative calibration data, whereas QAT simulates quantization during training so that the model can adapt to its effects. All concepts are illustrated through hands-on examples implemented with PyTorch, helping connect the mathematical ideas to practical model deployment.</p><p>Learning about quantization is increasingly important for running LLMs efficiently at scale. A clear understanding of its numerical foundations, benefits, and limitations makes it easier to select suitable quantization strategies and deploy capable models within realistic memory, latency, and energy constraints.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
 <span class="tk-kw">import</span> torch
@@ -419,5 +421,117 @@ Quantization error (elementwise, percentage):
 <p><span class="media"><img src="/notebooks/assets/7bb3d8f2dbce7e32622bc0325724778cfd9c0f1b88453a547320036bf2d2f137.png" alt="" loading="lazy"></span></p>
 <p>Mixed precision training has been shown to significantly improve training performance for large models, including large language models (LLMs), by reducing memory usage and increasing computational throughput. By performing most operations in FP16 while maintaining critical values like weight updates in FP32, it enables faster training on modern hardware — particularly GPUs with specialized support for half-precision arithmetic. Despite the reduced precision, mixed precision training achieves <strong>comparable accuracy</strong> to full FP32 training in practice. Techniques like loss scaling help preserve numerical stability, ensuring that model quality is not compromised. As a result, mixed precision has become a standard approach for efficiently training state-of-the-art neural networks at scale.</p>
 <hr>
-<h2>Summary</h2><p>Quantization provides a practical way to reduce the memory footprint and computational requirements of neural networks by representing weights and activations with fewer bits. This is especially important for deploying large language models, where storing and processing billions of high-precision values can become prohibitively expensive. The notebook introduced the numerical foundations of fixed-point and floating-point representations and explained how these formats influence range and precision.</p><p>Although the basic idea of quantization is relatively straightforward, applying it successfully in practice presents a wide range of challenges. The choice between symmetric and asymmetric quantization affects both numerical accuracy and computational efficiency. Extreme values and outliers can dominate the quantization range, while clipping and rounding can remove or distort important information. Calibration is therefore essential for estimating suitable ranges and minimizing the resulting quantization error.</p><p>The notebook also examined the main approaches used in practice: Post-Training Quantization and Quantization-Aware Training. PTQ is relatively simple to apply but may degrade model quality when calibration data is not representative. QAT generally preserves accuracy more effectively by allowing the model to adapt to simulated quantization effects, but it makes training more complex. Through hands-on PyTorch examples, the notebook demonstrated why quantization is more than simply converting FP32 values to integers.</p><p>A solid understanding of these concepts is essential for deploying LLMs efficiently and reliably. Effective quantization requires balancing memory savings, inference performance, numerical precision, hardware support, and model accuracy; particularly when models must operate at large scale or on resource-constrained devices.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>Quantization provides a practical way to reduce the memory footprint and computational requirements of neural networks by representing weights and activations with fewer bits. This is especially important for deploying large language models, where storing and processing billions of high-precision values can become prohibitively expensive. The notebook introduced the numerical foundations of fixed-point and floating-point representations and explained how these formats influence range and precision.</p><p>Although the basic idea of quantization is relatively straightforward, applying it successfully in practice presents a wide range of challenges. The choice between symmetric and asymmetric quantization affects both numerical accuracy and computational efficiency. Extreme values and outliers can dominate the quantization range, while clipping and rounding can remove or distort important information. Calibration is therefore essential for estimating suitable ranges and minimizing the resulting quantization error.</p><p>The notebook also examined the main approaches used in practice: Post-Training Quantization and Quantization-Aware Training. PTQ is relatively simple to apply but may degrade model quality when calibration data is not representative. QAT generally preserves accuracy more effectively by allowing the model to adapt to simulated quantization effects, but it makes training more complex. Through hands-on PyTorch examples, the notebook demonstrated why quantization is more than simply converting FP32 values to integers.</p><p>A solid understanding of these concepts is essential for deploying LLMs efficiently and reliably. Effective quantization requires balancing memory savings, inference performance, numerical precision, hardware support, and model accuracy; particularly when models must operate at large scale or on resource-constrained devices.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("neural_network_quantization_overview.ipynb")</script></body></html>

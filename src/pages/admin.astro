@@ -4,9 +4,14 @@ import csv from "../data/prerequisites.csv?raw";
 import learningPaths from "../data/learning-paths.json?raw";
 import health from "../data/notebook-health.json";
 import { EDGE_COUNT, topics } from "../lib/topics";
+import provenance from "../data/notebook-provenance.json";
+import sheet from "../data/sheet-snapshot.json";
+import syncConfig from "../data/content-sync.json";
 
 const rowCount = csv.trim().split(/\r?\n/).length - 1;
 const missingAssets = (health.assets?.missing ?? []) as Array<{ asset: string; detail: string }>;
+const runsUrl = `https://github.com/${syncConfig.repository}/actions/workflows/${syncConfig.workflow}`;
+const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 ---
 
 <BaseLayout title="Admin · SELENE" description="Review source health and export SELENE learning-path specifications.">
@@ -15,6 +20,43 @@ const missingAssets = (health.assets?.missing ?? []) as Array<{ asset: string; d
     <p class="lead">
       Review the checked source snapshot and export edited specifications for review and publication.
     </p>
+  </section>
+
+  <section class="editor" aria-labelledby="sync-heading">
+    <div>
+      <h2 id="sync-heading">Content sync</h2>
+      <p class="field-hint">What this deployment was built from. A sync pulls the latest notebooks and the Google Sheet, runs every check, and redeploys the site if anything changed.</p>
+      <div class="readout">
+        <div><b><a href={`https://github.com/${provenance.repository}/tree/${provenance.commit}/notebooks`}>{provenance.commit.slice(0, 7)}</a></b><span>notebook commit ({provenance.entries.length} notebooks)</span></div>
+        <div><b>{sheetFetched}</b><span>sheet version first fetched</span></div>
+        <div><b title={sheet.contentHash}>{sheet.contentHash.slice(7, 19)}</b><span>sheet content hash</span></div>
+        <div><b>{sheet.counts.topics}</b><span>sheet topics</span></div>
+        <div><b>{sheet.counts.notebooks}</b><span>sheet notebooks</span></div>
+        <div><b>{sheet.warnings.length}</b><span>sheet warnings</span></div>
+      </div>
+      {sheet.warnings.length > 0 && (
+        <details>
+          <summary class="field-hint">Show sheet warnings (valid, but worth fixing in the sheet)</summary>
+          <ul>{sheet.warnings.map((warning) => <li class="field-hint">{warning}</li>)}</ul>
+        </details>
+      )}
+      <div class="actions">
+        <button class="button-primary" id="sync-now" type="button">Sync now</button>
+        <a class="button-ghost" href={runsUrl} target="_blank" rel="noopener">Sync history on GitHub</a>
+        <p class="editor-status" id="sync-status" role="status"></p>
+      </div>
+      <p class="field-hint" id="sync-latest"></p>
+    </div>
+
+    <aside class="editor-notes" aria-labelledby="sync-notes-heading">
+      <p class="rule-label" id="sync-notes-heading">After you press Sync now</p>
+      <ol>
+        <li>GitHub fetches and checks the content (about 5 to 10 minutes).</li>
+        <li>If every check passes and something changed, it publishes to <code>master</code> and Cloudflare Pages redeploys (a few more minutes).</li>
+        <li>If a check fails, nothing is published. A pull request is opened and the run shows as failed on GitHub.</li>
+      </ol>
+      <p class="field-hint">The figures on the left update once the new deployment is live. The topic map still reads <code>prerequisites.csv</code>; the sheet snapshot is recorded for review until the map switches to it.</p>
+    </aside>
   </section>
 
   <section class="editor" aria-labelledby="health-heading">
@@ -79,6 +121,42 @@ const missingAssets = (health.assets?.missing ?? []) as Array<{ asset: string; d
 
   <script is:inline>
     (() => {
+      const syncButton = document.querySelector("#sync-now");
+      const syncStatus = document.querySelector("#sync-status");
+      const syncLatest = document.querySelector("#sync-latest");
+      const describeRun = (run) => {
+        if (!run) return "No sync has run yet.";
+        const when = new Date(run.createdAt).toLocaleString();
+        const result = run.status === "completed" ? run.conclusion : run.status.replace("_", " ");
+        return `Latest sync: ${result} (started ${when}).`;
+      };
+      const refreshLatest = async () => {
+        try {
+          const response = await fetch("/admin/sync", { credentials: "same-origin", headers: { Accept: "application/json" } });
+          const body = await response.json();
+          syncLatest.textContent = body.ok ? describeRun(body.latestRun) : body.error;
+          return body;
+        } catch {
+          syncLatest.textContent = "Sync status is unavailable here (Pages Functions are not running).";
+          return null;
+        }
+      };
+      refreshLatest();
+      syncButton?.addEventListener("click", async () => {
+        syncButton.disabled = true;
+        syncStatus.textContent = "Starting sync...";
+        try {
+          const response = await fetch("/admin/sync", { method: "POST", credentials: "same-origin", headers: { "X-Selene-Admin": "sync", Accept: "application/json" } });
+          const body = await response.json();
+          syncStatus.textContent = body.ok ? body.message : body.error;
+          if (body.ok) setTimeout(refreshLatest, 8000);
+        } catch {
+          syncStatus.textContent = "Could not start the sync. Use the Sync history link to run it from GitHub.";
+        } finally {
+          setTimeout(() => { syncButton.disabled = false; }, 15000);
+        }
+      });
+
       const field = document.querySelector("#csv");
       const status = document.querySelector("#editor-status");
 
