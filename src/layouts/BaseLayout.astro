@@ -94,30 +94,11 @@ const routes = [
           root.classList.toggle("dark", dark);
           themeButton?.setAttribute("aria-pressed", String(dark));
           themeButton?.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
-          /* The rendered notebook is a same-origin document of its own. It
-             follows the system scheme by itself; this hands it the override so
-             the dossier never frames a white sheet on a dark page. */
-          document.querySelectorAll("iframe.notebook-frame").forEach((frame) => {
-            try {
-              const inner = frame.contentDocument?.documentElement;
-              if (inner) inner.dataset.theme = dark ? "dark" : "light";
-            } catch {}
-            frame.dataset.theme = dark ? "dark" : "light";
-          });
+
         };
 
         const stored = localStorage.getItem("selene-theme");
         applyTheme(stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches));
-
-        /* The frame is lazy, so it can arrive after the theme was settled. */
-        document.querySelectorAll("iframe.notebook-frame").forEach((frame) => {
-          frame.addEventListener("load", () => {
-            try {
-              const inner = frame.contentDocument?.documentElement;
-              if (inner) inner.dataset.theme = root.classList.contains("dark") ? "dark" : "light";
-            } catch {}
-          });
-        });
 
         themeButton?.addEventListener("click", () => {
           const dark = !root.classList.contains("dark");

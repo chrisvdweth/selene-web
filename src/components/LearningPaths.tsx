@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import SelectControl from "./SelectControl";
 import CompletionMark from "./CompletionMark";
 import { ArrowIcon } from "./Icon";
 import paths from "../data/learning-paths.json";
 import { byId } from "../lib/topics";
 import { completedTopics, deviceId } from "../lib/device-progress";
-import { firstUnfinished, pathLessons, pathNotebookUrl } from "../lib/learning-paths";
+import { firstUnfinished, pathLessons, pathTopicUrl } from "../lib/learning-paths";
 
 const SELECTION_KEY = "selene-home-path";
 
@@ -15,6 +16,18 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
 
   const [activePath, setActivePath] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const chosenWithControl = useRef(false);
+
+  const choosePath = (id: string) => {
+    const path = paths.find((item) => item.id === id);
+    if (!path || id === activePath) return;
+    chosenWithControl.current = true;
+    setActivePath(id);
+    setAnnouncement(`${path.title} selected. Stages, lessons, and progress updated.`);
+    try { sessionStorage.setItem(SELECTION_KEY, id); }
+    catch { /* Path selection still works without session storage. */ }
+  };
 
   useEffect(() => {
     if (switcher) {
@@ -55,6 +68,10 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
   }, [switcher]);
 
   useEffect(() => {
+    if (chosenWithControl.current) {
+      chosenWithControl.current = false;
+      return;
+    }
     if (!switcher || !ready || !activePath || window.location.hash !== `#${activePath}`) return;
     // Reposition after hydration reveals the requested path and settles its layout.
     const frame = requestAnimationFrame(() => document.getElementById(activePath)?.scrollIntoView({ block: "start" }));
@@ -72,6 +89,15 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
   return (
     <div className={switcher && ready ? "path-switcher" : "path-list"}>
       {switcher && ready && <aside className="path-sidebar" aria-label="Choose a learner path">
+        <label className="path-mobile-selector">
+          <span>Choose a learning path</span>
+          <span className="select">
+            <SelectControl label="Choose a learning path" value={activePath ?? ""}
+              onChange={(event) => choosePath(event.target.value)} aria-controls={activePath ?? "path-empty"}
+              placeholder="Select a learning path" options={paths.map((path) => ({ value: path.id, label: path.title }))} />
+          </span>
+        </label>
+        <span className="sr-only" role="status">{announcement}</span>
         <div className="path-sidebar-heading"><h2>Learner paths</h2><span className="data">{paths.length}</span></div>
         <div className="path-index">
           {paths.map((path) => {
@@ -79,20 +105,16 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
             return <button type="button" key={path.id}
               aria-pressed={activePath === path.id}
               aria-controls={path.id}
-              onClick={() => {
-                setActivePath(path.id);
-                try { sessionStorage.setItem(SELECTION_KEY, path.id); }
-                catch { /* Path selection still works without session storage. */ }
-              }}>
+              onClick={() => choosePath(path.id)}>
               <strong>{path.title}</strong>
               <span className="data">{state.completed} / {state.lessons.length} complete</span>
             </button>;
           })}
         </div>
       </aside>}
-      {switcher && ready && !activePath && <section className="learning-path path-empty" aria-labelledby="path-empty-heading">
+      {switcher && ready && !activePath && <section className="learning-path path-empty" id="path-empty" aria-labelledby="path-empty-heading">
         <h2 id="path-empty-heading">Select a learner path to explore</h2>
-        <p>Choose a path from the list to see its stages, lessons, and your progress.</p>
+        <p>Choose a path to see its stages, lessons, and your progress.</p>
       </section>}
       {paths.map((path) => {
         const state = progress.get(path.id)!;
@@ -109,7 +131,7 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
               <p className="data" aria-label={`${state.completed} of ${state.lessons.length} notebooks complete`}>
                 {state.completed} / {state.lessons.length} complete
               </p>
-              {ready && destination && <a className={resumeId ? "button-primary button-hero" : "button-ghost"} href={pathNotebookUrl(destination, path.id)}>
+              {ready && destination && <a className={resumeId ? "button-primary button-hero" : "button-ghost"} href={pathTopicUrl(destination, path.id)}>
                 {resumeId ? "Resume path" : "Review path"}
                 {resumeId && <ArrowIcon />}
               </a>}
@@ -118,15 +140,15 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
           <ol>
             {path.stages.map((stage, index) => {
               const stageComplete = stage.lessons.every((id) => completed.has(id));
-              return <li className={stageComplete ? "is-complete" : undefined} key={stage.title}>
+              return <li key={stage.title}>
                 <div>
                   <span className="data">Stage {index + 1}</span>
-                  <h3>{stage.title}</h3>
+                  <h3>{stage.title}<CompletionMark completed={stageComplete} /></h3>
                   <p>{stage.description}</p>
                 </div>
                 <ul>
                   {stage.lessons.map((id) => byId[id] && <li key={id}>
-                    <a href={pathNotebookUrl(id, path.id)}>
+                    <a href={pathTopicUrl(id, path.id)}>
                       <span className="lesson-title">{byId[id].title}<CompletionMark completed={completed.has(id)} /></span>
                       <span className="data">{byId[id].difficulty}</span>
                     </a>

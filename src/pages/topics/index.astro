@@ -1,4 +1,5 @@
 ---
+import SelectControl from "../../components/SelectControl";
 import CompletionMark from "../../components/CompletionMark";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SearchIcon } from "../../components/Icon";
@@ -42,12 +43,8 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
       filters.map((filter) => (
         <label class="select">
           <span class="sr-only">{filter.label}</span>
-          <select data-filter={filter.name}>
-            <option value="">{filter.all}</option>
-            {filter.options.map((option) => (
-              <option value={option}>{option}</option>
-            ))}
-          </select>
+          <SelectControl client:load label={filter.label} data-filter={filter.name} defaultValue=""
+            options={[{ value: "", label: filter.all }, ...filter.options.map((option) => ({ value: option, label: option }))]} />
         </label>
       ))
     }
@@ -88,12 +85,8 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
     <label class="index-page-size">
       <span>Entries per page</span>
       <span class="select">
-        <select id="index-page-size">
-          <option value="10" selected>10</option>
-          <option value="25">25</option>
-          <option value="50">50</option>
-          <option value="all">All</option>
-        </select>
+        <SelectControl client:load label="Entries per page" id="index-page-size" defaultValue="10"
+          options={[{ value: "10", label: "10" }, { value: "25", label: "25" }, { value: "50", label: "50" }, { value: "all", label: "All" }]} />
       </span>
     </label>
     <p class="data" id="index-count" role="status">Showing {topics.length ? 1 : 0}–{topics.length} of {topics.length} entries</p>
@@ -173,7 +166,10 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
 
       reset?.addEventListener("click", () => {
         input.value = "";
-        for (const select of selects) select.value = "";
+        for (const select of selects) {
+          select.value = "";
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
         applyFilters();
         input.focus();
       });

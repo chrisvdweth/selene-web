@@ -23,6 +23,8 @@ export function firstUnfinished(path: LearningPath, completed: ReadonlySet<strin
   return pathLessons(path).find((id) => !completed.has(id));
 }
 
-export function pathNotebookUrl(topicId: string, pathId: string): string {
-  return `/topics/${encodeURIComponent(topicId)}/read?path=${encodeURIComponent(pathId)}`;
+export function pathTopicUrl(topicId: string, pathId: string): string {
+  const topic = byId[topicId];
+  if (!topic) throw new Error(`Unknown notebook topic: ${topicId}`);
+  return `/topics/${encodeURIComponent(topic.id)}?path=${encodeURIComponent(pathId)}`;
 }

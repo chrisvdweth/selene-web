@@ -21,3 +21,7 @@ export function standaloneDownloadUrl(standalone: string) {
 export function colabUrl(standalone: string) {
   return `${colabRoot}/${encodeURIComponent(standalone)}`;
 }
+
+export function notebookUrl(notebook: string) {
+  return `/notebooks/${notebook.split("/").map(encodeURIComponent).join("/").replace(/\.ipynb$/, ".html")}`;
+}
