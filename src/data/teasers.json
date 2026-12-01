@@ -1,8 +1,8 @@
 {
  "adagrad_optimizer": {
   "motif": "descent",
-  "hook": "Give rarely updated parameters bigger steps.",
-  "summary": "AdaGrad adapts the learning rate for every parameter from its own gradient history. See why it shines on sparse data and where its steady slowdown hurts.",
+  "hook": "Learn how to adjust training step sizes with AdaGrad.",
+  "summary": "AdaGrad adjusts how much each model parameter changes during training, using its past updates. Implement the method and examine why it can help with infrequent features, as well as why training may slow down.",
   "learn": [
    "How accumulated gradients scale each step",
    "Implement AdaGrad from scratch",
@@ -11,8 +11,8 @@
  },
  "adam_optimizer": {
   "motif": "descent",
-  "hook": "The default optimizer, taken apart piece by piece.",
-  "summary": "Adam blends momentum with adaptive step sizes. Build it up from EWMA and RMSProp, then implement it yourself and watch it find its way downhill.",
+  "hook": "Learn how to train a neural network using the Adam optimizer.",
+  "summary": "Adam combines a running average of training updates with individual step sizes for each model parameter. Work through how it calculates these updates, corrects early estimates, and can be implemented from scratch.",
   "learn": [
    "EWMA momentum and RMSProp in one rule",
    "Bias correction, and why it exists",
@@ -21,8 +21,8 @@
  },
  "ai_agents_overview": {
   "motif": "stack",
-  "hook": "From chatbots to software that acts on its own.",
-  "summary": "AI agents combine a language model with memory and tools so they can plan and do things. Get the mental model before you build one.",
+  "hook": "Learn how to identify the main parts and uses of an AI agent.",
+  "summary": "Explore how AI agents combine a language model, memory, and tools to carry out tasks. Compare them with a single model request and consider their useful applications, limitations, and common failure points.",
   "learn": [
    "How agents differ from plain LLM calls",
    "The core parts: model, memory and tools",
@@ -31,8 +31,8 @@
  },
  "ann_from_scratch_numpy_only": {
   "motif": "network",
-  "hook": "Build a neural network with nothing but NumPy.",
-  "summary": "No framework, no autograd. Write the layers, the training loop and the gradients by hand, then train on real images and see it learn.",
+  "hook": "Learn how to build and train a neural network using NumPy.",
+  "summary": "Implement a neural network using NumPy, a Python library for working with arrays. Write the layers, calculate the updates needed for learning, and build a training loop to classify images.",
   "learn": [
    "Implement layers and a full model",
    "Write the training loop yourself",
@@ -41,8 +41,8 @@
  },
  "apriori_algorithm_arm": {
   "motif": "bars",
-  "hook": "Find the rules hiding in shopping baskets, efficiently.",
-  "summary": "Naive rule mining explodes combinatorially. Apriori prunes the search with one clever observation and keeps only itemsets that matter.",
+  "hook": "Learn how to find frequently occurring item combinations with Apriori.",
+  "summary": "Use Apriori to identify items that often appear together in transaction data. Work through how it reduces the number of combinations to check and produces rules measured by their frequency and reliability.",
   "learn": [
    "Support and confidence in practice",
    "The Apriori pruning principle",
@@ -51,8 +51,8 @@
  },
  "artificial_neural_networks_basics": {
   "motif": "network",
-  "hook": "How a handful of simple neurons become something smart.",
-  "summary": "Start from one artificial neuron, see where it breaks, and stack layers until the network can model what a single unit cannot.",
+  "hook": "Learn how to connect individual neurons into a neural network.",
+  "summary": "Start with an artificial neuron that combines inputs to produce an output. Explore its limitations and how connecting neurons in layers allows a network to represent more complex relationships.",
   "learn": [
    "The neuron and its biological inspiration",
    "Why one neuron is not enough",
@@ -61,8 +61,8 @@
  },
  "association_rule_mining_overview": {
   "motif": "bars",
-  "hook": "If customers buy this, what else do they buy?",
-  "summary": "Association rule mining turns transaction logs into insight. Learn what makes a rule interesting before any algorithm is applied.",
+  "hook": "Learn how to identify useful relationships in transaction data.",
+  "summary": "Explore association rules, which describe items or events that tend to occur together. Learn how to assess their frequency, reliability, and strength, and why searching every possible combination becomes expensive.",
   "learn": [
    "Typical applications of rule mining",
    "Support, confidence and lift",
@@ -71,8 +71,8 @@
  },
  "attention_kv_caching": {
   "motif": "attention",
-  "hook": "The trick that makes LLM text generation fast.",
-  "summary": "Generating each token recomputes the same keys and values again and again. Caching them cuts the work dramatically, at a cost in memory.",
+  "hook": "Learn how to reuse attention calculations during text generation.",
+  "summary": "A key-value cache stores attention calculations that a language model can reuse when generating its next token, a unit of text. Examine how caching works and the trade-off between faster generation and greater memory use.",
   "learn": [
    "Why attention repeats work",
    "How a KV cache removes the repeats",
@@ -81,8 +81,8 @@
  },
  "attention_mha_basics": {
   "motif": "attention",
-  "hook": "Let every word look at every other word.",
-  "summary": "Attention is the engine inside transformers. Build scaled dot-product attention, then split it into heads that each look for something different.",
+  "hook": "Learn how to use attention to identify relevant context in a sequence.",
+  "summary": "Work through how attention weights information from different parts of a sequence. Compare attention within one sequence with attention across sequences, and see how multiple attention heads combine different views of the input.",
   "learn": [
    "Scaled dot-product attention step by step",
    "Self attention versus cross attention",
@@ -91,8 +91,8 @@
  },
  "backpropagation_basic_examples": {
   "motif": "network",
-  "hook": "Follow the error backwards, one small example at a time.",
-  "summary": "Backpropagation is just the chain rule on a computational graph. Walk through concrete examples until the pattern clicks.",
+  "hook": "Learn how to calculate training updates with backpropagation.",
+  "summary": "Follow small worked examples to see how a change in a model parameter affects its error. Use a computational graph to trace calculations forward, then work backward to find the derivatives needed for training.",
   "learn": [
    "Computational graphs and the chain rule",
    "A simple example, forward and backward",
@@ -101,8 +101,8 @@
  },
  "backpropagation_generalization": {
   "motif": "network",
-  "hook": "One rule that covers every network shape.",
-  "summary": "After the examples, generalise: one input or many, one output or many. See the same backward recipe handle them all.",
+  "hook": "Learn how to calculate derivatives for multiple inputs and outputs.",
+  "summary": "Extend basic backpropagation to calculations with several inputs and outputs. Trace how derivatives, which measure the effects of small changes, combine across different paths in a computational graph.",
   "learn": [
    "Single input and single output",
    "Multiple inputs and outputs",
@@ -111,8 +111,8 @@
  },
  "backpropagation_through_time_basics": {
   "motif": "chain",
-  "hook": "How a network learns from sequences, unrolled.",
-  "summary": "Unroll a recurrent network over time and apply backpropagation to the long chain. See where gradients flow and where they fade.",
+  "hook": "Learn how to calculate recurrent network updates across a sequence.",
+  "summary": "Follow a recurrent network through successive time steps and calculate how each step contributes to training. Explore how errors pass backward through the sequence and why their influence can weaken over longer sequences.",
   "learn": [
    "Unrolling the recurrent architecture",
    "Losses over a sequence",
@@ -121,8 +121,8 @@
  },
  "batch_processing_sequence_tasks": {
   "motif": "grid",
-  "hook": "Sequences come in different lengths. Models want rectangles.",
-  "summary": "Padding, truncating and bucketing turn ragged sequences into clean batches. Compare the approaches and build a dataset class.",
+  "hook": "Learn how to prepare variable-length sequences for batch training.",
+  "summary": "Compare ways to train on several text or sequence examples at once. Practise adding padding, shortening long sequences, and grouping examples by length, then prepare batches for convolutional and recurrent networks.",
   "learn": [
    "Pad and truncate sequences",
    "Equal-length batching as an alternative",
@@ -131,8 +131,8 @@
  },
  "bias_variance_ml_basics": {
   "motif": "regression",
-  "hook": "Too simple, too flexible: the trade-off behind every model.",
-  "summary": "See underfitting and overfitting emerge as you change polynomial degree and data size, long before any maths appears.",
+  "hook": "Learn how to recognise underfitting and overfitting in a model.",
+  "summary": "Use polynomial models to explore underfitting and overfitting: missing patterns or fitting the training examples too closely. Examine how model complexity, dataset size, and the choice of samples affect the results.",
   "learn": [
    "Bias and variance intuition",
    "Effect of model complexity",
@@ -141,8 +141,8 @@
  },
  "bias_variance_ml_decomposition": {
   "motif": "bars",
-  "hook": "The maths behind why models make errors.",
-  "summary": "Decompose a model's expected error into bias, variance and noise. A short refresher on expectation and variance gets you there.",
+  "hook": "Learn how to break prediction error into bias, variance, and noise.",
+  "summary": "Break expected prediction error into bias, variance, and noise. Review the probability concepts needed for the calculation, then examine what each part tells you about a model's behaviour across different training samples.",
   "learn": [
    "Random variables, expectation, variance",
    "The bias-variance decomposition",
@@ -151,8 +151,8 @@
  },
  "boosting_machine_learning_overview": {
   "motif": "tree",
-  "hook": "Turn many weak learners into one strong one.",
-  "summary": "Boosting builds an ensemble where each member fixes the mistakes of the last. Start with the idea, then see AdaBoost's reweighting.",
+  "hook": "Learn how to combine models using boosting.",
+  "summary": "Explore how boosting trains models in sequence, giving more attention to earlier mistakes. Compare it with training models independently, then examine how AdaBoost changes the weight given to each training example.",
   "learn": [
    "The boosting idea versus bagging",
    "Sample weights and AdaBoost",
@@ -161,8 +161,8 @@
  },
  "byte_pair_encoding_tokenization": {
   "motif": "tokens",
-  "hook": "How LLMs chop words into pieces they can digest.",
-  "summary": "Byte-pair encoding learns its vocabulary by merging the most frequent pairs. Implement both learning and tokenizing from scratch.",
+  "hook": "Learn how to split text into smaller units with byte-pair encoding.",
+  "summary": "Build a tokenizer that learns common character combinations by repeatedly merging frequent pairs. Implement vocabulary learning, text encoding, and decoding, then examine the method's limitations and practical uses.",
   "learn": [
    "The BPE learning algorithm",
    "Tokenize and detokenize text",
@@ -171,8 +171,8 @@
  },
  "clustering_agnes_basics": {
   "motif": "clusters",
-  "hook": "Build a family tree of your data.",
-  "summary": "AGNES merges the closest clusters step by step into a dendrogram. Compare linkage methods and see how they change the shape of the result.",
+  "hook": "Learn how to build a hierarchy of data groups with AGNES.",
+  "summary": "AGNES starts with individual data points and repeatedly joins the closest groups. Compare different definitions of group distance and learn to read a dendrogram, the tree diagram that records those joins.",
   "learn": [
    "Reading a dendrogram",
    "The bottom-up merging algorithm",
@@ -181,8 +181,8 @@
  },
  "clustering_dbscan_basics": {
   "motif": "clusters",
-  "hook": "Find clusters of any shape, and call noise what it is.",
-  "summary": "DBSCAN groups points by density instead of distance to a centre. It finds odd shapes and flags outliers along the way.",
+  "hook": "Learn how to find dense data groups and outliers with DBSCAN.",
+  "summary": "Use DBSCAN to group nearby points without choosing a fixed number of clusters. Learn how it identifies dense regions, boundary points, and noise, and examine how its distance and minimum-group-size settings affect the result.",
   "learn": [
    "Density, core, border and noise points",
    "The DBSCAN discovery step",
@@ -191,8 +191,8 @@
  },
  "clustering_kmeans_basics": {
   "motif": "clusters",
-  "hook": "Group data around centres that keep moving.",
-  "summary": "K-means alternates between assigning points and moving centroids. Implement Lloyd's algorithm and watch it settle.",
+  "hook": "Learn how to group similar data points with K-means.",
+  "summary": "Implement K-means by assigning points to nearby group centres and updating those centres repeatedly. Examine how the starting positions affect the groups the algorithm finds and the limitations this introduces.",
   "learn": [
    "What a centroid is",
    "Lloyd's algorithm step by step",
@@ -201,8 +201,8 @@
  },
  "convolutional_neural_networks_basics": {
   "motif": "grid",
-  "hook": "Why networks that see images need a different design.",
-  "summary": "Fully connected networks struggle with pixels. Build convolution by hand and see how small filters detect edges and patterns.",
+  "hook": "Learn how to apply image filters in convolutional neural networks.",
+  "summary": "Explore why image models use small filters rather than connecting every pixel to every neuron. Work through two-dimensional convolution, the calculation that applies these filters, and implement it yourself.",
   "learn": [
    "Limits of fully connected networks",
    "Image filters and 2D convolutions",
@@ -211,8 +211,8 @@
  },
  "convolutional_neural_networks_tutorial_cifar10": {
   "motif": "grid",
-  "hook": "Train an image classifier from download to accuracy.",
-  "summary": "A complete hands-on walkthrough on CIFAR-10: explore the data, normalise it, build the model and evaluate how well it sees.",
+  "hook": "Learn how to train and evaluate an image classification model.",
+  "summary": "Work through an image classification project using CIFAR-10, a dataset of small labelled images. Explore and prepare the data, load it in batches, build a convolutional neural network, and evaluate its predictions.",
   "learn": [
    "Prepare and explore an image dataset",
    "Build DataLoaders and a CNN",
@@ -221,8 +221,8 @@
  },
  "curse_of_dimensionality": {
   "motif": "projection",
-  "hook": "Why more features can make everything worse.",
-  "summary": "In high dimensions data gets sparse and distances lose meaning. See the effect with simple experiments, then see what to do about it.",
+  "hook": "Learn how to recognise the challenges of data with many features.",
+  "summary": "Use experiments to examine what happens as data gains more features. Explore why examples become more spread out, why distance comparisons can become less useful, and how reducing the number of features may help.",
   "learn": [
    "Data sparsity in high dimensions",
    "Why distances stop being useful",
@@ -231,8 +231,8 @@
  },
  "data_normalization_overview": {
   "motif": "bars",
-  "hook": "Put features on a fair footing before training.",
-  "summary": "Different scales, units and skew can quietly wreck a model. See each problem and the normalisation that fixes it.",
+  "hook": "Learn how to prepare numerical features on appropriate scales.",
+  "summary": "Examine how different units, ranges, and uneven value distributions affect model training. Compare ways to rescale numerical, binary, and image data, and explore related issues with changing values inside neural networks.",
   "learn": [
    "Features with different scales and units",
    "Skew, binary and pixel data",
@@ -241,8 +241,8 @@
  },
  "decision_trees_basics": {
   "motif": "tree",
-  "hook": "Predict by asking a series of simple questions.",
-  "summary": "Decision trees split data with yes/no questions. See how a tree is built and how to find the best split at every step.",
+  "hook": "Learn how to make predictions with decision trees.",
+  "summary": "Follow a worked example of a model that makes predictions through a sequence of questions. Explore the parts of a decision tree and how it chooses useful ways to divide the training data.",
   "learn": [
    "The idea and a worked example",
    "Core concepts for building trees",
@@ -251,8 +251,8 @@
  },
  "decision_trees_cart": {
   "motif": "tree",
-  "hook": "The classic algorithm that most trees descend from.",
-  "summary": "CART enumerates every possible split, scores them and recurses. Follow the full algorithm, then see how pruning keeps trees honest.",
+  "hook": "Learn how to build and prune decision trees using CART.",
+  "summary": "Work through how CART compares possible splits and repeatedly divides data into smaller groups. Explore pruning, which removes branches to limit overfitting, along with practical ways to make tree construction more efficient.",
   "learn": [
    "Enumerate and score all splits",
    "Put the algorithm together",
@@ -261,8 +261,8 @@
  },
  "decision_trees_from_scratch": {
   "motif": "tree",
-  "hook": "Code a decision tree without a library.",
-  "summary": "Generate splits, score them, pick the best and recurse. By the end you have a working tree classifier you wrote yourself.",
+  "hook": "Learn how to implement a decision tree classifier from scratch.",
+  "summary": "Write the steps for generating possible splits, scoring them, and building a tree recursively. Use the completed classifier to predict categories and connect the code to the decisions made at each branch.",
   "learn": [
    "Generate and score splits",
    "Recursive tree construction",
@@ -271,8 +271,8 @@
  },
  "dimensionality_reduction_techniques_overview": {
   "motif": "projection",
-  "hook": "A map of ways to shrink your data without losing it.",
-  "summary": "Feature selection or feature extraction? Get the big picture of dimensionality reduction before choosing a technique.",
+  "hook": "Learn how to compare methods for reducing the number of features.",
+  "summary": "Explore why datasets may benefit from fewer features. Compare selecting existing features with combining them into new ones, and review the main approaches before studying individual methods in detail.",
   "learn": [
    "Why reduce dimensions at all",
    "Feature selection versus extraction",
@@ -281,8 +281,8 @@
  },
  "gradient_descent_basics": {
   "motif": "descent",
-  "hook": "The simple idea that trains almost every model.",
-  "summary": "Walk downhill on a loss surface. See why gradients point the way, then implement gradient descent in one and many dimensions.",
+  "hook": "Learn how to reduce a model's error using gradient descent.",
+  "summary": "Work through how gradient descent adjusts model parameters to reduce error. Implement updates for one parameter and for several parameters, then examine situations where this training method can struggle.",
   "learn": [
    "Intuition: following the slope",
    "Univariate and multivariate algorithms",
@@ -291,8 +291,8 @@
  },
  "gradient_descent_momentum": {
   "motif": "descent",
-  "hook": "Add inertia and gradient descent stops zig-zagging.",
-  "summary": "Momentum smooths the path downhill. Compare standard, EWMA and Nesterov momentum and see when each helps.",
+  "hook": "Learn how to use momentum in model training.",
+  "summary": "Explore how using information from past updates can reduce oscillation and influence training speed. Compare standard momentum, moving-average momentum, and Nesterov momentum, which calculates an update using a look-ahead position.",
   "learn": [
    "Why plain gradient descent struggles",
    "Polyak and EWMA momentum",
@@ -301,8 +301,8 @@
  },
  "handwritten_digit_recognition_ann": {
   "motif": "network",
-  "hook": "Teach a network to read handwritten digits.",
-  "summary": "The classic first project: load images, build a small neural network, train it and watch it make real predictions.",
+  "hook": "Learn how to train a neural network to recognise handwritten digits.",
+  "summary": "Prepare labelled digit images, build a neural network, and train it to predict which digit an image contains. Make predictions with the trained model and inspect its outputs.",
   "learn": [
    "Load and prepare image data",
    "Build and train an ANN",
@@ -311,8 +311,8 @@
  },
  "knowledge_distillation_logit_distillation": {
   "motif": "stack",
-  "hook": "Teach a small model to think like a big one.",
-  "summary": "A student model learns from the teacher's soft predictions, not just hard labels. Run a complete distillation example end to end.",
+  "hook": "Learn how to train a smaller model using a larger model's predictions.",
+  "summary": "Explore knowledge distillation, where a student model learns from a teacher model's output scores. Compare these richer training targets with fixed class labels and work through a complete teacher-and-student example.",
   "learn": [
    "Soft labels versus hard labels",
    "The distillation loss",
@@ -321,8 +321,8 @@
  },
  "language_models_basics": {
   "motif": "tokens",
-  "hook": "Predicting the next word, and why that is powerful.",
-  "summary": "Every modern chatbot starts here. See what a language model is, why language is hard to model and what types exist.",
+  "hook": "Learn how to describe text using a language model.",
+  "summary": "Explore what it means to model the likelihood of words and word sequences. Review common applications, the difficulties of representing language, and the main types of language models.",
   "learn": [
    "Probabilities of word sequences",
    "Example applications",
@@ -331,8 +331,8 @@
  },
  "linear_discriminant_analysis_basics": {
   "motif": "projection",
-  "hook": "Find the direction that best separates the classes.",
-  "summary": "LDA both reduces dimensions and classifies. See how it differs from PCA and when its assumptions hold.",
+  "hook": "Learn how to separate labelled groups with discriminant analysis.",
+  "summary": "Explore linear discriminant analysis, a method for finding combinations of features that separate known categories. Compare it with principal component analysis, review its assumptions, and use it for feature reduction and classification.",
   "learn": [
    "LDA versus PCA",
    "The LDA algorithm",
@@ -341,8 +341,8 @@
  },
  "linear_regression_assumptions_caveats": {
   "motif": "regression",
-  "hook": "Four datasets, identical statistics, very different truths.",
-  "summary": "Anscombe's quartet shows why you must check a model's assumptions. Learn which ones linear regression makes and how to test them.",
+  "hook": "Learn how to check whether linear regression suits your data.",
+  "summary": "Examine datasets that share summary statistics but have different patterns. Review assumptions about linear relationships and prediction errors, learn how to check them, and consider what to do when those assumptions do not hold.",
   "learn": [
    "Anscombe's quartet",
    "Linearity, normality, homoscedasticity",
@@ -351,8 +351,8 @@
  },
  "linear_regression_basics": {
   "motif": "regression",
-  "hook": "Fit a line to data and learn to predict.",
-  "summary": "The most useful model in statistics, built from first principles with a toy dataset, matrix notation and a training run.",
+  "hook": "Learn how to fit a linear model to numerical data.",
+  "summary": "Build a regression model that predicts a number from input features. Work through its parameters and matrix representation, then train it on a small example dataset.",
   "learn": [
    "Model definition and the bias trick",
    "Matrix notation",
@@ -361,8 +361,8 @@
  },
  "linear_regression_math": {
   "motif": "regression",
-  "hook": "The maths of why least squares works.",
-  "summary": "Choose a loss, take derivatives and solve for the weights, and see regression as a statistical model.",
+  "hook": "Learn how to calculate the weights of a linear regression model.",
+  "summary": "Explore the mathematics behind fitting a line or linear relationship to data. Work through squared prediction error, derive how it changes with the model weights, and calculate those weights.",
   "learn": [
    "Why squared error?",
    "Derive the gradient",
@@ -371,8 +371,8 @@
  },
  "llm_building_gptstyle_llm_from_scratch": {
   "motif": "stack",
-  "hook": "Build a small GPT-style language model yourself.",
-  "summary": "Prepare data, tokenize, batch and train a transformer language model, with checkpoints, all in one notebook.",
+  "hook": "Learn how to build and train a small GPT-style language model.",
+  "summary": "Prepare text, convert it into tokens, and organise training batches for a transformer language model. Build and train the model, then save and reload checkpoints so training progress can be retained.",
   "learn": [
    "Tokenize and build a data pipeline",
    "Train a GPT-style model",
@@ -381,8 +381,8 @@
  },
  "llm_local_inference_pretrained_models": {
   "motif": "stack",
-  "hook": "Run powerful language models on your own machine.",
-  "summary": "No API key and no data leaving your laptop. Compare cloud and local inference and try Ollama, Hugging Face and LangChain.",
+  "hook": "Learn how to run a pretrained language model on your own computer.",
+  "summary": "Compare running a language model locally with accessing one through a cloud service. Explore tools including Ollama, Hugging Face, and LangChain, and work through using an existing model on local hardware.",
   "learn": [
    "Cloud APIs versus local inference",
    "Popular tools and frameworks",
@@ -391,8 +391,8 @@
  },
  "llm_model_fine_tuning_overview": {
   "motif": "stack",
-  "hook": "When a general model needs to become your model.",
-  "summary": "Domain, task, style and knowledge: learn why and when to fine-tune an LLM, and what challenges to expect.",
+  "hook": "Learn how to decide when to fine-tune a language model.",
+  "summary": "Explore fine-tuning, which adapts an existing model through additional training. Review goals such as changing its task, subject area, or response style, along with the challenges and trade-offs involved.",
   "learn": [
    "Why fine-tune?",
    "Types of adaptation",
@@ -401,8 +401,8 @@
  },
  "llm_model_finetuning_lora_hf_kidsqa": {
   "motif": "stack",
-  "hook": "Fine-tune an LLM with LoRA on a kids' Q&A dataset.",
-  "summary": "A hands-on example using Hugging Face: load a model, prepare data and adapt the model efficiently with LoRA.",
+  "hook": "Learn how to adapt a language model with LoRA fine-tuning.",
+  "summary": "Use Hugging Face tools to load a model and prepare question-and-answer training data. Apply LoRA, a method that trains a small set of additional parameters, then test the adapted model.",
   "learn": [
    "Load a pretrained model and tokenizer",
    "Prepare a fine-tuning dataset",
@@ -411,8 +411,8 @@
  },
  "llm_openai_api_basics": {
   "motif": "stack",
-  "hook": "Your first call to a hosted language model.",
-  "summary": "Set up authentication, create a client and use the chat and response endpoints, with API keys kept safe.",
+  "hook": "Learn how to send requests to a language model through the OpenAI API.",
+  "summary": "Set up authentication and a client for accessing OpenAI models from code. Work through chat and response requests, handle the returned results, and learn how to manage API keys securely.",
   "learn": [
    "Authentication and API keys",
    "Chat and conversation endpoints",
@@ -421,8 +421,8 @@
  },
  "llm_resource_efficiency_overview": {
   "motif": "stack",
-  "hook": "Make LLMs smaller, faster and cheaper.",
-  "summary": "From compression to efficient inference and architectures, get the landscape of making large models practical.",
+  "hook": "Learn how to compare ways to reduce language model resource use.",
+  "summary": "Review approaches that reduce the memory or computing required by large language models. Explore model compression, more efficient training and fine-tuning, and changes to model design and prediction methods.",
   "learn": [
    "Model compression",
    "Efficient training and fine-tuning",
@@ -431,8 +431,8 @@
  },
  "llm_training_data_preparation_basics": {
   "motif": "tokens",
-  "hook": "Great LLMs start with great data.",
-  "summary": "Collect, extract, clean and filter text before any training starts. Data quality decides everything downstream.",
+  "hook": "Learn how to collect and clean text for language model training.",
+  "summary": "Review sources and types of training text, then work through extraction, cleaning, and filtering. Examine how these preparation steps affect the quality of the data used to train a language model.",
   "learn": [
    "Types and sources of data",
    "Extraction and cleaning",
@@ -441,8 +441,8 @@
  },
  "llm_training_data_preparation_batching": {
   "motif": "grid",
-  "hook": "Turn endless text into training batches.",
-  "summary": "Slice a document stream with a sliding window, generate the next-token targets and build batches efficiently.",
+  "hook": "Learn how to turn text into language model training batches.",
+  "summary": "Split a stream of text into overlapping sections and pair each input with the next tokens it should predict. Compare basic and practical implementations for preparing these examples in batches.",
   "learn": [
    "Sliding window chunking",
    "Generate targets",
@@ -451,8 +451,8 @@
  },
  "logistic_regression_basics": {
   "motif": "sigmoid",
-  "hook": "Predict yes or no, with a probability attached.",
-  "summary": "Logistic regression turns a line into a probability. Build the model, learn how probabilities become predictions and train it.",
+  "hook": "Learn how to predict categories using logistic regression.",
+  "summary": "Build a model that estimates the probability of a category from input features. Explore how those probabilities become predictions, represent the calculations with matrices, and train the model on a small dataset.",
   "learn": [
    "Model definition and matrix notation",
    "From probabilities to predictions",
@@ -461,8 +461,8 @@
  },
  "logistic_regression_math": {
   "motif": "sigmoid",
-  "hook": "Where the sigmoid and cross-entropy really come from.",
-  "summary": "Derive the loss and its gradients step by step. No hand-waving, every derivative shown.",
+  "hook": "Learn how to calculate the training updates for logistic regression.",
+  "summary": "Work through the sigmoid function that converts model scores into probabilities. Derive the cross-entropy error measure and its derivatives, then connect these calculations to updating the model's weights.",
   "learn": [
    "Why the sigmoid function?",
    "Deriving cross-entropy",
@@ -471,8 +471,8 @@
  },
  "machine_translation_transformers": {
   "motif": "attention",
-  "hook": "Translate between languages with a transformer.",
-  "summary": "A complete project: vocabularies, batching, a transformer encoder-decoder and positional encoding on a real translation task.",
+  "hook": "Learn how to build a transformer model for text translation.",
+  "summary": "Prepare paired examples in two languages and organise them into training batches. Build a transformer with separate input-processing and output-generating components, include word-position information, then train it and generate translations.",
   "learn": [
    "Prepare parallel text data",
    "Define the transformer model",
@@ -481,8 +481,8 @@
  },
  "masking_sequence_models": {
   "motif": "grid",
-  "hook": "What to ignore, and what not to peek at.",
-  "summary": "Padding, loss and causal masks keep models honest. See each kind of mask and exactly where it is applied.",
+  "hook": "Learn how to control which sequence elements a model can use.",
+  "summary": "Explore masks, which exclude selected positions from model calculations or training errors. Compare padding, loss, and attention masks, including masks that prevent a text-generating model from using future tokens.",
   "learn": [
    "Padding and loss masking",
    "Attention masking",
@@ -491,8 +491,8 @@
  },
  "mixture_of_experts_basics": {
   "motif": "stack",
-  "hook": "Many specialist networks, one clever router.",
-  "summary": "Mixture of experts scales models without scaling the cost per token. See experts, gating and routing strategies.",
+  "hook": "Learn how to compare routing methods in mixture-of-experts models.",
+  "summary": "Explore models that divide work among specialist components called experts. Examine how a routing mechanism selects experts, compare routing strategies, and distinguish designs that use all experts from those that activate only a subset.",
   "learn": [
    "Experts and the gating mechanism",
    "Routing strategies",
@@ -501,8 +501,8 @@
  },
  "mlp_language_model": {
   "motif": "tokens",
-  "hook": "A language model built from a plain feedforward network.",
-  "summary": "Prepare text, build the dataset and train an MLP that predicts the next word from a fixed window.",
+  "hook": "Learn how to predict the next word with a feedforward neural network.",
+  "summary": "Prepare text and build training examples from fixed-length word windows. Train a multilayer perceptron, a neural network without recurrent connections, to predict the next word, then use it to generate predictions.",
   "learn": [
    "Tokenize and build the dataset",
    "Batching considerations",
@@ -511,8 +511,8 @@
  },
  "multinomial_naive_bayes_basics": {
   "motif": "bars",
-  "hook": "A fast, surprisingly strong text classifier.",
-  "summary": "Naive Bayes counts words per class and applies Bayes' rule. Work through smoothing, log probabilities and a full example.",
+  "hook": "Learn how to classify text with a word-count probability model.",
+  "summary": "Use multinomial Naive Bayes to estimate text categories from word counts. Work through Bayes' rule, handle words missing from training examples, and use logarithms to make probability calculations more manageable.",
   "learn": [
    "Bayes' rule for text",
    "Zero probabilities and smoothing",
@@ -521,8 +521,8 @@
  },
  "neural_network_quantization_overview": {
   "motif": "grid",
-  "hook": "Shrink a network by storing numbers with fewer bits.",
-  "summary": "Quantization cuts memory and speeds up inference with little loss in accuracy. Learn why it works and what datatypes exist.",
+  "hook": "Learn how to reduce model resource use with lower-precision numbers.",
+  "summary": "Explore quantization, which represents model values with fewer bits. Review how computers store numbers, compare common number formats, and examine the potential memory and speed benefits alongside accuracy and implementation challenges.",
   "learn": [
    "How computers store numbers",
    "Why quantization works",
@@ -531,8 +531,8 @@
  },
  "neural_network_quantization_ptq": {
   "motif": "grid",
-  "hook": "Quantize a trained model without retraining it.",
-  "summary": "Post-training quantization maps weights and activations to fewer bits. See the mechanics, assumptions and types.",
+  "hook": "Learn how to reduce numerical precision in an already trained model.",
+  "summary": "Work through post-training quantization, which maps model weights and intermediate values to lower-precision representations. Compare its main forms, examine their assumptions, and practise quantizing weights.",
   "learn": [
    "Core quantization mechanics",
    "Types of quantization",
@@ -541,8 +541,8 @@
  },
  "ngram_language_models": {
   "motif": "tokens",
-  "hook": "Predict the next word by counting.",
-  "summary": "The Markov assumption turns language modelling into counting. Add smoothing and build your own n-gram model.",
+  "hook": "Learn how to predict words from short sequences of previous words.",
+  "summary": "Build an n-gram language model using counts of word sequences. Explore the assumption that only recent words are needed for a prediction, and use smoothing to assign probabilities to sequences missing from the training data.",
   "learn": [
    "The Markov assumption",
    "Smoothing for unseen n-grams",
@@ -551,8 +551,8 @@
  },
  "nn_activation_functions_basics": {
   "motif": "sigmoid",
-  "hook": "Without them, a deep network is just a line.",
-  "summary": "Activation functions give networks their power. See why they are needed and compare the common ones side by side.",
+  "hook": "Learn how to choose and use activation functions in neural networks.",
+  "summary": "Explore how activation functions transform a neuron's output so a network can represent complex relationships. Compare common functions, including those applied to individual values and softmax, which converts a group of scores into probabilities.",
   "learn": [
    "Why activations are needed",
    "Elementwise functions",
@@ -561,8 +561,8 @@
  },
  "nn_dropout": {
   "motif": "network",
-  "hook": "Randomly switch neurons off, and generalise better.",
-  "summary": "Dropout is a surprisingly simple regulariser. See the forward and backward pass and implement it.",
+  "hook": "Learn how to use dropout to help reduce overfitting.",
+  "summary": "Explore a training method that temporarily switches off selected neuron outputs. Work through the calculations during prediction and backpropagation, implement dropout, and examine how it is used during training.",
   "learn": [
    "The idea behind dropout",
    "Forward and backward pass",
@@ -571,8 +571,8 @@
  },
  "nn_layer_normalization": {
   "motif": "bars",
-  "hook": "Keep activations well-behaved from layer to layer.",
-  "summary": "Layer normalization stabilises training. See the problem it solves, the forward pass and learnable scale and shift.",
+  "hook": "Learn how to apply layer normalization in a neural network.",
+  "summary": "Explore how layer normalization rescales a layer's values to make training more stable. Work through normalization and the learnable scale and shift adjustments, then consider when to use the method.",
   "learn": [
    "The problem being solved",
    "Forward pass: normalise, scale, shift",
@@ -581,8 +581,8 @@
  },
  "nn_linear_layer": {
   "motif": "network",
-  "hook": "The workhorse layer inside every network.",
-  "summary": "A linear layer is a matrix multiply. Derive its forward and backward pass and implement it from a worked example.",
+  "hook": "Learn how to implement the calculations in a neural network layer.",
+  "summary": "Work through how a linear layer combines inputs using weights and a bias. Derive the changes needed for its inputs and weights during backpropagation, then implement the layer using a worked example.",
   "learn": [
    "What a linear layer computes",
    "Gradients for inputs and weights",
@@ -591,8 +591,8 @@
  },
  "nn_residual_connections": {
   "motif": "network",
-  "hook": "A shortcut that made very deep networks trainable.",
-  "summary": "Add the input to the output and gradients flow freely. See why residual connections matter and implement one.",
+  "hook": "Learn how to use shortcut connections in deeper neural networks.",
+  "summary": "Explore residual connections, which add a layer's input to its output. Examine how these shortcuts affect the flow of information and training updates, then work through a basic implementation.",
   "learn": [
    "The shortcut idea",
    "Effects on training and gradients",
@@ -601,8 +601,8 @@
  },
  "nn_softmax": {
   "motif": "bars",
-  "hook": "Turn raw scores into probabilities.",
-  "summary": "Softmax is everywhere in classification and attention. See its forward and backward pass, and how it pairs with cross-entropy.",
+  "hook": "Learn how to convert model scores into probabilities with softmax.",
+  "summary": "Work through the softmax calculation and the derivatives needed for training. Examine how it combines with cross-entropy, an error measure commonly used when a model predicts one of several categories.",
   "learn": [
    "The softmax function",
    "Backward pass",
@@ -611,8 +611,8 @@
  },
  "numpy_basic_tutorial": {
   "motif": "grid",
-  "hook": "The array toolkit behind almost all of this shelf.",
-  "summary": "Learn to create, view, reshape and transpose NumPy arrays so every later notebook feels easy.",
+  "hook": "Learn how to create and manipulate numerical arrays with NumPy.",
+  "summary": "Practise the array operations used throughout many machine learning notebooks. Create multidimensional arrays, inspect their contents, change their shape and orientation, and understand when a view shares data with the original array.",
   "learn": [
    "Multidimensional arrays",
    "Views, reshaping and transposing",
@@ -621,8 +621,8 @@
  },
  "part_of_speech_tagging_basics": {
   "motif": "tokens",
-  "hook": "Label every word with its grammatical role.",
-  "summary": "Nouns, verbs, adjectives: tagging is a core language task. See tag sets, challenges and a naive baseline.",
+  "hook": "Learn how to assign grammatical categories to words in text.",
+  "summary": "Explore part-of-speech tagging, which identifies roles such as nouns, verbs, and adjectives. Review common tag sets, examine ambiguous cases, and work through a simple baseline tagging method.",
   "learn": [
    "POS tags and tag sets",
    "The tagging problem and its challenges",
@@ -631,8 +631,8 @@
  },
  "porter_stemmer": {
   "motif": "tokens",
-  "hook": "The classic rule-based algorithm for trimming words.",
-  "summary": "The Porter stemmer reduces words to stems with a cascade of rules. Follow the algorithm and implement it.",
+  "hook": "Learn how to reduce words to stems with the Porter algorithm.",
+  "summary": "Follow a rule-based method for removing word endings so related forms can be grouped together. Work through how the algorithm represents words, checks its conditions, and applies its sequence of rules.",
   "learn": [
    "Representing words and the measure",
    "Rules and conditions",
@@ -641,8 +641,8 @@
  },
  "positional_encodings_original_transformer": {
   "motif": "attention",
-  "hook": "How the original transformer knows word order.",
-  "summary": "Sine and cosine waves of different frequencies mark each position. See why that design works.",
+  "hook": "Learn how to represent token positions using sine and cosine functions.",
+  "summary": "Explore how sine and cosine functions encode a token's position in a sequence. Work through the design of these position vectors, why different frequencies are used, and how this approach compares with alternatives.",
   "learn": [
    "Absolute sinusoidal encodings",
    "Why sine and cosine?",
@@ -651,8 +651,8 @@
  },
  "positional_encodings_overview": {
   "motif": "attention",
-  "hook": "Attention has no sense of order, so give it one.",
-  "summary": "Compare absolute and relative positional encodings and the requirements any scheme should meet.",
+  "hook": "Learn how to compare ways of representing token positions.",
+  "summary": "Explore why attention-based models need information about token order. Compare absolute positions with relative distances between tokens, and review the requirements and trade-offs of different positional encoding methods.",
   "learn": [
    "Why position information is needed",
    "Absolute encodings",
@@ -661,8 +661,8 @@
  },
  "positional_encodings_rope_basics": {
   "motif": "attention",
-  "hook": "Encode position by rotating vectors.",
-  "summary": "Rotary embeddings power many modern LLMs. Build the idea from 2D rotations up to full attention.",
+  "hook": "Learn how to represent token positions with rotary embeddings.",
+  "summary": "Review how rotating a two-dimensional vector changes its direction, then extend the idea to larger vectors. Use this foundation to understand rotary position embeddings, or RoPE, and how they are applied within attention.",
   "learn": [
    "Vector rotation recap",
    "From 2D to higher dimensions",
@@ -671,8 +671,8 @@
  },
  "principal_component_analysis_basics": {
   "motif": "projection",
-  "hook": "Find the directions where your data varies most.",
-  "summary": "PCA compresses data while keeping its structure. Build intuition, preprocess properly and find the principal components.",
+  "hook": "Learn how to reduce the number of features in data using PCA.",
+  "summary": "Explore principal component analysis, which combines existing features into new directions that capture variation in the data. Prepare the inputs and work through how to find these principal components.",
   "learn": [
    "The intuition behind PCA",
    "Preprocessing steps",
@@ -681,8 +681,8 @@
  },
  "random_forests_basics": {
   "motif": "tree",
-  "hook": "A crowd of trees is wiser than one tree.",
-  "summary": "Random forests combine bootstrap samples and random feature subsets. See why this beats a single tree.",
+  "hook": "Learn how to combine decision trees using random forests.",
+  "summary": "Explore how random forests train trees on sampled data and use different subsets of features. Examine how combining their predictions can improve on a single tree, along with the method's advantages and limitations.",
   "learn": [
    "Bootstrap sampling (bagging)",
    "Feature sampling",
@@ -691,8 +691,8 @@
  },
  "recurrent_neural_networks_basics": {
   "motif": "chain",
-  "hook": "Networks with a memory for sequences.",
-  "summary": "From feedforward to recurrent: the hidden state carries information through time. Implement a vanilla RNN.",
+  "hook": "Learn how to process sequences with a recurrent neural network.",
+  "summary": "Explore how a recurrent network carries information from one time step to the next through an internal state. Implement a basic recurrent neural network and review common tasks involving sequences.",
   "learn": [
    "Sequential data and recurrence",
    "A vanilla RNN implementation",
@@ -701,8 +701,8 @@
  },
  "recurrent_neural_networks_language_model": {
   "motif": "chain",
-  "hook": "Generate text with a recurrent network.",
-  "summary": "Prepare a corpus, build a dataset and train an RNN that learns to predict the next token.",
+  "hook": "Learn how to train a recurrent network to predict the next token.",
+  "summary": "Prepare a text collection, convert it into tokens, and build a dataset for sequence training. Train a recurrent neural network to use preceding text when predicting the next token, a unit of text such as a word.",
   "learn": [
    "Tokenize and create the dataset",
    "Custom Dataset class",
@@ -711,8 +711,8 @@
  },
  "retrieval_augmented_generation_rag_basic_example": {
   "motif": "stack",
-  "hook": "A working RAG pipeline, start to finish.",
-  "summary": "Load a pretrained model, build a knowledge repository and let the model answer using retrieved context.",
+  "hook": "Learn how to build a language model workflow that uses retrieved text.",
+  "summary": "Load and test a pretrained language model, then create a searchable collection of information. Retrieve relevant text and include it in the model's prompt to help it answer questions using that material.",
   "learn": [
    "Load and test the LLM",
    "Create a knowledge repository",
@@ -721,8 +721,8 @@
  },
  "retrieval_augmented_generation_rag_basics": {
   "motif": "stack",
-  "hook": "Give a language model an open book.",
-  "summary": "RAG grounds answers in your documents. See chunking, indexing and how retrieved text enters the prompt.",
+  "hook": "Learn how to connect a language model to a document collection.",
+  "summary": "Explore retrieval-augmented generation, or RAG, which adds relevant source text to a model's prompt. Work through splitting documents into sections, organising them for search, and using the retrieved sections when asking questions.",
   "learn": [
    "Why RAG?",
    "Chunking and indexing",
@@ -731,8 +731,8 @@
  },
  "rmsprop_optimizer": {
   "motif": "descent",
-  "hook": "Fix AdaGrad's fading learning rate.",
-  "summary": "RMSProp replaces AdaGrad's running sum with a moving average. See the algorithm and why it trains longer.",
+  "hook": "Learn how to adjust training step sizes with RMSProp.",
+  "summary": "Explore how RMSProp uses a moving average of squared gradients, which measure how parameters affect error. Compare it with AdaGrad, implement the update rule, and examine its training behaviour.",
   "learn": [
    "Recap AdaGrad and EWMA",
    "The RMSProp algorithm",
@@ -741,8 +741,8 @@
  },
  "stemming_lemmatization_basics": {
   "motif": "tokens",
-  "hook": "Reduce words to their roots, two different ways.",
-  "summary": "Compare stemmers with lemmatizers on real words and build a simple lemmatizer yourself.",
+  "hook": "Learn how to group related word forms with stemming and lemmatization.",
+  "summary": "Compare removing word endings with finding a word's dictionary form. Try several stemming methods, build a simple lemmatizer, and use NLTK, a Python text-processing library, to apply lemmatization.",
   "learn": [
    "Stemming with several stemmers",
    "Building a lemmatizer",
@@ -751,8 +751,8 @@
  },
  "text_classification_rnn": {
   "motif": "chain",
-  "hook": "Sort news headlines into categories with an RNN.",
-  "summary": "An end-to-end text classification project: encode labels and headlines, build the model and train it.",
+  "hook": "Learn how to classify text with a recurrent neural network.",
+  "summary": "Prepare text headlines and their category labels for training. Build a dataset and batch loader, define a recurrent neural network, and train it to assign a category to each headline.",
   "learn": [
    "Encode categories and headlines",
    "Build Dataset and DataLoader",
@@ -761,8 +761,8 @@
  },
  "text_normalization_basics": {
   "motif": "tokens",
-  "hook": "Clean text before any model sees it.",
-  "summary": "Case folding, punctuation, stopwords and stemming each change what your model learns.",
+  "hook": "Learn how to make text more consistent before analysis.",
+  "summary": "Compare lowercasing, punctuation handling, removing common words, and grouping related word forms. Examine how each preparation step changes the text that a model receives and why the choice depends on the task.",
   "learn": [
    "Case folding and punctuation",
    "Stopword removal",
@@ -771,8 +771,8 @@
  },
  "text_token_indexing": {
   "motif": "tokens",
-  "hook": "Turn words into the numbers models need.",
-  "summary": "Build a vocabulary, map tokens to IDs and handle real-world text with word frequencies.",
+  "hook": "Learn how to convert text tokens into numerical identifiers.",
+  "summary": "Build a vocabulary and assign an identifier to each token so text can be processed by a model. Use word frequencies to prepare the vocabulary, encode category labels, and apply the mappings to a real dataset.",
   "learn": [
    "Create vocabulary and mappings",
    "Prepare class labels",
@@ -781,8 +781,8 @@
  },
  "text_tokenization_basics": {
   "motif": "tokens",
-  "hook": "Before language models, there are tokens.",
-  "summary": "Strings become tokens. Compare character and word tokenization and see why the choice matters.",
+  "hook": "Learn how to split text into tokens for language processing.",
+  "summary": "Explore tokenization, the step that divides text into smaller units for a model to process. Compare character-level and word-level approaches, and examine how the choice affects the resulting text representation.",
   "learn": [
    "From strings to tokens",
    "Character tokenization",
@@ -791,8 +791,8 @@
  },
  "time_series_analysis_overview": {
   "motif": "series",
-  "hook": "Understand the past, watch the present, predict the future.",
-  "summary": "Learn the vocabulary and common tasks of time series analysis before you pick a model.",
+  "hook": "Learn how to identify common tasks in time series analysis.",
+  "summary": "Explore data recorded over time and the vocabulary used to describe it. Review tasks involving historical patterns, monitoring, and forecasting before moving on to specific time series models.",
   "learn": [
    "Basic definitions",
    "Understanding the past",
@@ -801,8 +801,8 @@
  },
  "transformers_basic_architecture": {
   "motif": "attention",
-  "hook": "The architecture that changed AI.",
-  "summary": "Build the transformer piece by piece: attention, feed-forward layers, encoder, decoder and everything in between.",
+  "hook": "Learn how to connect the main components of a transformer.",
+  "summary": "Work through attention, feedforward layers, and the encoder and decoder components of a transformer. Explore how these parts process an input sequence and produce outputs within the complete architecture.",
   "learn": [
    "Multi-head attention and feed-forward layers",
    "Encoder and decoder",
@@ -811,8 +811,8 @@
  },
  "tsa_autoregressive_models_basics": {
   "motif": "series",
-  "hook": "Predict the next value from the last few.",
-  "summary": "An AR model regresses a series on its own past. Learn the assumptions and fit one with least squares.",
+  "hook": "Learn how to predict time series values from earlier observations.",
+  "summary": "Explore autoregressive models, which estimate a value using past values from the same series. Define the model, review its assumptions, and fit its parameters using least squares, a method that minimises squared prediction errors.",
   "learn": [
    "Model definition",
    "Core assumptions",
@@ -821,8 +821,8 @@
  },
  "tsa_moving_average_models_basics": {
   "motif": "series",
-  "hook": "Model a series by its recent shocks.",
-  "summary": "MA models describe a series through past errors. Learn the assumptions, invertibility and how to fit one.",
+  "hook": "Learn how to model time series using past prediction errors.",
+  "summary": "Explore a time series model that relates observations to current and past random errors. Review its assumptions, understand when those errors can be recovered from observations, and work through fitting the model.",
   "learn": [
    "Model definition",
    "Invertibility",
@@ -831,8 +831,8 @@
  },
  "vector_space_model_basics": {
   "motif": "vectors",
-  "hook": "Represent documents as vectors, then search them.",
-  "summary": "Term-document matrices and TF-IDF are the foundation of classic search. See each weighting and its uses.",
+  "hook": "Learn how to represent documents with word-based numerical features.",
+  "summary": "Build a table of word values for a collection of documents. Compare marking word presence, counting occurrences, and TF-IDF, which weights words by their frequency within a document and across the collection, then review practical uses.",
   "learn": [
    "Term-document matrix",
    "Binary, TF and TF-IDF weights",
@@ -841,8 +841,8 @@
  },
  "word2vec_basics": {
   "motif": "vectors",
-  "hook": "Words that appear together live together.",
-  "summary": "Word2Vec learns embeddings from context. Understand the distributional hypothesis, CBOW and skip-gram.",
+  "hook": "Learn how to represent words using context with Word2Vec.",
+  "summary": "Explore how words used in similar contexts can acquire similar numerical representations, called embeddings. Compare two Word2Vec methods: predicting a word from its neighbours and predicting neighbours from a word.",
   "learn": [
    "The distributional hypothesis",
    "CBOW",
@@ -851,8 +851,8 @@
  },
  "word2vec_training_from_scratch": {
   "motif": "vectors",
-  "hook": "Train your own word embeddings.",
-  "summary": "Preprocess reviews, build a vocabulary, define a CBOW model and inspect what it learned.",
+  "hook": "Learn how to train word embeddings from a text dataset.",
+  "summary": "Prepare review text, build a vocabulary, and train a model that predicts a word from nearby words. Use this Word2Vec approach to learn numerical word representations, then inspect the resulting embeddings.",
   "learn": [
    "Prepare the data and vocabulary",
    "Define and train the CBOW model",
@@ -861,8 +861,8 @@
  },
  "word_text_embeddings_overview": {
   "motif": "vectors",
-  "hook": "A map of how machines represent meaning.",
-  "summary": "Sparse or dense, word or text: get the big picture of embeddings before diving into one.",
+  "hook": "Learn how to compare numerical representations of words and text.",
+  "summary": "Explore why language models need numerical representations of text. Compare sparse representations, which contain many zeros, with dense representations, and review approaches for representing individual words and longer text.",
   "learn": [
    "Why we need good embeddings",
    "Sparse embeddings",
@@ -871,8 +871,8 @@
  },
  "word_tokenizer_implementation": {
   "motif": "tokens",
-  "hook": "Write a word tokenizer from scratch.",
-  "summary": "Define scope and assumptions, handle alignment and implement a basic tokenization algorithm.",
+  "hook": "Learn how to implement a basic word tokenizer.",
+  "summary": "Define what your tokenizer should handle and the assumptions it makes about text. Build an algorithm that separates text into word tokens while keeping track of their positions in the original text.",
   "learn": [
    "Purpose and assumptions",
    "Alignment with the original text",
@@ -881,8 +881,8 @@
  },
  "wordpiece_tokenization": {
   "motif": "tokens",
-  "hook": "The tokenizer behind BERT, built from scratch.",
-  "summary": "WordPiece picks merges differently from BPE. Compare intuition, learning and tokenization algorithms.",
+  "hook": "Learn how to split text into reusable word parts with WordPiece.",
+  "summary": "Explore how WordPiece splits text into smaller pieces and chooses which pieces to combine during vocabulary learning. Compare it with byte-pair encoding, then work through vocabulary creation, tokenization, and decoding.",
   "learn": [
    "WordPiece versus BPE",
    "Learn the vocabulary",
