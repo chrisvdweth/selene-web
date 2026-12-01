@@ -5,7 +5,7 @@ import TeaserArt from "../../../components/TeaserArt.astro";
 import { ArrowIcon } from "../../../components/Icon";
 import { categoryKey, requiredBy, topics, unlockedBy, type Topic } from "../../../lib/topics";
 import { teaserFor } from "../../../lib/teasers";
-import { colabUrl, notebookUrl } from "../../../lib/notebook-links";
+import { colabUrl, notebookUrl, originalSourceUrl, standaloneDownloadUrl } from "../../../lib/notebook-links";
 
 export function getStaticPaths() {
   return topics.map((t) => ({ params: { id: t.id }, props: { topic: t } }));
@@ -15,6 +15,8 @@ const { topic } = Astro.props as { topic: Topic };
 const teaser = teaserFor(topic);
 const readUrl = notebookUrl(topic.notebook);
 const colab = topic.standalone ? colabUrl(topic.standalone) : null;
+const download = topic.standalone ? standaloneDownloadUrl(topic.standalone) : null;
+const source = originalSourceUrl(topic.notebook);
 const required = requiredBy(topic.id);
 const unlocked = unlockedBy(topic.id);
 ---
@@ -31,9 +33,19 @@ const unlocked = unlockedBy(topic.id);
         <p class="teaser-hook">{teaser.hook}</p>
         <p class="teaser-summary">{teaser.summary}</p>
         <div class="actions">
-          <a class="button-primary button-hero" href={readUrl}>Read the full notebook<ArrowIcon /></a>
-          {colab && <a class="button-ghost" href={colab} target="_blank" rel="noreferrer">Run in Colab</a>}
+          <a class="button-primary button-hero" href={readUrl} target="_blank" rel="noopener noreferrer" aria-label="Read the full notebook (opens in a new tab)">Read the full notebook<ArrowIcon /></a>
           <ProgressToggle topicId={topic.id} client:load />
+          <details class="topic-options">
+            <summary class="button-ghost">
+              More options
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <div class="topic-options-list">
+              {colab && <a href={colab} target="_blank" rel="noopener noreferrer">Run in Colab</a>}
+              {download && <a href={download} download>Download .ipynb</a>}
+              <a href={source} target="_blank" rel="noopener noreferrer">View source</a>
+            </div>
+          </details>
         </div>
       </div>
     </header>
@@ -69,7 +81,28 @@ const unlocked = unlockedBy(topic.id);
   </article>
 </BaseLayout>
 
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".topic-options").forEach((options) => {
+    options.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && options.open) {
+        options.open = false;
+        options.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !options.contains(event.target)) options.open = false;
+    });
+  });
+</script>
+
 <style>
+  .topic-options { position: relative; }
+  .topic-options summary { list-style: none; cursor: pointer; }
+  .topic-options summary::-webkit-details-marker { display: none; }
+  .topic-options[open] summary svg { transform: rotate(180deg); }
+  .topic-options-list { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 10; display: grid; min-width: 12rem; width: max-content; max-width: calc(100vw - 2rem); padding: .375rem; border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--surface); }
+  .topic-options-list a { display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border-radius: var(--r-control); color: var(--ink); text-decoration: none; }
+  .topic-options-list a:hover, .topic-options-list a:focus-visible { background: var(--inset); }
   .teaser { --teaser-accent: var(--cat-foundations); display: grid; gap: 2rem; width: 100%; margin-inline: auto; padding-block: 2rem 3rem; }
   .teaser-hero, .teaser-copy, .teaser-summary { width: 100%; max-width: none; min-width: 0; }
   .teaser.cat-deep-learning { --teaser-accent: var(--cat-deep-learning); }
