@@ -942,8 +942,7 @@ p {
   color: var(--ink);
 }
 
-/* Action row sits between the title block and the summary, so the eye lands
-   on title → button before any prose. */
+/* The overview action follows the topic description. */
 .selected-topic .actions {
   margin: var(--s5) 0 var(--s5);
   gap: var(--s4);
@@ -953,6 +952,8 @@ p {
 .diagram-region {
   min-width: 0;
 }
+
+.connections-toggle, .connection-view { display: none; }
 
 /* A long chain scrolls inside its own window rather than pushing the wire
    lists and the rest of the page several screens down. The cap is generous —
@@ -1972,6 +1973,25 @@ p {
     padding: var(--s5) var(--s4);
     gap: var(--s6);
   }
+
+  .selected-topic { display: flex; flex-direction: column; gap: var(--s3); }
+  .selected-topic h2, .selected-topic-meta { margin-bottom: 0; }
+  .selected-topic-meta { gap: var(--s2) var(--s3); }
+  .selected-topic-meta .data { font: 400 var(--t-ui)/1.5 var(--f-ui); }
+  .selected-topic .actions { margin: var(--s1) 0 0; }
+
+  .connections-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; min-height: 48px; padding: var(--s4) 0; border: 0; border-top: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .connections-toggle-title { display: block; font-size: var(--t-body); font-weight: 600; }
+  .connections-preview { display: block; margin-top: var(--s1); font-size: var(--t-ui); color: var(--muted); }
+  .connections-toggle > svg { flex: none; transform: rotate(90deg); }
+  .connections-toggle[aria-expanded="true"] > svg { transform: rotate(-90deg); }
+  .connections-content[data-expanded="false"] { display: none; }
+  .connections-content .scope, .connection-heading, .connection-panel-title { display: none; }
+  .connection-heading.has-map-link { display: flex; margin-bottom: var(--s3); }
+  .connection-heading .rule-links { margin-left: 0; }
+  .connection-view { display: grid; gap: var(--s2); margin-bottom: var(--s4); font-size: var(--t-ui); font-weight: 600; }
+  .connection-view .select, .connection-view select { width: 100%; min-width: 0; }
+  .connection-view select { min-height: 48px; font-size: var(--t-body); }
 
   .index-row {
     grid-template-columns: 1fr;

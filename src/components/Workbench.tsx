@@ -1,5 +1,5 @@
 import CompletionMark from "./CompletionMark";
-import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useState, type MouseEvent } from "react";
 import DependencyDiagram, { type Tier } from "./DependencyDiagram";
 import { localTiers } from "./LocalDependencies";
 import { ArrowIcon, SearchIcon } from "./Icon";
@@ -175,6 +175,8 @@ export default function Workbench({
   );
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [topicAnnouncement, setTopicAnnouncement] = useState("");
+  const [connectionsOpen, setConnectionsOpen] = useState(false);
+  const connectionsId = useId();
 
   const selected = selectedId ? byId[selectedId] : undefined;
 
@@ -252,7 +254,13 @@ export default function Workbench({
   const tiers = useMemo(() => selected ? tiersFor(scope, selected, () => true) : [], [scope, selected]);
 
   const neighbours = tiers.reduce((n, tier) => n + (tier.kind === "subject" ? 0 : tier.items.length), 0);
-  const onPath = selected ? requiredBy(selected.id).length + unlockedBy(selected.id).length > 0 : false;
+  const prerequisiteCount = selected ? requiredBy(selected.id).length : 0;
+  const followingCount = selected ? unlockedBy(selected.id).length : 0;
+  const onPath = prerequisiteCount + followingCount > 0;
+  const connectionPreview = [
+    prerequisiteCount ? `${prerequisiteCount} prerequisite${prerequisiteCount === 1 ? "" : "s"}` : "",
+    followingCount ? `${followingCount} follow-on topic${followingCount === 1 ? "" : "s"}` : "",
+  ].filter(Boolean).join(" · ") || "Browse related topics";
   const curated = selected ? curatedIds.has(selected.id) : false;
   const activeScope = SCOPES.find((s) => s.id === scope) ?? SCOPES[0];
 
@@ -379,28 +387,10 @@ export default function Workbench({
         <div className="topic-browser-main">
           {selected ? <>
           <article className="selected-topic">
-            <p className="rule-label">Selected topic</p>
-            <p className="data">Progress on this device · {completed.size} of {topics.length} completed</p>
             <h2>{selected.title}</h2>
             <div className="selected-topic-meta">
               <span className={`cat cat-${categoryKey(selected.category)}`}>{selected.category}</span>
-              <span className="data">
-                {selected.subtopic} · {selected.difficulty}
-              </span>
-            </div>
-            {/* The one action on the page comes before the prose, and is the
-                only button-shaped thing in the card. */}
-            <div className="actions">
-              <a className="button-primary button-hero" href={`/topics/${selected.id}`}>
-                View topic overview
-                <ArrowIcon />
-              </a>
-              <button className="button-ghost button-completion" type="button" aria-pressed={completed.has(selected.id)} onClick={() => {
-                setTopicCompleted(selected.id, !completed.has(selected.id));
-                setCompleted(completedTopics());
-              }}>
-                {completed.has(selected.id) ? "Mark as not completed" : "Mark as completed"}
-              </button>
+              <span className="data">{selected.difficulty}</span>
             </div>
             <p className="selected-topic-summary">
               {readableIntro(selected.intro)}
@@ -416,11 +406,29 @@ export default function Workbench({
                 </span>
               )}
             </p>
+            <div className="actions">
+              <a className="button-primary button-hero" href={`/topics/${selected.id}`}>
+                View topic overview
+                <ArrowIcon />
+              </a>
+              <button className="button-ghost button-completion" type="button" aria-pressed={completed.has(selected.id)} onClick={() => {
+                setTopicCompleted(selected.id, !completed.has(selected.id));
+                setCompleted(completedTopics());
+              }}>
+                {completed.has(selected.id) ? "Mark as not completed" : "Mark as completed"}
+              </button>
+            </div>
           </article>
 
-          <section className="diagram-region" aria-labelledby="diagram-heading">
-            <p className="rule-label" id="diagram-heading">
-              {activeScope.panel}
+          <section className="diagram-region" aria-label="Topic connections">
+            <button className="connections-toggle" type="button" aria-expanded={connectionsOpen}
+              aria-controls={connectionsId} onClick={() => setConnectionsOpen((open) => !open)}>
+              <span><span className="connections-toggle-title">Explore connections</span><span className="connections-preview">{connectionPreview}</span></span>
+              <ArrowIcon />
+            </button>
+            <div className="connections-content" id={connectionsId} data-expanded={connectionsOpen}>
+            <p className={`rule-label connection-heading${onPath ? " has-map-link" : ""}`} id="diagram-heading">
+              <span className="connection-panel-title">Connections</span>
               {onPath && (
                 <span className="rule-links">
                   <a className="link-control" href={`/graph?focus=${selected.id}`}>
@@ -430,6 +438,14 @@ export default function Workbench({
                 </span>
               )}
             </p>
+            <label className="connection-view">
+              <span>Connection view</span>
+              <span className="select">
+                <select aria-label="Connection view" value={scope} onChange={(event) => show(selected.id, event.target.value as Scope)}>
+                  {SCOPES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                </select>
+              </span>
+            </label>
             <div className="scope">
               {SCOPES.map((item) => (
                 <a
@@ -460,15 +476,12 @@ export default function Workbench({
               onSelect={select}
             />
 
-            {/* A chain view with nothing in it is not an unmapped topic — a
-                root has no prerequisites and a leaf unlocks nothing, and the
-                diagram already says so. The note is for a notebook that no
-                path reaches at all. */}
-            {neighbours === 0 && (scope === "nearby" || !onPath) && (
+            {neighbours === 0 && scope === "nearby" && (
               <div className="diagram-note">
-                <h3>{scope === "nearby" ? `Nothing else in ${selected.category} yet` : "Not on a path yet"}</h3>
+                <h3>Nothing else in {selected.category} yet</h3>
               </div>
             )}
+            </div>
           </section>
           </> : <div className="empty">
             <h2>Select a topic to explore</h2>
