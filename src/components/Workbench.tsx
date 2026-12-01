@@ -174,6 +174,7 @@ export default function Workbench({
     initialId && byId[initialId] ? initialId : undefined
   );
   const [completed, setCompleted] = useState<Set<string>>(new Set());
+  const [topicAnnouncement, setTopicAnnouncement] = useState("");
 
   const selected = selectedId ? byId[selectedId] : undefined;
 
@@ -291,12 +292,38 @@ export default function Workbench({
 
       <div className="topic-browser-body">
         <nav className="topic-browser-index" aria-label="Notebook index">
-          <p className="rule-label">
+          <p className="rule-label topic-index-heading">
             Index
             <span className="data" id="topic-count">
               {shown.length} / {topics.length}
             </span>
           </p>
+          {shown.length > 0 && <label className="topic-mobile-selector">
+            <span className="topic-mobile-selector-label">
+              <span>Choose a topic</span>
+              <span className="data" aria-hidden="true">{shown.length} available</span>
+            </span>
+            <span className="select">
+              <select aria-label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
+                onChange={(event) => {
+                  const topic = byId[event.target.value];
+                  if (!topic) return;
+                  show(topic.id, scope);
+                  setTopicAnnouncement(`${topic.title} selected. Topic details updated below.`);
+                }}>
+                <option value="" disabled>Select a topic</option>
+                {selected && !shown.some((topic) => topic.id === selected.id) && (
+                  <optgroup label="Current selection (outside filters)">
+                    <option value={selected.id}>{selected.title}</option>
+                  </optgroup>
+                )}
+                {grouped.map(([group, items]) => <optgroup key={group} label={group}>
+                  {items.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}</option>)}
+                </optgroup>)}
+              </select>
+            </span>
+          </label>}
+          <span className="sr-only" role="status">{topicAnnouncement}</span>
           {shown.length ? (
             <div className="index-scroll">
               {grouped.map(([group, items]) => (
@@ -445,7 +472,7 @@ export default function Workbench({
           </section>
           </> : <div className="empty">
             <h2>Select a topic to explore</h2>
-            <p>Choose a notebook from the list to see its overview, prerequisites, and completion status.</p>
+            <p>Choose a topic to see its overview, prerequisites, and completion status.</p>
           </div>}
         </div>
       </div>

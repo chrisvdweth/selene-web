@@ -805,6 +805,8 @@ p {
   background: var(--inset);
 }
 
+.topic-mobile-selector { display: none; }
+
 /* The list scrolls within the rail, then hands scrolling back to the page
    when it reaches either end. */
 .index-scroll {
@@ -1614,6 +1616,7 @@ p {
 .path-sidebar { position: sticky; top: 84px; min-width: 0; padding: var(--s2) 0; }
 .path-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
 .path-sidebar-heading h2 { margin: 0; font-family: var(--f-ui); font-size: var(--t-ui); font-weight: 600; }
+.path-mobile-selector { display: none; }
 .path-index { display: grid; gap: var(--s1); max-height: calc(100dvh - 180px); overflow-y: auto; padding: var(--s1); margin: calc(-1 * var(--s1)); }
 .path-index button { display: grid; gap: var(--s2); width: 100%; min-height: 64px; padding: var(--s3); border: 1px solid transparent; border-radius: var(--r-control); background: transparent; color: var(--ink); font: inherit; font-size: var(--t-ui); text-align: left; cursor: pointer; }
 .path-index button:hover { background: var(--surface); }
@@ -1657,9 +1660,12 @@ p {
   .path-switcher .learning-path > ol > li { grid-template-columns: 1fr; gap: var(--s4); }
 }
 @media (max-width: 700px) {
-  .path-switcher { grid-template-columns: minmax(0, 1fr); }
+  .path-switcher { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .path-sidebar { position: static; }
-  .path-index { max-height: 16rem; }
+  .path-switcher .path-sidebar-heading, .path-switcher .path-index { display: none; }
+  .path-mobile-selector { display: grid; gap: var(--s2); font-size: var(--t-ui); font-weight: 600; }
+  .path-mobile-selector .select, .path-mobile-selector select { width: 100%; min-width: 0; }
+  .path-mobile-selector select { min-height: 48px; font-size: var(--t-body); }
   .path-switcher .learning-path > header,
   .path-switcher .learning-path > ol > li { padding-inline: 0; }
 }
@@ -1722,7 +1728,6 @@ p {
 .learning-path ul li:last-child { border-bottom: 0; }
 .learning-path ul a { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; text-decoration: none; font-weight: 600; }
 .learning-path ul a:hover { color: var(--blue-ink); }
-.learning-path > ol > li.is-complete { background: color-mix(in srgb, var(--mint) 8%, transparent); }
 @media (max-width: 700px) { .learning-path > header { display: grid; } .learning-path > ol > li { grid-template-columns: 1fr; gap: var(--s4); } }
 .prose-layout {
   display: grid;
@@ -1955,12 +1960,13 @@ p {
     border-bottom: 1px solid var(--rule);
   }
 
-  /* Stacked, the rail has no column to take its height from, so the scroll
-     window is stated outright. */
-  .index-scroll {
-    flex: 0 0 320px;
-    min-height: 0;
-  }
+  /* A compact picker keeps the selected topic directly below the controls. */
+  .topic-browser-index .topic-index-heading,
+  .topic-browser-index .index-scroll { display: none; }
+  .topic-mobile-selector { display: grid; gap: var(--s2); font-size: var(--t-ui); font-weight: 600; }
+  .topic-mobile-selector-label { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+  .topic-mobile-selector .select, .topic-mobile-selector select { width: 100%; min-width: 0; }
+  .topic-mobile-selector select { min-height: 48px; font-size: var(--t-body); }
 
   .topic-browser-main {
     padding: var(--s5) var(--s4);
