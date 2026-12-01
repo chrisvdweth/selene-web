@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import paths from "../src/data/learning-paths.json";
-import { firstUnfinished, pathContext, pathLessons, pathNotebookUrl, pathsForTopic } from "../src/lib/learning-paths";
+import { firstUnfinished, pathContext, pathLessons, pathTopicUrl, pathsForTopic } from "../src/lib/learning-paths";
 
 describe("learning path navigation", () => {
   const path = paths[0];
@@ -44,8 +44,8 @@ describe("learning path navigation", () => {
     expect(firstUnfinished(withMissing, new Set())).toBe("numpy-basic-tutorial");
   });
 
-  it("preserves path context in notebook links", () => {
-    expect(pathNotebookUrl("linear-regression", path.id)).toBe("/topics/linear-regression/read?path=learning-from-data");
+  it("opens topic overviews while preserving path context", () => {
+    expect(pathTopicUrl("linear-regression", path.id)).toBe("/topics/linear-regression?path=learning-from-data");
   });
 
   it("offers every membership and follows the chosen path for a shared notebook", () => {

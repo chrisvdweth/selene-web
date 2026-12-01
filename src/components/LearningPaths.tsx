@@ -4,7 +4,7 @@ import { ArrowIcon } from "./Icon";
 import paths from "../data/learning-paths.json";
 import { byId } from "../lib/topics";
 import { completedTopics, deviceId } from "../lib/device-progress";
-import { firstUnfinished, pathLessons, pathNotebookUrl } from "../lib/learning-paths";
+import { firstUnfinished, pathLessons, pathTopicUrl } from "../lib/learning-paths";
 
 const SELECTION_KEY = "selene-home-path";
 
@@ -109,7 +109,7 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
               <p className="data" aria-label={`${state.completed} of ${state.lessons.length} notebooks complete`}>
                 {state.completed} / {state.lessons.length} complete
               </p>
-              {ready && destination && <a className={resumeId ? "button-primary button-hero" : "button-ghost"} href={pathNotebookUrl(destination, path.id)}>
+              {ready && destination && <a className={resumeId ? "button-primary button-hero" : "button-ghost"} href={pathTopicUrl(destination, path.id)}>
                 {resumeId ? "Resume path" : "Review path"}
                 {resumeId && <ArrowIcon />}
               </a>}
@@ -126,7 +126,7 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
                 </div>
                 <ul>
                   {stage.lessons.map((id) => byId[id] && <li key={id}>
-                    <a href={pathNotebookUrl(id, path.id)}>
+                    <a href={pathTopicUrl(id, path.id)}>
                       <span className="lesson-title">{byId[id].title}<CompletionMark completed={completed.has(id)} /></span>
                       <span className="data">{byId[id].difficulty}</span>
                     </a>

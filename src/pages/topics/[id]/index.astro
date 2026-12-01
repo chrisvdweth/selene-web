@@ -5,7 +5,7 @@ import TeaserArt from "../../../components/TeaserArt.astro";
 import { ArrowIcon } from "../../../components/Icon";
 import { categoryKey, requiredBy, topics, unlockedBy, type Topic } from "../../../lib/topics";
 import { teaserFor } from "../../../lib/teasers";
-import { colabUrl } from "../../../lib/notebook-links";
+import { colabUrl, notebookUrl } from "../../../lib/notebook-links";
 
 export function getStaticPaths() {
   return topics.map((t) => ({ params: { id: t.id }, props: { topic: t } }));
@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const { topic } = Astro.props as { topic: Topic };
 const teaser = teaserFor(topic);
-const readUrl = `/topics/${topic.id}/read`;
+const readUrl = notebookUrl(topic.notebook);
 const colab = topic.standalone ? colabUrl(topic.standalone) : null;
 const required = requiredBy(topic.id);
 const unlocked = unlockedBy(topic.id);

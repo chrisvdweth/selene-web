@@ -1,0 +1,7 @@
+.notebook-toolbar{position:sticky;top:0;z-index:20;max-width:52rem;margin:auto;padding:.5rem 1rem;background:var(--canvas);color:var(--ink);border-bottom:1px solid var(--rule);font:500 .8125rem/1.4 Inter,system-ui,sans-serif}
+.notebook-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.375rem .75rem}
+.notebook-toolbar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:inherit}
+.notebook-toolbar a{text-underline-offset:.2em}.notebook-toolbar a:hover{color:var(--muted)}
+.notebook-toolbar :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:600px){.notebook-toolbar{position:static}}
+@media print{.notebook-toolbar{display:none}}

@@ -207,7 +207,7 @@ function resumeReading(file) {
     setTimeout(function () { watch.disconnect(); }, 2500);
   });
 }
-const page = (title, body, file) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main><script>(${resumeReading})(${JSON.stringify(file).replaceAll("<", "\\u003c")})</script></body></html>`;
+const page = (title, body, file) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style><link rel="stylesheet" href="/notebook-toolbar.css"><script type="module" src="/notebook-toolbar.js"></script></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main><script>(${resumeReading})(${JSON.stringify(file).replaceAll("<", "\\u003c")})</script></body></html>`;
 
 /* Transparent PNG/SVG artwork is drawn for a light page, so it always sits on a light bluish panel. */
 const media = (inner) => `<span class="media">${inner}</span>`;

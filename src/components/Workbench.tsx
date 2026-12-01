@@ -365,7 +365,7 @@ export default function Workbench({
                 only button-shaped thing in the card. */}
             <div className="actions">
               <a className="button-primary button-hero" href={`/topics/${selected.id}`}>
-                Open the notebook
+                View topic overview
                 <ArrowIcon />
               </a>
               <button className="button-ghost button-completion" type="button" aria-pressed={completed.has(selected.id)} onClick={() => {
