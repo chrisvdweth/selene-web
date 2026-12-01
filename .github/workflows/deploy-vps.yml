@@ -1,0 +1,105 @@
+name: Deploy public website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selene-vps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://seleneweb.chrisvdw.net
+    env:
+      SITE_URL: https://seleneweb.chrisvdw.net
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      RELEASE: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check deployment settings
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          for name in VPS_HOST VPS_USER VPS_SSH_KEY VPS_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing $name. See VPS_CICD_SETUP.md."
+              exit 1
+            fi
+          done
+          [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/prepare-vps.mjs
+      - run: npm run verify:release
+      - name: Record deployed revision
+        run: printf '%s\n' "$GITHUB_SHA" > dist/deployment-version.txt
+      - name: Configure verified SSH connection
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host *
+            BatchMode yes
+            StrictHostKeyChecking yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+          EOF
+      - name: Upload a complete release
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" "mkdir /var/www/selene-web/releases/$RELEASE"
+          rsync -az --chmod=D755,F644 dist/ "$VPS_USER@$VPS_HOST:/var/www/selene-web/releases/$RELEASE/"
+      - name: Activate the release
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" "bash -s -- '$RELEASE'" <<'REMOTE'
+          set -euo pipefail
+          release="$1"
+          cd /var/www/selene-web
+          test -s "releases/$release/index.html"
+          test -s "releases/$release/deployment-version.txt"
+          test -d "releases/$release/download"
+          if [ -e current ] && [ ! -L current ]; then
+            echo 'current must be a symlink; refusing to replace a directory.' >&2
+            exit 1
+          fi
+          ln -s "releases/$release" "current-$release"
+          mv -Tf "current-$release" current
+          REMOTE
+      - name: Verify the public revision
+        run: |
+          for attempt in 1 2 3 4 5; do
+            revision=$(curl --fail --silent --show-error --max-time 20 "$SITE_URL/deployment-version.txt?release=$RELEASE") || revision=''
+            if [ "$revision" = "$GITHUB_SHA" ]; then
+              echo "Published $GITHUB_SHA to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Release activated, but public revision verification failed. Inspect the site; see rollback instructions.'
+          exit 1
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts ~/.ssh/config
