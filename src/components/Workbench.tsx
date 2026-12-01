@@ -1,3 +1,4 @@
+import SelectControl from "./SelectControl";
 import CompletionMark from "./CompletionMark";
 import { useCallback, useEffect, useId, useMemo, useState, type MouseEvent } from "react";
 import DependencyDiagram, { type Tier } from "./DependencyDiagram";
@@ -312,23 +313,19 @@ export default function Workbench({
               <span className="data" aria-hidden="true">{shown.length} available</span>
             </span>
             <span className="select">
-              <select aria-label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
+              <SelectControl label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
+                placeholder="Select a topic"
                 onChange={(event) => {
                   const topic = byId[event.target.value];
                   if (!topic) return;
                   show(topic.id, scope);
                   setTopicAnnouncement(`${topic.title} selected. Topic details updated below.`);
-                }}>
-                <option value="" disabled>Select a topic</option>
-                {selected && !shown.some((topic) => topic.id === selected.id) && (
-                  <optgroup label="Current selection (outside filters)">
-                    <option value={selected.id}>{selected.title}</option>
-                  </optgroup>
-                )}
-                {grouped.map(([group, items]) => <optgroup key={group} label={group}>
-                  {items.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}</option>)}
-                </optgroup>)}
-              </select>
+                }}
+                options={[
+                  ...(selected && !shown.some((topic) => topic.id === selected.id)
+                    ? [{ value: selected.id, label: selected.title, group: "Current selection (outside filters)" }] : []),
+                  ...grouped.flatMap(([group, items]) => items.map((topic) => ({ value: topic.id, label: topic.title, group }))),
+                ]} />
             </span>
           </label>}
           <span className="sr-only" role="status">{topicAnnouncement}</span>
@@ -441,9 +438,9 @@ export default function Workbench({
             <label className="connection-view">
               <span>Connection view</span>
               <span className="select">
-                <select aria-label="Connection view" value={scope} onChange={(event) => show(selected.id, event.target.value as Scope)}>
-                  {SCOPES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-                </select>
+                <SelectControl label="Connection view" value={scope}
+                  onChange={(event) => show(selected.id, event.target.value as Scope)}
+                  options={SCOPES.map((item) => ({ value: item.id, label: item.label }))} />
               </span>
             </label>
             <div className="scope">

@@ -2043,3 +2043,24 @@ p {
 .path-empty { align-self: stretch; padding: var(--s6); }
 .path-empty h2 { margin: 0; }
 .path-empty p { margin: var(--s2) 0 0; color: var(--muted); }
+
+/* Shared themed choice popovers, matching the overview's More options menu. */
+.custom-select { display: inline-flex; min-width: 0; width: 100%; }
+.select .custom-select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; min-width: 0; min-height: 44px; padding: .5rem var(--s3); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-control); color: var(--ink); font: 600 var(--t-meta)/1.5 var(--f-ui); text-align: left; cursor: pointer; }
+.select .custom-select-trigger:hover { border-color: var(--rule-strong); }
+.select .custom-select-trigger:disabled { opacity: .55; cursor: default; }
+.custom-select [hidden], .select .custom-select-trigger[hidden] { display: none; }
+.select:has(.custom-select-trigger:not([hidden]))::after { display: none; }
+.custom-select-caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.custom-select-trigger svg { flex: none; }
+.custom-select-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.custom-select-popup { position: fixed; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; padding: .375rem; border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: 400 var(--t-body)/1.5 var(--f-ui); }
+.custom-select-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 44px; padding: .5rem .75rem; border-radius: var(--r-control); overflow-wrap: anywhere; cursor: pointer; }
+.custom-select-option svg { flex: none; }
+.custom-select-option.is-active { background: var(--inset); }
+.custom-select-option[aria-selected="true"] { font-weight: 600; }
+.custom-select-option[aria-disabled="true"] { opacity: .55; cursor: default; }
+.custom-select-group { padding: .75rem .75rem .25rem; color: var(--muted); font: 500 var(--t-meta)/1.5 var(--f-ui); text-transform: uppercase; letter-spacing: .06em; }
+@media(max-width:760px) {
+  .path-mobile-selector .custom-select-trigger, .topic-mobile-selector .custom-select-trigger, .connection-view .custom-select-trigger { min-height: 48px; font-size: var(--t-body); }
+}
