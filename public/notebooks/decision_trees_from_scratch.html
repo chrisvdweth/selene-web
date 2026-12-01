@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Decision Trees From Scratch</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Decision Trees — Implementation from Scratch</h2><p>Decision Trees are among the most intuitive and widely used machine learning models. Their appeal comes from the fact that they mimic a sequence of human-like decisions: at each step, the model asks a simple question about the data and progressively narrows down the prediction. Despite their conceptual simplicity, Decision Trees form the foundation of many powerful modern machine learning methods, including Random Forests and Gradient Boosted Trees. Understanding how they operate internally provides valuable insight into core machine learning concepts such as recursive partitioning, impurity reduction, model complexity, and overfitting.</p><p>In practice, most developers rely on highly optimized libraries such as <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> to train Decision Trees with only a few lines of code. While these implementations are efficient and production-ready, they often abstract away the underlying mechanics that make the algorithm work. This notebook takes the opposite approach: instead of treating the model as a black box, we will build simplified versions of the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener noreferrer">undefined</a> class and the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html" rel="noopener noreferrer">undefined</a> class from scratch in order to understand each component of the learning process in detail.</p><p>The implementations in this notebook follow the general principles of the <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> (Classification and Regression Trees) algorithm. However, to keep the code concise and focused on the key ideas, we make the same two important simplifications as the implementations in <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a>. First, we assume that all input features are numerical. Second, we restrict the tree to binary splits only, meaning each node divides the data into exactly two branches. These constraints allow us to concentrate on the essential logic of split selection, impurity minimization, recursion, stopping criteria, and prediction generation without being distracted by implementation details required for handling more general cases.</p><p>The purpose of this notebook is educational rather than practical. The goal is not to outperform or replace mature machine learning libraries, but to develop a deeper intuition for how Decision Trees operate under the hood. By implementing every step ourselves — from evaluating candidate thresholds to recursively constructing the tree structure — we gain a clearer understanding of both the strengths and limitations of tree-based methods. This hands-on perspective also makes it easier to reason about concepts such as interpretability, computational efficiency, pruning, and ensemble learning methods built on top of Decision Trees.</p><p>Let's dive in!</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Decision Trees From Scratch</h1><h2>Decision Trees — Implementation from Scratch</h2><p>Decision Trees are among the most intuitive and widely used machine learning models. Their appeal comes from the fact that they mimic a sequence of human-like decisions: at each step, the model asks a simple question about the data and progressively narrows down the prediction. Despite their conceptual simplicity, Decision Trees form the foundation of many powerful modern machine learning methods, including Random Forests and Gradient Boosted Trees. Understanding how they operate internally provides valuable insight into core machine learning concepts such as recursive partitioning, impurity reduction, model complexity, and overfitting.</p><p>In practice, most developers rely on highly optimized libraries such as <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> to train Decision Trees with only a few lines of code. While these implementations are efficient and production-ready, they often abstract away the underlying mechanics that make the algorithm work. This notebook takes the opposite approach: instead of treating the model as a black box, we will build simplified versions of the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener noreferrer">undefined</a> class and the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html" rel="noopener noreferrer">undefined</a> class from scratch in order to understand each component of the learning process in detail.</p><p>The implementations in this notebook follow the general principles of the <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> (Classification and Regression Trees) algorithm. However, to keep the code concise and focused on the key ideas, we make the same two important simplifications as the implementations in <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a>. First, we assume that all input features are numerical. Second, we restrict the tree to binary splits only, meaning each node divides the data into exactly two branches. These constraints allow us to concentrate on the essential logic of split selection, impurity minimization, recursion, stopping criteria, and prediction generation without being distracted by implementation details required for handling more general cases.</p><p>The purpose of this notebook is educational rather than practical. The goal is not to outperform or replace mature machine learning libraries, but to develop a deeper intuition for how Decision Trees operate under the hood. By implementing every step ourselves — from evaluating candidate thresholds to recursively constructing the tree structure — we gain a clearer understanding of both the strengths and limitations of tree-based methods. This hands-on perspective also makes it easier to reason about concepts such as interpretability, computational efficiency, pruning, and ensemble learning methods built on top of Decision Trees.</p><p>Let's dive in!</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-op">%</span>load_ext autoreload
 <span class="tk-op">%</span>autoreload <span class="tk-num">2</span></code></pre></section>
@@ -860,5 +862,117 @@ weighted avg       0.94      0.94      0.94       143
 </pre></section>
 <p>Overall, you should see that the result of our implementation and the one of <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> should be very comparable or even identical. The fact that they are not always identical, despite growing full trees, is that the training and the prediction still involves nondeterministic step when comes to breaking up ties — for example, when two or more splits have the same lowest score during training, or when a leaf node has an equal distribution of class labels during prediction.</p><p><strong>Discussion:</strong> Note that this worked example only focused on the usage of the two custom classes <code>SeleneDecisionTreeClassifier</code> and <code>SeleneDecisionTreeClassifier</code>. In practice, particularly when working with real-world data, we would also need to perform hyperparameter tuning using cross validation to actually find the best values for <code>max_depth</code>, <code>min_samples_split</code>, and <code>max_features</code> — the implementations of <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a> provide even more hyperparameters. However, hyperparameter tuning is beyond the scope of this notebook.</p>
 <hr>
-<h2>Summary</h2><p>This notebook presented a <strong>from-scratch implementation of Decision Trees</strong> for both classification and regression tasks while closely mimicking the design and behavior of the implementations provided by <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a>. The goal was not merely to build a working model, but to look "under the hood" of the Decision Tree learning algorithm and gain a deeper understanding of how trees recursively partition the feature space. By implementing the core components manually — including split evaluation, impurity scoring, recursive tree growth, and prediction — the notebook illustrated the fundamental ideas that make Decision Trees effective supervised learning models.</p><p>An important takeaway from the notebook was that Decision Trees are <strong>greedy learning</strong> algorithms that repeatedly perform locally optimal splits in order to construct a hierarchical representation of the data. The notebook also illustrated practical considerations such as stopping criteria, overfitting in fully grown trees, and the role of hyperparameters such as maximum depth or minimum samples per split. Understanding these aspects helps explain both the strengths and limitations of Decision Trees in real-world machine learning applications.</p><p>A solid understanding of Decision Trees is particularly valuable because they form the foundation of many more <strong>advanced tree-ensemble methods</strong>. Models such as Random Forests and Gradient Boosted Trees build directly upon the principles introduced by single Decision Trees and often achieve state-of-the-art performance on structured or tabular datasets. Consequently, understanding how individual Decision Trees operate provides important intuition for understanding why these more sophisticated ensemble techniques work so well in practice.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>This notebook presented a <strong>from-scratch implementation of Decision Trees</strong> for both classification and regression tasks while closely mimicking the design and behavior of the implementations provided by <a href="https://scikit-learn.org" rel="noopener noreferrer">scikit-learn</a>. The goal was not merely to build a working model, but to look "under the hood" of the Decision Tree learning algorithm and gain a deeper understanding of how trees recursively partition the feature space. By implementing the core components manually — including split evaluation, impurity scoring, recursive tree growth, and prediction — the notebook illustrated the fundamental ideas that make Decision Trees effective supervised learning models.</p><p>An important takeaway from the notebook was that Decision Trees are <strong>greedy learning</strong> algorithms that repeatedly perform locally optimal splits in order to construct a hierarchical representation of the data. The notebook also illustrated practical considerations such as stopping criteria, overfitting in fully grown trees, and the role of hyperparameters such as maximum depth or minimum samples per split. Understanding these aspects helps explain both the strengths and limitations of Decision Trees in real-world machine learning applications.</p><p>A solid understanding of Decision Trees is particularly valuable because they form the foundation of many more <strong>advanced tree-ensemble methods</strong>. Models such as Random Forests and Gradient Boosted Trees build directly upon the principles introduced by single Decision Trees and often achieve state-of-the-art performance on structured or tabular datasets. Consequently, understanding how individual Decision Trees operate provides important intuition for understanding why these more sophisticated ensemble techniques work so well in practice.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("decision_trees_from_scratch.ipynb")</script></body></html>

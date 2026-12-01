@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Nn Softmax</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>The Softmax Function</h2><p>The <strong>softmax</strong> function is a fundamental building block in modern neural networks, particularly in models designed for multi-class classification. Given a vector of real-valued scores (often called <strong>logits</strong>) softmax transforms them into a <strong>probability distribution</strong> over classes. Each output value lies in the range <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span>, and all outputs sum to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, making them directly interpretable as class probabilities. Intuitively, softmax amplifies differences between scores: larger logits receive disproportionately higher probabilities, while smaller ones are suppressed. This simple transformation allows neural networks to move from arbitrary numerical outputs to meaningful, probabilistic predictions.</p><p>Because of this property, softmax is most commonly used as the final layer in classification networks. Whether in image recognition, natural language processing, or speech understanding, the combination of a linear layer followed by softmax forms the standard interface between a model’s internal representations and its final predictions. Importantly, while softmax itself contains no trainable parameters, it plays a crucial role in shaping the gradients that flow backward through the network during training. Its interaction with the loss function — most often <strong>cross-entropy</strong> — determines how strongly each class influences weight updates in earlier layers.</p><p>To train a neural network end-to-end, we must understand not only how softmax works in the forward pass, but also how to compute its derivative during backpropagation. Unlike elementwise activation functions such as ReLU or sigmoid, <strong>softmax couples all output dimensions</strong>: changing a single input logit affects every output probability. This means its derivative is naturally expressed as a Jacobian matrix, and understanding its structure is key to implementing efficient and numerically stable backward passes. While deep learning frameworks hide these details, the underlying mathematics governs how learning actually happens.</p><p>This notebook explores the softmax function in depth, carefully deriving both the forward computation and the gradients required for backpropagation. By working through these details explicitly, the softmax function becomes more than just a black-box "last layer" and instead a concrete, understandable operation within a computational graph. Developing a solid understanding of foundational components like softmax is essential for truly understanding how neural networks work. While frameworks such as PyTorch and TensorFlow make it easy to build and train models, they abstract away the mechanics of forward and backward passes. By engaging directly with the mathematics and implementations of core layers, we gain deeper insight into model behavior, debugging, optimization, and the design of new architectures — skills that go far beyond simply using existing tools.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Nn Softmax</h1><h2>The Softmax Function</h2><p>The <strong>softmax</strong> function is a fundamental building block in modern neural networks, particularly in models designed for multi-class classification. Given a vector of real-valued scores (often called <strong>logits</strong>) softmax transforms them into a <strong>probability distribution</strong> over classes. Each output value lies in the range <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span>, and all outputs sum to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, making them directly interpretable as class probabilities. Intuitively, softmax amplifies differences between scores: larger logits receive disproportionately higher probabilities, while smaller ones are suppressed. This simple transformation allows neural networks to move from arbitrary numerical outputs to meaningful, probabilistic predictions.</p><p>Because of this property, softmax is most commonly used as the final layer in classification networks. Whether in image recognition, natural language processing, or speech understanding, the combination of a linear layer followed by softmax forms the standard interface between a model’s internal representations and its final predictions. Importantly, while softmax itself contains no trainable parameters, it plays a crucial role in shaping the gradients that flow backward through the network during training. Its interaction with the loss function — most often <strong>cross-entropy</strong> — determines how strongly each class influences weight updates in earlier layers.</p><p>To train a neural network end-to-end, we must understand not only how softmax works in the forward pass, but also how to compute its derivative during backpropagation. Unlike elementwise activation functions such as ReLU or sigmoid, <strong>softmax couples all output dimensions</strong>: changing a single input logit affects every output probability. This means its derivative is naturally expressed as a Jacobian matrix, and understanding its structure is key to implementing efficient and numerically stable backward passes. While deep learning frameworks hide these details, the underlying mathematics governs how learning actually happens.</p><p>This notebook explores the softmax function in depth, carefully deriving both the forward computation and the gradients required for backpropagation. By working through these details explicitly, the softmax function becomes more than just a black-box "last layer" and instead a concrete, understandable operation within a computational graph. Developing a solid understanding of foundational components like softmax is essential for truly understanding how neural networks work. While frameworks such as PyTorch and TensorFlow make it easy to build and train models, they abstract away the mechanics of forward and backward passes. By engaging directly with the mathematics and implementations of core layers, we gain deeper insight into model behavior, debugging, optimization, and the design of new architectures — skills that go far beyond simply using existing tools.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np</code></pre></section>
 <h2>Preliminaries</h2><ul><li>This notebook assumes a basic understanding of calculus and the chain rules, including the general concept of backpropagation train neural networks.</li></ul>
@@ -434,5 +436,117 @@ Gradients for labels [0, 0, 1]: [ 0.01301533  0.21403257 -0.2270479 ]
 </pre></section>
 <p>Of course, compared to the losses, the gradients are less easy to interpret just by briefly looking at them.</p>
 <hr>
-<h2>Summary</h2><p>This notebook provided a detailed and systematic treatment of the softmax function, starting from its role in transforming raw logits into a normalized probability distribution over classes. The forward pass was derived carefully, emphasizing important practical considerations such as numerical stability through subtracting the maximum logit. By grounding the discussion in both intuition and mathematics, the notebook established a clear understanding of why softmax is the standard choice for multi-class classification tasks and how it turns arbitrary model outputs into interpretable probabilities.</p><p>A significant focus of the notebook was the backward pass of the softmax function when treated as an individual layer. The full Jacobian of softmax was derived and analyzed, highlighting its characteristic structure with non-zero off-diagonal terms that capture the coupling between class probabilities. The notebook then examined the softmax function in combination with the cross-entropy loss, demonstrating how this pairing leads to a dramatic simplification of the gradient. By deriving the combined backward pass step by step, it became clear why the gradient with respect to the logits reduces to the difference between the predicted probabilities and the target distribution. This result not only provides strong intuition for how learning proceeds in classification models, but also explains why this combination is both computationally efficient and numerically stable in practice.</p><p>Beyond the specific formulas, the notebook emphasized broader lessons about neural network design and implementation. Understanding the softmax and cross-entropy at this level reveals recurring patterns such as gradient simplifications, invariances, and stability tricks that appear throughout deep learning. These insights help demystify backpropagation and make it easier to reason about more complex architectures and loss functions.</p><p>Finally, the notebook motivated why learning these fundamentals remains highly valuable even though libraries like PyTorch and TensorFlow provide highly optimized implementations out of the box. A deep understanding of what happens "under the hood" enables practitioners to debug training issues, reason about numerical behavior, and implement custom layers or losses with confidence. In this sense, mastering the softmax function and its gradients serves not only as a practical skill, but also as a conceptual foundation for understanding and extending modern deep learning frameworks.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>This notebook provided a detailed and systematic treatment of the softmax function, starting from its role in transforming raw logits into a normalized probability distribution over classes. The forward pass was derived carefully, emphasizing important practical considerations such as numerical stability through subtracting the maximum logit. By grounding the discussion in both intuition and mathematics, the notebook established a clear understanding of why softmax is the standard choice for multi-class classification tasks and how it turns arbitrary model outputs into interpretable probabilities.</p><p>A significant focus of the notebook was the backward pass of the softmax function when treated as an individual layer. The full Jacobian of softmax was derived and analyzed, highlighting its characteristic structure with non-zero off-diagonal terms that capture the coupling between class probabilities. The notebook then examined the softmax function in combination with the cross-entropy loss, demonstrating how this pairing leads to a dramatic simplification of the gradient. By deriving the combined backward pass step by step, it became clear why the gradient with respect to the logits reduces to the difference between the predicted probabilities and the target distribution. This result not only provides strong intuition for how learning proceeds in classification models, but also explains why this combination is both computationally efficient and numerically stable in practice.</p><p>Beyond the specific formulas, the notebook emphasized broader lessons about neural network design and implementation. Understanding the softmax and cross-entropy at this level reveals recurring patterns such as gradient simplifications, invariances, and stability tricks that appear throughout deep learning. These insights help demystify backpropagation and make it easier to reason about more complex architectures and loss functions.</p><p>Finally, the notebook motivated why learning these fundamentals remains highly valuable even though libraries like PyTorch and TensorFlow provide highly optimized implementations out of the box. A deep understanding of what happens "under the hood" enables practitioners to debug training issues, reason about numerical behavior, and implement custom layers or losses with confidence. In this sense, mastering the softmax function and its gradients serves not only as a practical skill, but also as a conceptual foundation for understanding and extending modern deep learning frameworks.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("nn_softmax.ipynb")</script></body></html>

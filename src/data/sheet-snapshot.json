@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "host": "script.googleusercontent.com"
+  },
+  "fetchedAt": "2026-12-01T04:27:33.574Z",
+  "contentHash": "sha256:763f9d5f2b63a7d08abedb005c3181f220515d0c4e8211aa4ec9be8e76ffa8e6",
+  "counts": {
+    "notebooks": 96,
+    "topics": 95,
+    "topicNotebooks": 95,
+    "subtopicLinks": 92,
+    "prerequisiteLinks": 17
+  },
+  "warnings": [
+    "Notebook \"mlp_language_model\" is not assigned to any topic (TopicNotebooks).",
+    "Topic \"feedforward_neural_networks\" has no notebooks and no subtopics.",
+    "Topic \"language_models_rnn\" has no notebooks and no subtopics.",
+    "Topic \"unsupervised_machine_learning\" has no notebooks and no subtopics.",
+    "Topic \"long_shortterm_memory_networks\" has no notebooks and no subtopics.",
+    "Topic \"gated_recurrent_unit_networks\" has no notebooks and no subtopics.",
+    "Notebook \"attention_mha_basics\": possible typo, NAME word \"attenion\" vs ID word \"attention\" (NAME is \"Attenion & Multi-Head Attention\").",
+    "Notebook \"gradient_descent_basics\": possible typo, NAME word \"desecent\" vs ID word \"descent\" (NAME is \"Gradient Desecent (Basics)\").",
+    "Notebook \"gradient_descent_momentum\": possible typo, NAME word \"desecent\" vs ID word \"descent\" (NAME is \"Gradient Desecent with Momentum\").",
+    "Notebook \"ai_agents_building_plan_react_agent_from_scratch\": possible typo, NAME word \"bulding\" vs ID word \"building\" (NAME is \"Bulding a Plan-then-ReAct AI Agent from Scratch\").",
+    "Topic \"attenion_mechanism\": possible typo, NAME word \"attention\" vs ID word \"attenion\" (NAME is \"Attention\")."
+  ],
+  "notebooks": [
+    {
+      "id": "adagrad_optimizer",
+      "name": "AdaGrad",
+      "type": null
+    },
+    {
+      "id": "adam_optimizer",
+      "name": "Adam",
+      "type": null
+    },
+    {
+      "id": "ai_agents_building_ai_agent_from_scratch",
+      "name": "Building an AI Agent from Scratch",
+      "type": null
+    },
+    {
+      "id": "ai_agents_building_plan_react_agent_from_scratch",
+      "name": "Bulding a Plan-then-ReAct AI Agent from Scratch",
+      "type": null
+    },
+    {
+      "id": "ai_agents_overview",
+      "name": "AI Agents — An Introduction",
+      "type": null
+    },
+    {
+      "id": "ann_from_scratch_numpy_only",
+      "name": "Implementing an ANN from Scratch (NumPy only)",
+      "type": null
+    },
+    {
+      "id": "apriori_algorithm_arm",
+      "name": "Apriori Algorithm for ARM",
+      "type": null
+    },
+    {
+      "id": "artificial_neural_networks_basics",
+      "name": "Artificial Neural Networks (Basics)",
+      "type": null
+    },
+    {
+      "id": "association_rule_mining_overview",
+      "name": "Association Rule Mining (Overview)",
+      "type": null
+    },
+    {
+      "id": "attention_kv_caching",
+      "name": "KV Caching for LLMs",
+      "type": null
+    },
+    {
+      "id": "attention_mha_basics",
+      "name": "Attenion & Multi-Head Attention",
+      "type": null
+    },
+    {
+      "id": "backpropagation_basic_examples",
+      "name": "Backpropagation by Example",
+      "type": null
+    },
+    {
+      "id": "backpropagation_generalization",
+      "name": "Backpropagation (Generalization)",
+      "type": null
+    },
+    {
+      "id": "backpropagation_through_time_basics",
+      "name": "Backpropagation Through Time",
+      "type": null
+    },
+    {
+      "id": "batch_processing_sequence_tasks",
+      "name": "Batch Processing for Sequence Tasks",
+      "type": null
+    },
+    {
+      "id": "bert_basics",
+      "name": "BERT — Basics",
+      "type": null
+    },
+    {
+      "id": "bert_finetuning_classification",
+      "name": "Fine-Tuning BERT for Classification",
+      "type": null
+    },
+    {
+      "id": "bert_finetuning_ner",
+      "name": "Fine-Tuning BERT for Named Entity Recognition",
+      "type": null
+    },
+    {
+      "id": "bert_training_from_scratch",
+      "name": "Training BERT from Scratch",
+      "type": null
+    },
+    {
+      "id": "bias_variance_ml_basics",
+      "name": "Bias & Variance in Machine Learning",
+      "type": null
+    },
+    {
+      "id": "bias_variance_ml_decomposition",
+      "name": "Bias-Variance Decomposition",
+      "type": null
+    },
+    {
+      "id": "boosting_machine_learning_overview",
+      "name": "Boosting in Machine Learning (Overview)",
+      "type": null
+    },
+    {
+      "id": "byte_pair_encoding_tokenization",
+      "name": "Byte-Pair Encoding (Tokenization)",
+      "type": null
+    },
+    {
+      "id": "clustering_agnes_basics",
+      "name": "Hierarchical Clustering (AGNES)",
+      "type": null
+    },
+    {
+      "id": "clustering_dbscan_basics",
+      "name": "DBSCAN Clustering",
+      "type": null
+    },
+    {
+      "id": "clustering_kmeans_basics",
+      "name": "K-Means Clustering",
+      "type": null
+    },
+    {
+      "id": "convolutional_neural_networks_basics",
+      "name": "Convolutional Neural Networks (Introduction)",
+      "type": null
+    },
+    {
+      "id": "convolutional_neural_networks_tutorial_cifar10",
+      "name": "Tutorial: CNN Image Classifier (CIFAR-10)",
+      "type": null
+    },
+    {
+      "id": "curse_of_dimensionality",
+      "name": "Curse of Dimensionality",
+      "type": null
+    },
+    {
+      "id": "data_normalization_overview",
+      "name": "Data Normalization",
+      "type": null
+    },
+    {
+      "id": "decision_trees_basics",
+      "name": "Decision Trees (Overview)",
+      "type": null
+    },
+    {
+      "id": "decision_trees_cart",
+      "name": "CART Algorithm",
+      "type": null
+    },
+    {
+      "id": "decision_trees_from_scratch",
+      "name": "Decision Trees (Implementation)",
+      "type": null
+    },
+    {
+      "id": "dimensionality_reduction_techniques_overview",
+      "name": "Dimensionality Reduction Techniques",
+      "type": null
+    },
+    {
+      "id": "gradient_descent_basics",
+      "name": "Gradient Desecent (Basics)",
+      "type": null
+    },
+    {
+      "id": "gradient_descent_momentum",
+      "name": "Gradient Desecent with Momentum",
+      "type": null
+    },
+    {
+      "id": "handwritten_digit_recognition_ann",
+      "name": "Handwritten Digit Recognition with ANNs",
+      "type": null
+    },
+    {
+      "id": "knowledge_distillation_logit_distillation",
+      "name": "Logits Distillation",
+      "type": null
+    },
+    {
+      "id": "language_models_basics",
+      "name": "Language Models",
+      "type": null
+    },
+    {
+      "id": "linear_discriminant_analysis_basics",
+      "name": "Linear Discriminant Analysis (LDA)",
+      "type": null
+    },
+    {
+      "id": "linear_regression_assumptions_caveats",
+      "name": "Linear Regression (Caveats)",
+      "type": null
+    },
+    {
+      "id": "linear_regression_basics",
+      "name": "Linear Regression (Basics)",
+      "type": null
+    },
+    {
+      "id": "linear_regression_math",
+      "name": "Linear Regression (Math)",
+      "type": null
+    },
+    {
+      "id": "llm_building_gptstyle_llm_from_scratch",
+      "name": "Building a GPT-style LLM from Scratch",
+      "type": null
+    },
+    {
+      "id": "llm_local_inference_pretrained_models",
+      "name": "Running Pretrained LLMs Locally",
+      "type": null
+    },
+    {
+      "id": "llm_model_fine_tuning_overview",
+      "name": "LLM Finetuning: Overview",
+      "type": null
+    },
+    {
+      "id": "llm_model_finetuning_lora_hf_kidsqa",
+      "name": "LLM Finetuning Example: Kids QA",
+      "type": null
+    },
+    {
+      "id": "llm_openai_api_basics",
+      "name": "Overview to OpenAI API",
+      "type": null
+    },
+    {
+      "id": "llm_resource_efficiency_overview",
+      "name": "Resource-Efficient LLMs: Overview",
+      "type": null
+    },
+    {
+      "id": "llm_training_data_preparation_basics",
+      "name": "Data Preparation for Training LLMs",
+      "type": null
+    },
+    {
+      "id": "llm_training_data_preparation_batching",
+      "name": "Data Batching for Training LLMs",
+      "type": null
+    },
+    {
+      "id": "logistic_regression_basics",
+      "name": "Logistic Regression (Basics)",
+      "type": null
+    },
+    {
+      "id": "logistic_regression_math",
+      "name": "Logistic Regression (Math)",
+      "type": null
+    },
+    {
+      "id": "machine_translation_transformers",
+      "name": "Machine Translation with Transformers",
+      "type": null
+    },
+    {
+      "id": "masking_sequence_models",
+      "name": "Masking in Sequence Models",
+      "type": null
+    },
+    {
+      "id": "mixture_of_experts_basics",
+      "name": "Mixture-of-Experts (MoE)",
+      "type": null
+    },
+    {
+      "id": "mlp_language_model",
+      "name": "MLP-Based Language Model",
+      "type": null
+    },
+    {
+      "id": "multinomial_naive_bayes_basics",
+      "name": "Multinomial Naive Bayes",
+      "type": null
+    },
+    {
+      "id": "neural_network_quantization_overview",
+      "name": "Quantization for Neural Networks",
+      "type": null
+    },
+    {
+      "id": "neural_network_quantization_ptq",
+      "name": "Post-Training Quantization",
+      "type": null
+    },
+    {
+      "id": "ngram_language_models",
+      "name": "N-Gram Language Models",
+      "type": null
+    },
+    {
+      "id": "nn_activation_functions_basics",
+      "name": "Activation Functions",
+      "type": null
+    },
+    {
+      "id": "nn_dropout",
+      "name": "Dropout",
+      "type": null
+    },
+    {
+      "id": "nn_layer_normalization",
+      "name": "Layer Normalization",
+      "type": null
+    },
+    {
+      "id": "nn_linear_layer",
+      "name": "Linear Layer",
+      "type": null
+    },
+    {
+      "id": "nn_residual_connections",
+      "name": "Residual Connections",
+      "type": null
+    },
+    {
+      "id": "nn_softmax",
+      "name": "Softmax",
+      "type": null
+    },
+    {
+      "id": "numpy_basic_tutorial",
+      "name": "NumPy Tutorial (Basics)",
+      "type": null
+    },
+    {
+      "id": "part_of_speech_tagging_basics",
+      "name": "Part-of-Speech Tagging (Basics)",
+      "type": null
+    },
+    {
+      "id": "porter_stemmer",
+      "name": "Porter Stemmer",
+      "type": null
+    },
+    {
+      "id": "positional_encodings_original_transformer",
+      "name": "Positional Encodings (Original Transformer)",
+      "type": null
+    },
+    {
+      "id": "positional_encodings_overview",
+      "name": "Positional Encodings: Overview",
+      "type": null
+    },
+    {
+      "id": "positional_encodings_rope_basics",
+      "name": "Rotary Positional Encodings (RoPE)",
+      "type": null
+    },
+    {
+      "id": "principal_component_analysis_basics",
+      "name": "Principal Component Analysis",
+      "type": null
+    },
+    {
+      "id": "random_forests_basics",
+      "name": "Random Forests",
+      "type": null
+    },
+    {
+      "id": "recurrent_neural_networks_basics",
+      "name": "Recurrent Neural Networks (Basics)",
+      "type": null
+    },
+    {
+      "id": "recurrent_neural_networks_language_model",
+      "name": "RNN-based Language Modles",
+      "type": null
+    },
+    {
+      "id": "retrieval_augmented_generation_rag_basic_example",
+      "name": "RAG (Basics)",
+      "type": null
+    },
+    {
+      "id": "retrieval_augmented_generation_rag_basics",
+      "name": "RAG (Simple Example)",
+      "type": null
+    },
+    {
+      "id": "rmsprop_optimizer",
+      "name": "RMSProp",
+      "type": null
+    },
+    {
+      "id": "sentence_bert_basics",
+      "name": "Sentence-BERT (SBERT) — Basics",
+      "type": null
+    },
+    {
+      "id": "stemming_lemmatization_basics",
+      "name": "Stemming & Lemmatization",
+      "type": null
+    },
+    {
+      "id": "text_classification_rnn",
+      "name": "RNN-based Text Classification",
+      "type": null
+    },
+    {
+      "id": "text_normalization_basics",
+      "name": "Text Normalization (Basics)",
+      "type": null
+    },
+    {
+      "id": "text_token_indexing",
+      "name": "Token Indexing",
+      "type": null
+    },
+    {
+      "id": "text_tokenization_basics",
+      "name": "Text Tokenization: Overview",
+      "type": null
+    },
+    {
+      "id": "time_series_analysis_overview",
+      "name": "Time Series Analysis (Overview)",
+      "type": null
+    },
+    {
+      "id": "transformers_basic_architecture",
+      "name": "Transformers: Basic Architecture",
+      "type": null
+    },
+    {
+      "id": "tsa_autoregressive_models_basics",
+      "name": "Autoregressive Models for Time Series Analysis",
+      "type": null
+    },
+    {
+      "id": "tsa_moving_average_models_basics",
+      "name": "Moving Average Models for Time Series Analysis",
+      "type": null
+    },
+    {
+      "id": "vector_space_model_basics",
+      "name": "Vector Space Model",
+      "type": null
+    },
+    {
+      "id": "word2vec_basics",
+      "name": "Word2Vec",
+      "type": null
+    },
+    {
+      "id": "word2vec_training_from_scratch",
+      "name": "Training Word2Vec Embeddings from Scratch",
+      "type": null
+    },
+    {
+      "id": "word_text_embeddings_overview",
+      "name": "Word & Text Embeddings: Overview",
+      "type": null
+    },
+    {
+      "id": "word_tokenizer_implementation",
+      "name": "Word Tokenizer Implementation from Scratch",
+      "type": null
+    },
+    {
+      "id": "wordpiece_tokenization",
+      "name": "WordPiece (Tokenization)",
+      "type": null
+    }
+  ],
+  "topics": [
+    {
+      "id": "adagrad_optimizer",
+      "name": "AdaGrad",
+      "type": null
+    },
+    {
+      "id": "adam_optimizer",
+      "name": "Adam",
+      "type": null
+    },
+    {
+      "id": "ai_agents_implementation",
+      "name": "AI Agents — Implementations",
+      "type": null
+    },
+    {
+      "id": "ai_agents_overview",
+      "name": "AI Agents — An Introduction",
+      "type": null
+    },
+    {
+      "id": "apriori_algorithm_arm",
+      "name": "Apriori Algorithm for ARM",
+      "type": null
+    },
+    {
+      "id": "artificial_neural_networks",
+      "name": "Artificial Neural Networks",
+      "type": null
+    },
+    {
+      "id": "association_rule_mining_overview",
+      "name": "Association Rule Mining (Overview)",
+      "type": null
+    },
+    {
+      "id": "attenion_mechanism",
+      "name": "Attention",
+      "type": null
+    },
+    {
+      "id": "attention_kv_caching",
+      "name": "KV Caching for LLMs",
+      "type": null
+    },
+    {
+      "id": "backpropagation",
+      "name": "Backpropagation",
+      "type": null
+    },
+    {
+      "id": "backpropagation_through_time",
+      "name": "Backpropagation Through Time",
+      "type": null
+    },
+    {
+      "id": "batch_processing_sequence_tasks",
+      "name": "Batch Processing for Sequence Tasks",
+      "type": null
+    },
+    {
+      "id": "bert",
+      "name": "BERT",
+      "type": null
+    },
+    {
+      "id": "bias_variance_ml",
+      "name": "Bias & Variance in Machine Learning",
+      "type": null
+    },
+    {
+      "id": "boosting_machine_learning_overview",
+      "name": "Boosting in Machine Learning (Overview)",
+      "type": null
+    },
+    {
+      "id": "byte_pair_encoding_tokenization",
+      "name": "Byte-Pair Encoding (Tokenization)",
+      "type": null
+    },
+    {
+      "id": "cart_algorithm",
+      "name": "CART Algorithm",
+      "type": null
+    },
+    {
+      "id": "clustering_agnes_basics",
+      "name": "Hierarchical Clustering (AGNES)",
+      "type": null
+    },
+    {
+      "id": "clustering_dbscan_basics",
+      "name": "DBSCAN Clustering",
+      "type": null
+    },
+    {
+      "id": "clustering_kmeans_basics",
+      "name": "K-Means Clustering",
+      "type": null
+    },
+    {
+      "id": "clustering_overview",
+      "name": "Clustering",
+      "type": null
+    },
+    {
+      "id": "convolutional_neural_networks_basics",
+      "name": "Convolutional Neural Networks (Introduction)",
+      "type": null
+    },
+    {
+      "id": "curse_of_dimensionality",
+      "name": "Curse of Dimensionality",
+      "type": null
+    },
+    {
+      "id": "data_mining",
+      "name": "Data Mining",
+      "type": null
+    },
+    {
+      "id": "data_normalization",
+      "name": "Data Normalization",
+      "type": null
+    },
+    {
+      "id": "decision_trees",
+      "name": "Decision Trees",
+      "type": null
+    },
+    {
+      "id": "dimensionality_reduction_techniques_overview",
+      "name": "Dimensionality Reduction Techniques",
+      "type": null
+    },
+    {
+      "id": "feedforward_neural_networks",
+      "name": "Feedforward Neural Networks",
+      "type": null
+    },
+    {
+      "id": "gated_recurrent_unit_networks",
+      "name": "Gated Recurrent Unit (GRU) Networks",
+      "type": null
+    },
+    {
+      "id": "generalized_linear_models",
+      "name": "Generalized Linear Models",
+      "type": null
+    },
+    {
+      "id": "gradient_descent",
+      "name": "Gradient Descent",
+      "type": null
+    },
+    {
+      "id": "gradient_descent_momentum",
+      "name": "Momentum Methods",
+      "type": null
+    },
+    {
+      "id": "knowledge_distillation_logit_distillation",
+      "name": "Logits Distillation",
+      "type": null
+    },
+    {
+      "id": "language_models_basics",
+      "name": "Language Models",
+      "type": null
+    },
+    {
+      "id": "language_models_rnn",
+      "name": "RNN-based Language Models",
+      "type": null
+    },
+    {
+      "id": "language_models_transformers",
+      "name": "Transformer-based Language Models",
+      "type": null
+    },
+    {
+      "id": "linear_discriminant_analysis_basics",
+      "name": "Linear Discriminant Analysis (LDA)",
+      "type": null
+    },
+    {
+      "id": "linear_regression",
+      "name": "Linear Regression",
+      "type": null
+    },
+    {
+      "id": "llm_cloud_api",
+      "name": "LLMs: Using the OpenAI API",
+      "type": null
+    },
+    {
+      "id": "llm_finetuning",
+      "name": "LLM Finetuning",
+      "type": null
+    },
+    {
+      "id": "llm_local_inference_pretrained_models",
+      "name": "LLMs: Running Local Models",
+      "type": null
+    },
+    {
+      "id": "llm_resource_efficiency_overview",
+      "name": "Resource-Efficient LLMs (Overview)",
+      "type": null
+    },
+    {
+      "id": "llm_training",
+      "name": "LLM Training",
+      "type": null
+    },
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression",
+      "type": null
+    },
+    {
+      "id": "long_shortterm_memory_networks",
+      "name": "Long Short-Term Memory (LSTM) Networks",
+      "type": null
+    },
+    {
+      "id": "machine_learning",
+      "name": "Machine Learning",
+      "type": null
+    },
+    {
+      "id": "masking",
+      "name": "Masking",
+      "type": null
+    },
+    {
+      "id": "mixture_of_experts",
+      "name": "Mixture of Experts",
+      "type": null
+    },
+    {
+      "id": "multinomial_naive_bayes",
+      "name": "Multinomial Naive Bayes",
+      "type": null
+    },
+    {
+      "id": "natural_language_processing",
+      "name": "Natural Language Processing",
+      "type": null
+    },
+    {
+      "id": "neural_network_quantization_overview",
+      "name": "Quantization for Neural Networks",
+      "type": null
+    },
+    {
+      "id": "neural_network_quantization_ptq",
+      "name": "Post-Training Quantization",
+      "type": null
+    },
+    {
+      "id": "ngram_language_models",
+      "name": "N-Gram Language Models",
+      "type": null
+    },
+    {
+      "id": "nn_activation_functions_basics",
+      "name": "Activation Functions",
+      "type": null
+    },
+    {
+      "id": "nn_components",
+      "name": "Neural Network Components",
+      "type": null
+    },
+    {
+      "id": "nn_dropout",
+      "name": "Dropout",
+      "type": null
+    },
+    {
+      "id": "nn_layer_normalization",
+      "name": "Layer Normalization",
+      "type": null
+    },
+    {
+      "id": "nn_layers",
+      "name": "Neural Network Layers",
+      "type": null
+    },
+    {
+      "id": "nn_linear_layer",
+      "name": "Linear Layer",
+      "type": null
+    },
+    {
+      "id": "nn_optimizers",
+      "name": "Optimizers",
+      "type": null
+    },
+    {
+      "id": "nn_residual_connections",
+      "name": "Residual Connections",
+      "type": null
+    },
+    {
+      "id": "nn_softmax",
+      "name": "Softmax",
+      "type": null
+    },
+    {
+      "id": "nn_training",
+      "name": "Neural Network Training",
+      "type": null
+    },
+    {
+      "id": "numpy_tutorial",
+      "name": "NumPy Tutorial",
+      "type": null
+    },
+    {
+      "id": "part_of_speech_tagging",
+      "name": "Part-of-Speech Tagging",
+      "type": null
+    },
+    {
+      "id": "porter_stemmer",
+      "name": "Porter Stemmer",
+      "type": null
+    },
+    {
+      "id": "positional_encodings",
+      "name": "Positional Encodings",
+      "type": null
+    },
+    {
+      "id": "positional_encodings_original_transformer",
+      "name": "Positional Encodings (Original Transformer)",
+      "type": null
+    },
+    {
+      "id": "positional_encodings_rope",
+      "name": "RoPE",
+      "type": null
+    },
+    {
+      "id": "principal_component_analysis_basics",
+      "name": "Principal Component Analysis",
+      "type": null
+    },
+    {
+      "id": "random_forests_basics",
+      "name": "Random Forests",
+      "type": null
+    },
+    {
+      "id": "recurrent_neural_networks",
+      "name": "Recurrent Neural Networks",
+      "type": null
+    },
+    {
+      "id": "retrieval_augmented_generation_rag",
+      "name": "RAG",
+      "type": null
+    },
+    {
+      "id": "rmsprop_optimizer",
+      "name": "RMSProp",
+      "type": null
+    },
+    {
+      "id": "sentence_bert",
+      "name": "Sentence-BERT (SBERT)",
+      "type": null
+    },
+    {
+      "id": "start",
+      "name": "START",
+      "type": null
+    },
+    {
+      "id": "stemming_lemmatization",
+      "name": "Stemming & Lemmatization",
+      "type": null
+    },
+    {
+      "id": "supervised_machine_learning",
+      "name": "Supervised Machine Learning",
+      "type": null
+    },
+    {
+      "id": "text_classification",
+      "name": "Text Classification",
+      "type": null
+    },
+    {
+      "id": "text_embeddings",
+      "name": "Text Embeddings",
+      "type": null
+    },
+    {
+      "id": "text_normalization",
+      "name": "Text Normalization",
+      "type": null
+    },
+    {
+      "id": "text_preprocessing",
+      "name": "Text Preprocessing",
+      "type": null
+    },
+    {
+      "id": "text_token_indexing",
+      "name": "Text Token Indexing",
+      "type": null
+    },
+    {
+      "id": "text_tokenization",
+      "name": "Text Tokenization",
+      "type": null
+    },
+    {
+      "id": "time_series_analysis_overview",
+      "name": "Time Series Analysis (Overview)",
+      "type": null
+    },
+    {
+      "id": "transformer_networks",
+      "name": "Transformers",
+      "type": null
+    },
+    {
+      "id": "tsa_autoregressive_models_basics",
+      "name": "Autoregressive Models for Time Series Analysis",
+      "type": null
+    },
+    {
+      "id": "tsa_moving_average_models_basics",
+      "name": "Moving Average Models for Time Series Analysis",
+      "type": null
+    },
+    {
+      "id": "tutorials",
+      "name": "Tutorials",
+      "type": null
+    },
+    {
+      "id": "unsupervised_machine_learning",
+      "name": "Unsupervised Machine Learning",
+      "type": null
+    },
+    {
+      "id": "vector_space_model",
+      "name": "Vector Space Model",
+      "type": null
+    },
+    {
+      "id": "word2vec",
+      "name": "Word2Vec",
+      "type": null
+    },
+    {
+      "id": "word_embeddings",
+      "name": "Word Embeddings",
+      "type": null
+    },
+    {
+      "id": "word_text_embeddings",
+      "name": "Word & Text Embeddings",
+      "type": null
+    },
+    {
+      "id": "wordpiece_tokenization",
+      "name": "WordPiece (Tokenization)",
+      "type": null
+    }
+  ],
+  "topicNotebooks": [
+    {
+      "topic": "adagrad_optimizer",
+      "notebook": "adagrad_optimizer",
+      "position": 0
+    },
+    {
+      "topic": "adam_optimizer",
+      "notebook": "adam_optimizer",
+      "position": 0
+    },
+    {
+      "topic": "ai_agents_implementation",
+      "notebook": "ai_agents_building_ai_agent_from_scratch",
+      "position": 0
+    },
+    {
+      "topic": "ai_agents_implementation",
+      "notebook": "ai_agents_building_plan_react_agent_from_scratch",
+      "position": 1
+    },
+    {
+      "topic": "ai_agents_overview",
+      "notebook": "ai_agents_overview",
+      "position": 0
+    },
+    {
+      "topic": "apriori_algorithm_arm",
+      "notebook": "apriori_algorithm_arm",
+      "position": 0
+    },
+    {
+      "topic": "artificial_neural_networks",
+      "notebook": "artificial_neural_networks_basics",
+      "position": 0
+    },
+    {
+      "topic": "artificial_neural_networks",
+      "notebook": "ann_from_scratch_numpy_only",
+      "position": 1
+    },
+    {
+      "topic": "artificial_neural_networks",
+      "notebook": "handwritten_digit_recognition_ann",
+      "position": 2
+    },
+    {
+      "topic": "association_rule_mining_overview",
+      "notebook": "association_rule_mining_overview",
+      "position": 0
+    },
+    {
+      "topic": "attenion_mechanism",
+      "notebook": "attention_mha_basics",
+      "position": 0
+    },
+    {
+      "topic": "attention_kv_caching",
+      "notebook": "attention_kv_caching",
+      "position": 0
+    },
+    {
+      "topic": "backpropagation",
+      "notebook": "backpropagation_basic_examples",
+      "position": 0
+    },
+    {
+      "topic": "backpropagation",
+      "notebook": "backpropagation_generalization",
+      "position": 1
+    },
+    {
+      "topic": "backpropagation_through_time",
+      "notebook": "backpropagation_through_time_basics",
+      "position": 0
+    },
+    {
+      "topic": "batch_processing_sequence_tasks",
+      "notebook": "batch_processing_sequence_tasks",
+      "position": 0
+    },
+    {
+      "topic": "bert",
+      "notebook": "bert_basics",
+      "position": 0
+    },
+    {
+      "topic": "bert",
+      "notebook": "bert_training_from_scratch",
+      "position": 1
+    },
+    {
+      "topic": "bert",
+      "notebook": "bert_finetuning_classification",
+      "position": 2
+    },
+    {
+      "topic": "bert",
+      "notebook": "bert_finetuning_ner",
+      "position": 3
+    },
+    {
+      "topic": "bias_variance_ml",
+      "notebook": "bias_variance_ml_basics",
+      "position": 0
+    },
+    {
+      "topic": "bias_variance_ml",
+      "notebook": "bias_variance_ml_decomposition",
+      "position": 1
+    },
+    {
+      "topic": "boosting_machine_learning_overview",
+      "notebook": "boosting_machine_learning_overview",
+      "position": 0
+    },
+    {
+      "topic": "byte_pair_encoding_tokenization",
+      "notebook": "byte_pair_encoding_tokenization",
+      "position": 0
+    },
+    {
+      "topic": "cart_algorithm",
+      "notebook": "decision_trees_cart",
+      "position": 0
+    },
+    {
+      "topic": "cart_algorithm",
+      "notebook": "decision_trees_from_scratch",
+      "position": 1
+    },
+    {
+      "topic": "clustering_agnes_basics",
+      "notebook": "clustering_agnes_basics",
+      "position": 0
+    },
+    {
+      "topic": "clustering_dbscan_basics",
+      "notebook": "clustering_dbscan_basics",
+      "position": 0
+    },
+    {
+      "topic": "clustering_kmeans_basics",
+      "notebook": "clustering_kmeans_basics",
+      "position": 0
+    },
+    {
+      "topic": "convolutional_neural_networks_basics",
+      "notebook": "convolutional_neural_networks_basics",
+      "position": 0
+    },
+    {
+      "topic": "convolutional_neural_networks_basics",
+      "notebook": "convolutional_neural_networks_tutorial_cifar10",
+      "position": 1
+    },
+    {
+      "topic": "curse_of_dimensionality",
+      "notebook": "curse_of_dimensionality",
+      "position": 0
+    },
+    {
+      "topic": "data_normalization",
+      "notebook": "data_normalization_overview",
+      "position": 0
+    },
+    {
+      "topic": "decision_trees",
+      "notebook": "decision_trees_basics",
+      "position": 0
+    },
+    {
+      "topic": "dimensionality_reduction_techniques_overview",
+      "notebook": "dimensionality_reduction_techniques_overview",
+      "position": 0
+    },
+    {
+      "topic": "gradient_descent",
+      "notebook": "gradient_descent_basics",
+      "position": 0
+    },
+    {
+      "topic": "gradient_descent_momentum",
+      "notebook": "gradient_descent_momentum",
+      "position": 0
+    },
+    {
+      "topic": "knowledge_distillation_logit_distillation",
+      "notebook": "knowledge_distillation_logit_distillation",
+      "position": 0
+    },
+    {
+      "topic": "language_models_basics",
+      "notebook": "language_models_basics",
+      "position": 0
+    },
+    {
+      "topic": "linear_discriminant_analysis_basics",
+      "notebook": "linear_discriminant_analysis_basics",
+      "position": 0
+    },
+    {
+      "topic": "linear_regression",
+      "notebook": "linear_regression_basics",
+      "position": 0
+    },
+    {
+      "topic": "linear_regression",
+      "notebook": "linear_regression_math",
+      "position": 1
+    },
+    {
+      "topic": "linear_regression",
+      "notebook": "linear_regression_assumptions_caveats",
+      "position": 2
+    },
+    {
+      "topic": "llm_cloud_api",
+      "notebook": "llm_openai_api_basics",
+      "position": 0
+    },
+    {
+      "topic": "llm_finetuning",
+      "notebook": "llm_model_fine_tuning_overview",
+      "position": 0
+    },
+    {
+      "topic": "llm_finetuning",
+      "notebook": "llm_model_finetuning_lora_hf_kidsqa",
+      "position": 1
+    },
+    {
+      "topic": "llm_local_inference_pretrained_models",
+      "notebook": "llm_local_inference_pretrained_models",
+      "position": 0
+    },
+    {
+      "topic": "llm_resource_efficiency_overview",
+      "notebook": "llm_resource_efficiency_overview",
+      "position": 0
+    },
+    {
+      "topic": "llm_training",
+      "notebook": "llm_training_data_preparation_basics",
+      "position": 0
+    },
+    {
+      "topic": "llm_training",
+      "notebook": "llm_training_data_preparation_batching",
+      "position": 1
+    },
+    {
+      "topic": "llm_training",
+      "notebook": "llm_building_gptstyle_llm_from_scratch",
+      "position": 2
+    },
+    {
+      "topic": "logistic_regression",
+      "notebook": "logistic_regression_basics",
+      "position": 0
+    },
+    {
+      "topic": "logistic_regression",
+      "notebook": "logistic_regression_math",
+      "position": 1
+    },
+    {
+      "topic": "masking",
+      "notebook": "masking_sequence_models",
+      "position": 0
+    },
+    {
+      "topic": "mixture_of_experts",
+      "notebook": "mixture_of_experts_basics",
+      "position": 0
+    },
+    {
+      "topic": "multinomial_naive_bayes",
+      "notebook": "multinomial_naive_bayes_basics",
+      "position": 0
+    },
+    {
+      "topic": "neural_network_quantization_overview",
+      "notebook": "neural_network_quantization_overview",
+      "position": 0
+    },
+    {
+      "topic": "neural_network_quantization_ptq",
+      "notebook": "neural_network_quantization_ptq",
+      "position": 0
+    },
+    {
+      "topic": "ngram_language_models",
+      "notebook": "ngram_language_models",
+      "position": 0
+    },
+    {
+      "topic": "nn_activation_functions_basics",
+      "notebook": "nn_activation_functions_basics",
+      "position": 0
+    },
+    {
+      "topic": "nn_dropout",
+      "notebook": "nn_dropout",
+      "position": 0
+    },
+    {
+      "topic": "nn_layer_normalization",
+      "notebook": "nn_layer_normalization",
+      "position": 0
+    },
+    {
+      "topic": "nn_linear_layer",
+      "notebook": "nn_linear_layer",
+      "position": 0
+    },
+    {
+      "topic": "nn_residual_connections",
+      "notebook": "nn_residual_connections",
+      "position": 0
+    },
+    {
+      "topic": "nn_softmax",
+      "notebook": "nn_softmax",
+      "position": 0
+    },
+    {
+      "topic": "numpy_tutorial",
+      "notebook": "numpy_basic_tutorial",
+      "position": 0
+    },
+    {
+      "topic": "part_of_speech_tagging",
+      "notebook": "part_of_speech_tagging_basics",
+      "position": 0
+    },
+    {
+      "topic": "porter_stemmer",
+      "notebook": "porter_stemmer",
+      "position": 0
+    },
+    {
+      "topic": "positional_encodings",
+      "notebook": "positional_encodings_overview",
+      "position": 0
+    },
+    {
+      "topic": "positional_encodings_original_transformer",
+      "notebook": "positional_encodings_original_transformer",
+      "position": 0
+    },
+    {
+      "topic": "positional_encodings_rope",
+      "notebook": "positional_encodings_rope_basics",
+      "position": 0
+    },
+    {
+      "topic": "principal_component_analysis_basics",
+      "notebook": "principal_component_analysis_basics",
+      "position": 0
+    },
+    {
+      "topic": "random_forests_basics",
+      "notebook": "random_forests_basics",
+      "position": 0
+    },
+    {
+      "topic": "recurrent_neural_networks",
+      "notebook": "recurrent_neural_networks_basics",
+      "position": 0
+    },
+    {
+      "topic": "recurrent_neural_networks",
+      "notebook": "recurrent_neural_networks_language_model",
+      "position": 1
+    },
+    {
+      "topic": "retrieval_augmented_generation_rag",
+      "notebook": "retrieval_augmented_generation_rag_basics",
+      "position": 0
+    },
+    {
+      "topic": "retrieval_augmented_generation_rag",
+      "notebook": "retrieval_augmented_generation_rag_basic_example",
+      "position": 1
+    },
+    {
+      "topic": "rmsprop_optimizer",
+      "notebook": "rmsprop_optimizer",
+      "position": 0
+    },
+    {
+      "topic": "sentence_bert",
+      "notebook": "sentence_bert_basics",
+      "position": 4
+    },
+    {
+      "topic": "stemming_lemmatization",
+      "notebook": "stemming_lemmatization_basics",
+      "position": 0
+    },
+    {
+      "topic": "text_classification",
+      "notebook": "text_classification_rnn",
+      "position": 0
+    },
+    {
+      "topic": "text_normalization",
+      "notebook": "text_normalization_basics",
+      "position": 0
+    },
+    {
+      "topic": "text_token_indexing",
+      "notebook": "text_token_indexing",
+      "position": 0
+    },
+    {
+      "topic": "text_tokenization",
+      "notebook": "text_tokenization_basics",
+      "position": 0
+    },
+    {
+      "topic": "text_tokenization",
+      "notebook": "word_tokenizer_implementation",
+      "position": 1
+    },
+    {
+      "topic": "time_series_analysis_overview",
+      "notebook": "time_series_analysis_overview",
+      "position": 0
+    },
+    {
+      "topic": "transformer_networks",
+      "notebook": "transformers_basic_architecture",
+      "position": 0
+    },
+    {
+      "topic": "transformer_networks",
+      "notebook": "machine_translation_transformers",
+      "position": 1
+    },
+    {
+      "topic": "tsa_autoregressive_models_basics",
+      "notebook": "tsa_autoregressive_models_basics",
+      "position": 0
+    },
+    {
+      "topic": "tsa_moving_average_models_basics",
+      "notebook": "tsa_moving_average_models_basics",
+      "position": 0
+    },
+    {
+      "topic": "vector_space_model",
+      "notebook": "vector_space_model_basics",
+      "position": 0
+    },
+    {
+      "topic": "word2vec",
+      "notebook": "word2vec_basics",
+      "position": 0
+    },
+    {
+      "topic": "word2vec",
+      "notebook": "word2vec_training_from_scratch",
+      "position": 1
+    },
+    {
+      "topic": "word_text_embeddings",
+      "notebook": "word_text_embeddings_overview",
+      "position": 0
+    },
+    {
+      "topic": "wordpiece_tokenization",
+      "notebook": "wordpiece_tokenization",
+      "position": 0
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "artificial_neural_networks",
+      "target": "feedforward_neural_networks",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "recurrent_neural_networks",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "transformer_networks",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "attenion_mechanism",
+      "target": "transformer_networks",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "curse_of_dimensionality",
+      "target": "dimensionality_reduction_techniques_overview",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "data_mining",
+      "target": "curse_of_dimensionality",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "decision_trees",
+      "target": "boosting_machine_learning_overview",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "decision_trees",
+      "target": "random_forests_basics",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent",
+      "target": "adagrad_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent",
+      "target": "adam_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent",
+      "target": "gradient_descent_momentum",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent",
+      "target": "rmsprop_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent_momentum",
+      "target": "adam_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "gradient_descent_momentum",
+      "target": "rmsprop_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "recurrent_neural_networks",
+      "target": "language_models_rnn",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "rmsprop_optimizer",
+      "target": "adam_optimizer",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "transformer_networks",
+      "target": "language_models_transformers",
+      "type": "PREREQUISITE"
+    },
+    {
+      "source": "ai_agents_overview",
+      "target": "ai_agents_implementation",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "convolutional_neural_networks_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "neural_network_quantization_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "nn_components",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "nn_layers",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "nn_optimizers",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "artificial_neural_networks",
+      "target": "nn_training",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "association_rule_mining_overview",
+      "target": "apriori_algorithm_arm",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "attenion_mechanism",
+      "target": "attention_kv_caching",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "backpropagation",
+      "target": "backpropagation_through_time",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "bert",
+      "target": "sentence_bert",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "clustering_overview",
+      "target": "clustering_agnes_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "clustering_overview",
+      "target": "clustering_dbscan_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "clustering_overview",
+      "target": "clustering_kmeans_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "data_mining",
+      "target": "association_rule_mining_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "data_mining",
+      "target": "clustering_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "data_mining",
+      "target": "data_normalization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "data_mining",
+      "target": "dimensionality_reduction_techniques_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "data_mining",
+      "target": "time_series_analysis_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "decision_trees",
+      "target": "cart_algorithm",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "dimensionality_reduction_techniques_overview",
+      "target": "linear_discriminant_analysis_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "dimensionality_reduction_techniques_overview",
+      "target": "principal_component_analysis_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "generalized_linear_models",
+      "target": "linear_regression",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "generalized_linear_models",
+      "target": "logistic_regression",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_basics",
+      "target": "language_models_rnn",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_basics",
+      "target": "language_models_transformers",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_basics",
+      "target": "ngram_language_models",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_basics",
+      "target": "retrieval_augmented_generation_rag",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "ai_agents_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "bert",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "llm_cloud_api",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "llm_local_inference_pretrained_models",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "llm_resource_efficiency_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "llm_training",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "language_models_transformers",
+      "target": "positional_encodings",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "llm_training",
+      "target": "knowledge_distillation_logit_distillation",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "llm_training",
+      "target": "llm_finetuning",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "machine_learning",
+      "target": "supervised_machine_learning",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "machine_learning",
+      "target": "unsupervised_machine_learning",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "natural_language_processing",
+      "target": "language_models_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "natural_language_processing",
+      "target": "text_classification",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "natural_language_processing",
+      "target": "text_preprocessing",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "natural_language_processing",
+      "target": "word_text_embeddings",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "neural_network_quantization_overview",
+      "target": "neural_network_quantization_ptq",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_activation_functions_basics",
+      "target": "nn_softmax",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_components",
+      "target": "nn_activation_functions_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_components",
+      "target": "nn_layers",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "attenion_mechanism",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "mixture_of_experts",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "nn_dropout",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "nn_layer_normalization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "nn_linear_layer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_layers",
+      "target": "nn_residual_connections",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_optimizers",
+      "target": "adagrad_optimizer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_optimizers",
+      "target": "adam_optimizer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_optimizers",
+      "target": "gradient_descent_momentum",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_optimizers",
+      "target": "rmsprop_optimizer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_training",
+      "target": "backpropagation",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "nn_training",
+      "target": "gradient_descent",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "positional_encodings",
+      "target": "positional_encodings_original_transformer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "positional_encodings",
+      "target": "positional_encodings_rope",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "recurrent_neural_networks",
+      "target": "gated_recurrent_unit_networks",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "recurrent_neural_networks",
+      "target": "long_shortterm_memory_networks",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "start",
+      "target": "data_mining",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "start",
+      "target": "machine_learning",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "start",
+      "target": "natural_language_processing",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "start",
+      "target": "tutorials",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "stemming_lemmatization",
+      "target": "porter_stemmer",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "artificial_neural_networks",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "bias_variance_ml",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "boosting_machine_learning_overview",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "decision_trees",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "generalized_linear_models",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "multinomial_naive_bayes",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "supervised_machine_learning",
+      "target": "random_forests_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_embeddings",
+      "target": "vector_space_model",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_normalization",
+      "target": "stemming_lemmatization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "batch_processing_sequence_tasks",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "masking",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "part_of_speech_tagging",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "text_normalization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "text_token_indexing",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "text_tokenization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_preprocessing",
+      "target": "word_text_embeddings",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_tokenization",
+      "target": "byte_pair_encoding_tokenization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "text_tokenization",
+      "target": "wordpiece_tokenization",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "time_series_analysis_overview",
+      "target": "tsa_autoregressive_models_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "time_series_analysis_overview",
+      "target": "tsa_moving_average_models_basics",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "tutorials",
+      "target": "numpy_tutorial",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "word_embeddings",
+      "target": "word2vec",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "word_text_embeddings",
+      "target": "text_embeddings",
+      "type": "SUBTOPIC"
+    },
+    {
+      "source": "word_text_embeddings",
+      "target": "word_embeddings",
+      "type": "SUBTOPIC"
+    }
+  ]
+}

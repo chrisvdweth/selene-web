@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Llm Building Gptstyle Llm From Scratch</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Building a GPT-Style LLM from Scratch</h2><p>This notebook demonstrates how to train a <strong>GPT-style language model</strong> from scratch using the Transformer implementation provided by PyTorch. The model is trained on a toy dataset of 100,000 movie reviews, which makes it computationally manageable while still providing meaningful insights into how Transformer-based language models learn. The primary goal of this notebook is <strong>educational</strong> to help you understand the core components and workflow of training a language model, rather than to build a high-performance, state-of-the-art LLM.</p><p>The notebook begins by preparing the movie review dataset for a <strong>next-word prediction task</strong>, which is the standard training objective used in autoregressive models like GPT. This process includes tokenizing the text, constructing a vocabulary, and splitting each review into overlapping input-target pairs so the model can learn to predict the next word in a sequence. Although the dataset is small, it allows the training process to be visualized and understood step by step, without the need for massive compute resources.</p><p>Next, the notebook defines a <strong>decoder-only Transformer model</strong> by leveraging PyTorch's built-in <code>nn.Transformer</code> module. This section illustrates how to configure the Transformer to function in a GPT-like manner, including the use of <strong>causal masking</strong>, <strong>sinusoidal positional encodings</strong>, and a simple output projection layer for next-token prediction. Using the native PyTorch API simplifies the implementation, allowing the focus to remain on understanding how the model architecture, positional encodings, and attention mechanism work together.</p><p>Finally, the notebook walks through the <strong>training loop</strong>, showing how to compute the cross-entropy loss, perform optimization steps, and periodically evaluate the model's ability to generate coherent text continuations. While the resulting model is not designed for real-world deployment, it demonstrates the fundamental process behind GPT-style LLM training in a transparent and reproducible way. Overall, this notebook serves as a <strong>hands-on educational guide</strong> to gain practical experience with Transformer-based language models. By using PyTorch's Transformer implementation, it balances conceptual clarity with practical simplicity, offering an accessible yet technically grounded introduction to autoregressive text modeling.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Llm Building Gptstyle Llm From Scratch</h1><h2>Building a GPT-Style LLM from Scratch</h2><p>This notebook demonstrates how to train a <strong>GPT-style language model</strong> from scratch using the Transformer implementation provided by PyTorch. The model is trained on a toy dataset of 100,000 movie reviews, which makes it computationally manageable while still providing meaningful insights into how Transformer-based language models learn. The primary goal of this notebook is <strong>educational</strong> to help you understand the core components and workflow of training a language model, rather than to build a high-performance, state-of-the-art LLM.</p><p>The notebook begins by preparing the movie review dataset for a <strong>next-word prediction task</strong>, which is the standard training objective used in autoregressive models like GPT. This process includes tokenizing the text, constructing a vocabulary, and splitting each review into overlapping input-target pairs so the model can learn to predict the next word in a sequence. Although the dataset is small, it allows the training process to be visualized and understood step by step, without the need for massive compute resources.</p><p>Next, the notebook defines a <strong>decoder-only Transformer model</strong> by leveraging PyTorch's built-in <code>nn.Transformer</code> module. This section illustrates how to configure the Transformer to function in a GPT-like manner, including the use of <strong>causal masking</strong>, <strong>sinusoidal positional encodings</strong>, and a simple output projection layer for next-token prediction. Using the native PyTorch API simplifies the implementation, allowing the focus to remain on understanding how the model architecture, positional encodings, and attention mechanism work together.</p><p>Finally, the notebook walks through the <strong>training loop</strong>, showing how to compute the cross-entropy loss, perform optimization steps, and periodically evaluate the model's ability to generate coherent text continuations. While the resulting model is not designed for real-world deployment, it demonstrates the fundamental process behind GPT-style LLM training in a transparent and reproducible way. Overall, this notebook serves as a <strong>hands-on educational guide</strong> to gain practical experience with Transformer-based language models. By using PyTorch's Transformer implementation, it balances conceptual clarity with practical simplicity, offering an accessible yet technically grounded introduction to autoregressive text modeling.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">import</span> sys
 <span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np
@@ -159,8 +161,7 @@ num_reviews <span class="tk-op">=</span> <span class="tk-kw">min</span>(total_re
         tokens.extend(tokenizer.encode(<span class="tk-str">f"{review.strip().lower()} {EOS_TOKEN_GPT2}"</span>, truncation<span class="tk-op">=</span><span class="tk-kw">True</span>, max_length<span class="tk-op">=</span>sys.maxsize))
 
 <span class="tk-kw">print</span>(<span class="tk-str">f"Total number of tokens: {len(tokens)}"</span>)</code></pre><p class="cell-label">Output</p><pre class="output">                                                                                                                                      </pre><pre class="output">Total number of tokens: 2922984
-</pre><pre class="output">
-</pre></section>
+</pre><pre class="output"></pre></section>
 <h2>Create <code>Dataset</code> and <code>DataLoader</code></h2><p>In PyTorch, the <code>Dataset</code> class is an abstraction that defines how data is accessed and preprocessed for training. It provides a consistent interface to load individual samples and their labels through the methods <code>__len__()</code> and <code>__getitem__()</code>. This allows you to wrap any type of data (text, images, tabular data, etc.) into a standardized format that PyTorch models can easily consume. The <code>DataLoader</code> class then builds on top of this by handling the efficient batching, shuffling, and parallel loading of data samples from a <code>Dataset</code>. It automatically groups multiple samples into mini-batches and can use multiple worker processes to load data in parallel, ensuring that the GPU remains fully utilized during training.</p><p>For creating our <code>Dataset</code> instance, recall that GPT-style LLMs are trained based on the <strong>next-word prediction</strong> task — given a sequence of words which is next likely word to follow. The figure below shows the required training setup for the Transformer decoder. The target sequence is (almost) the same as the input sequence, only 1 token shifted to the left. Note that the dashed line represents the causal masking where the prediction of a token only depends on preceding tokens but not "future" tokens — recall that the decoder processes <em>all</em> tokens in parallel during training, so we need to mask the attention between a token and all tokens preceding it.</p>
 <p><span class="media"><img src="/notebooks/assets/d87dee64f4309f3c79aca3d807452158496ebd58923843723b34ea857e86ed72.png" alt="" loading="lazy"></span></p>
 <p>Of course, we cannot give the whole sequence of tokens to the model at once. When training LLMs, the <strong>context size</strong>, i.e., the number of tokens the model can attend to at once, is typically fixed to a maximum value due to both computational and architectural constraints. Transformer models compute attention across all token pairs within a sequence, which scales quadratically with sequence length in both memory and computation cost. This means that doubling the context size roughly quadruples the resources required per training step. To make training feasible on available hardware, a practical upper bound (e.g., 512, 1024, or 4096 tokens) is chosen so that the model can learn meaningful dependencies without exhausting GPU memory or dramatically slowing training.</p><p>We therefore have to feed the model all tokens in chunks. In this notebook, we use a common <strong>sliding window</strong> approach that forms a chunk of a fixed size. More specifically, we use a sliding window with a 50% overlap — see the example in the figure below. In this simple example, the context size is 6 tokens, meaning that an overlap of 50% means that the last 3 tokens of the current chunk will be the first 3 tokens of the next chunk.</p>
@@ -427,19 +428,126 @@ optimizer <span class="tk-op">=</span> optim.AdamW(
         save_checkpoint(model, optimizer, epoch<span class="tk-op">+</span><span class="tk-num">1</span>, epoch_loss, path<span class="tk-op">=</span><span class="tk-str">f"{folder}checkpoint-{epoch+1}.pt"</span>)
         generate_example_responses(tokenizer, model, path<span class="tk-op">=</span><span class="tk-str">f"{folder}example-responses-{epoch+1}.txt"</span>)
 
-<span class="tk-kw">print</span>(<span class="tk-str">f"Done training {num_epochs} epochs."</span>)</code></pre><p class="cell-label">Output</p><pre class="output">
-</pre><pre class="output">the best part of the movie was a few, and it. there's been a movie. i can't have been an lot of the film that and i can be the movie was a very very very bad. the movie to get the first movie. it was a very film.
-</pre><pre class="output">
-</pre><pre class="output">the best part of the movie was in a film. this movie. there are so bad movie is just the movie. i can make up to be a few minutes. it's no sense of the story, but this. the film is a film, and one of the end,
-</pre><pre class="output">
-</pre><pre class="output">the best part of the movie was a film was to me of the movie. it's really just a film. but i've been funny. it. i was a movie are a bad, but this movie is a great movie that the "i am not even
-</pre><pre class="output">
-</pre><pre class="output">the best part of the movie was the movie is bad. the movie was a good. this movie was not to the characters and you have the movie i was the movie was a bad, it was the movie was so stupid. this is that the worst. i had a
-</pre><pre class="output">
-</pre><pre class="output">the best part of the movie was the plot, but they could have been a few other than it was not to do not as it is a lot better. it just to the worst film was made. it was a film. it is no sense. and the worst is the acting
+<span class="tk-kw">print</span>(<span class="tk-str">f"Done training {num_epochs} epochs."</span>)</code></pre><p class="cell-label">Output</p><pre class="output"></pre><pre class="output">the best part of the movie was a few, and it. there's been a movie. i can't have been an lot of the film that and i can be the movie was a very very very bad. the movie to get the first movie. it was a very film.
+</pre><pre class="output"></pre><pre class="output">the best part of the movie was in a film. this movie. there are so bad movie is just the movie. i can make up to be a few minutes. it's no sense of the story, but this. the film is a film, and one of the end,
+</pre><pre class="output"></pre><pre class="output">the best part of the movie was a film was to me of the movie. it's really just a film. but i've been funny. it. i was a movie are a bad, but this movie is a great movie that the "i am not even
+</pre><pre class="output"></pre><pre class="output">the best part of the movie was the movie is bad. the movie was a good. this movie was not to the characters and you have the movie i was the movie was a bad, it was the movie was so stupid. this is that the worst. i had a
+</pre><pre class="output"></pre><pre class="output">the best part of the movie was the plot, but they could have been a few other than it was not to do not as it is a lot better. it just to the worst film was made. it was a film. it is no sense. and the worst is the acting
 Done training 5 epochs.
 </pre></section>
 <p>In demo mode and after only a handful of epochs, you should be able to see the responses slowly become better, with short phrases becoming more and more coherent. However, getting the model to generate fluent and coherent response across the whole sequences requires a substantial amount of training and a sufficiently large model.</p>
 <hr>
-<h2>Summary</h2><p>Training a GPT-style language model from scratch provides valuable insight into the <strong>core components and workflow</strong> that underlie modern large language models. Even when using a small, toy dataset, the process mirrors the same fundamental principles used to train state-of-the-art systems. The training begins with preparing a text corpus for <strong>next-word prediction</strong>, the central objective of autoregressive language models. This involves tokenizing the text, building a vocabulary, and generating input-target pairs where the model learns to predict the next token in a sequence based on the preceding ones.</p><p>At the heart of the model lies the <strong>Transformer architecture</strong>, which uses stacked layers of self-attention and feedforward networks to model long-range dependencies in text. In a GPT-style (decoder-only) setup, the Transformer employs <strong>masked self-attention</strong>, ensuring that predictions for a given position depend only on earlier tokens in the sequence. Positional encodings—often fixed sinusoidal functions—are added to the token embeddings to give the model a sense of order, since attention itself has no inherent notion of sequence. These design elements together enable the model to capture complex syntactic and semantic relationships between words.</p><p>The <strong>training process</strong> typically involves minimizing a cross-entropy loss that measures how well the model predicts the next token. Through repeated optimization steps, the model gradually improves its internal language representations. While a small model trained on limited data will not produce fluent or generalizable text, it still exhibits the same learning dynamics observed in much larger systems, offering a practical and interpretable context for understanding how Transformers learn.</p><p>In practice, training competitive LLMs requires <strong>vastly larger datasets, model sizes, and computational resources</strong>, often spanning hundreds of billions of tokens and thousands of GPUs. However, the <strong>overall workflow remains fundamentally the same</strong> — from data preparation and tokenization to model design, loss computation, and iterative optimization. By experimenting with small-scale GPT models, one can grasp the essential mechanics that scale up directly to real-world LLMs, providing a solid conceptual foundation for understanding the architecture and training pipeline behind today’s leading generative models.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>Training a GPT-style language model from scratch provides valuable insight into the <strong>core components and workflow</strong> that underlie modern large language models. Even when using a small, toy dataset, the process mirrors the same fundamental principles used to train state-of-the-art systems. The training begins with preparing a text corpus for <strong>next-word prediction</strong>, the central objective of autoregressive language models. This involves tokenizing the text, building a vocabulary, and generating input-target pairs where the model learns to predict the next token in a sequence based on the preceding ones.</p><p>At the heart of the model lies the <strong>Transformer architecture</strong>, which uses stacked layers of self-attention and feedforward networks to model long-range dependencies in text. In a GPT-style (decoder-only) setup, the Transformer employs <strong>masked self-attention</strong>, ensuring that predictions for a given position depend only on earlier tokens in the sequence. Positional encodings—often fixed sinusoidal functions—are added to the token embeddings to give the model a sense of order, since attention itself has no inherent notion of sequence. These design elements together enable the model to capture complex syntactic and semantic relationships between words.</p><p>The <strong>training process</strong> typically involves minimizing a cross-entropy loss that measures how well the model predicts the next token. Through repeated optimization steps, the model gradually improves its internal language representations. While a small model trained on limited data will not produce fluent or generalizable text, it still exhibits the same learning dynamics observed in much larger systems, offering a practical and interpretable context for understanding how Transformers learn.</p><p>In practice, training competitive LLMs requires <strong>vastly larger datasets, model sizes, and computational resources</strong>, often spanning hundreds of billions of tokens and thousands of GPUs. However, the <strong>overall workflow remains fundamentally the same</strong> — from data preparation and tokenization to model design, loss computation, and iterative optimization. By experimenting with small-scale GPT models, one can grasp the essential mechanics that scale up directly to real-world LLMs, providing a solid conceptual foundation for understanding the architecture and training pipeline behind today’s leading generative models.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("llm_building_gptstyle_llm_from_scratch.ipynb")</script></body></html>

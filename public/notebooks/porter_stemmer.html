@@ -86,9 +86,11 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 .cell-label{display:none}
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
-@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}
-</style></head><body><main class="doc"><h1>Porter Stemmer</h1><p><span class="media"><img src="/notebooks/assets/9bc4241dfeb75a5f9fe14bfea1d20918a1344432de595a125d675d5c6bec38c8.png" alt="" loading="lazy"></span></p><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p>
-<h2>Porter Stemmer</h2><p>The Porter Stemmer is a popular algorithm used in natural language processing (NLP) and information retrieval to reduce words to their base or root form. It was developed by Martin Porter in 1980 and is one of the most widely used stemming algorithms due to its simplicity and effectiveness. The primary purpose of stemming is to group together words with the same root meaning, enabling text analysis systems to treat variations of a word (e.g., "running," "runs," "runner") as a single term ("run"). This process helps improve the efficiency of search engines, text mining, and other NLP tasks.</p><p>The algorithm works by systematically applying a series of rules to remove or modify suffixes from words. These rules are organized into steps, each targeting specific suffix patterns, such as "-ing," "-ed," or "-ly." For example, the word "playing" would be reduced to "play," and "happiness" to "happi." The rules are designed to ensure that the stemmed word retains its linguistic meaning and can be understood in context, although the resulting stems are not guaranteed to be valid words.</p><p>Despite its strengths, the Porter Stemmer has some limitations. It uses heuristic rules, which means it can sometimes produce stems that are not semantically meaningful or recognizable. For instance, words like "university" may be stemmed to "univers," which is not an actual word. Additionally, the algorithm is language-specific and primarily designed for English. For other languages, different stemming algorithms may be needed to account for unique morphological structures.</p><p>In modern NLP applications, stemming is often supplemented or replaced by lemmatization, which is a more sophisticated process that reduces words to their dictionary base form (lemma) using linguistic rules and vocabulary. However, the Porter Stemmer remains relevant in many cases where computational efficiency and simplicity are prioritized, such as in lightweight search engines or preprocessing pipelines for text analysis. Its enduring popularity highlights its significance in the evolution of text processing techniques.</p>
+@media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
+.resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
+</style></head><body><main class="doc"><h1>Porter Stemmer</h1><h2>Porter Stemmer</h2><p>The Porter Stemmer is a popular algorithm used in natural language processing (NLP) and information retrieval to reduce words to their base or root form. It was developed by Martin Porter in 1980 and is one of the most widely used stemming algorithms due to its simplicity and effectiveness. The primary purpose of stemming is to group together words with the same root meaning, enabling text analysis systems to treat variations of a word (e.g., "running," "runs," "runner") as a single term ("run"). This process helps improve the efficiency of search engines, text mining, and other NLP tasks.</p><p>The algorithm works by systematically applying a series of rules to remove or modify suffixes from words. These rules are organized into steps, each targeting specific suffix patterns, such as "-ing," "-ed," or "-ly." For example, the word "playing" would be reduced to "play," and "happiness" to "happi." The rules are designed to ensure that the stemmed word retains its linguistic meaning and can be understood in context, although the resulting stems are not guaranteed to be valid words.</p><p>Despite its strengths, the Porter Stemmer has some limitations. It uses heuristic rules, which means it can sometimes produce stems that are not semantically meaningful or recognizable. For instance, words like "university" may be stemmed to "univers," which is not an actual word. Additionally, the algorithm is language-specific and primarily designed for English. For other languages, different stemming algorithms may be needed to account for unique morphological structures.</p><p>In modern NLP applications, stemming is often supplemented or replaced by lemmatization, which is a more sophisticated process that reduces words to their dictionary base form (lemma) using linguistic rules and vocabulary. However, the Porter Stemmer remains relevant in many cases where computational efficiency and simplicity are prioritized, such as in lightweight search engines or preprocessing pipelines for text analysis. Its enduring popularity highlights its significance in the evolution of text processing techniques.</p>
 <h2>Setting up the Notebook</h2><h2>Make Required Imports</h2><p>This notebook requires the import of different Python packages but also additional Python modules that are part of the repository. If a package is missing, use your preferred package manager (e.g., <a href="https://anaconda.org/anaconda/conda" rel="noopener noreferrer">conda</a> or <a href="https://pypi.org/project/pip/" rel="noopener noreferrer">pip</a>) to install it. If the code cell below runs with any errors, all required packages and modules have successfully been imported.</p>
 <section class="cell code"><pre><code><span class="tk-kw">from</span> src.text.preprocessing.stemming <span class="tk-kw">import</span> MyPorterStemmer</code></pre></section>
 <hr>
@@ -235,5 +237,117 @@ accomplishment ==&gt; accomplish
 <h2>Language-Specific</h2><p>As the most obvious limitation, the Porter Stemmer is specifically designed for English text because it relies on rules tailored to the morphology and grammar of the English language. Stemming for any language must consider its unique linguistic characteristics, such as word formation rules, suffixes, and grammatical structure. In fact, with respect to stemming, English can be considered a rather simple language, requiring only a relatively smaller set of rules to yield good results. Other language often pose bigger challenges for designing an effective stemming algorithm; common reasons include:</p><ul><li><strong>Complex Morphology:</strong> Some languages have more complex word structures than English, with rich inflectional or derivational forms. For example Agglutinative Languages (e.g., Turkish, Finnish) have words that can consist of long chains of morphemes, each adding specific grammatical meaning. For example, in Turkish, <em>"evlerinizden"</em> (<em>"from your houses"</em>) contains multiple affixes that need to be carefully stripped. Fusional Languages (e.g., Russian, Spanish) have words where a single suffix can encode multiple grammatical properties, such as tense, mood, and number, making it harder to design rules for consistent stemming.</li></ul><ul><li><strong>Non-Latin Scripts:</strong> Languages written in non-Latin scripts, such as Arabic, Hindi, or Chinese, pose unique challenges. For example, in Arabic, root-based morphology means that words are formed from three-letter roots, often requiring root extraction rather than suffix removal. Chinese and Japanese use logographic or syllabic scripts, meaning words are not formed with prefixes and suffixes. Instead of stemming, segmentation (splitting sentences into words) is a prerequisite.</li></ul><ul><li><strong>Compound Words:</strong> Languages like German and Dutch frequently use compound words: For example, in German, <em>"Hausmeisterwohnung"</em> (<em>"caretaker's apartment"</em>) combines <em>"Haus"</em> (<em>"house"</em>), <em>"Meister"</em> (<em>"master"</em>), and <em>"Wohnung"</em> (<em>"apartment"</em>). Stemming must recognize and split such compounds before processing.</li></ul>
 <h2>Common Failure Types</h2><ul><li><strong>Irregular Word Forms:</strong> The Porter Stemmer does not handle irregular word forms or exceptions well because it relies on fixed rules rather than a dictionary or semantic understanding. For example, the stemmer does not affect words such as <em>"better"</em> or <em>"went"</em>, since only removing suffixes does not allow to map to <em>"good"</em> and <em>"go"</em>, respectively</li></ul><ul><li><strong>Over-Stemming:</strong> Over-stemming happens when the algorithm reduces words to stems that are too short or unrelated, causing semantically distinct words to collapse into the same stem. For example, The two words <em>"university"</em> and <em>"universe"</em> have distinct meanings, but they are reduced to the same stem <em>"univers"</em>, leading to loss of differentiation.</li></ul><ul><li><strong>Under-Stemming:</strong> Under-stemming occurs when the stemming algorithm reduces inflected words to different word stems, but they should be the same. For example, the Porter Stemmer algorithm does not reduce the words <em>"alumnus"</em>, <em>"alumnae"</em>, and <em>"alumni"</em> to the same word stem, although they should be treated as synonyms. It easy to see that this is likely to happen from words directly borrow from other languages and therefore not adhere to rules commonly found in the English language.</li></ul>
 <hr>
-<h2>Summary</h2><p>The Porter Stemmer is an algorithm used in natural language processing (NLP) to reduce words to their root or base form, called the stem. For example, words like running, runner, and runs are simplified to run. It uses a series of rules to strip suffixes like -ing, -ed, or -ly, focusing on English words. This helps standardize words so that similar ones are grouped together, making it easier for computers to process and analyze text.</p><p>This algorithm is especially important in tasks like search engines, text classification, and sentiment analysis. By reducing words to their stems, it ensures that different forms of the same word are treated as one, improving the accuracy of tasks like finding relevant search results or identifying patterns in text. While the Porter Stemmer isn't perfect — it may sometimes oversimplify or fail to connect related words — it remains a widely used tool because it is simple, fast, and effective for many applications.</p>
-<section class="cell code"><pre><code></code></pre></section></main></body></html>
+<h2>Summary</h2><p>The Porter Stemmer is an algorithm used in natural language processing (NLP) to reduce words to their root or base form, called the stem. For example, words like running, runner, and runs are simplified to run. It uses a series of rules to strip suffixes like -ing, -ed, or -ly, focusing on English words. This helps standardize words so that similar ones are grouped together, making it easier for computers to process and analyze text.</p><p>This algorithm is especially important in tasks like search engines, text classification, and sentiment analysis. By reducing words to their stems, it ensures that different forms of the same word are treated as one, improving the accuracy of tasks like finding relevant search results or identifying patterns in text. While the Porter Stemmer isn't perfect — it may sometimes oversimplify or fail to connect related words — it remains a widely used tool because it is simple, fast, and effective for many applications.</p><footer class="end-matter"><p class="fine"><strong>Disclaimer:</strong> This Jupyter Notebook contains content generated with the assistance of AI. While every effort has been made to review and validate the outputs, users should independently verify critical information before relying on it. The SELENE notebook repository is constantly evolving. We recommend downloading or pulling the latest version of this notebook from Github.</p></footer></main><script>(function resumeReading(file) {
+  /* Reading position, kept in localStorage so the parent site can read it too:
+       key    "selene:notebook-position:" + notebook file, e.g. "selene:notebook-position:adam_optimizer.ipynb"
+       value  JSON {"v":1,"block":42,"offset":0.37,"progress":0.41,"blocks":180,"savedAt":1764500000000}
+     block    index of the topmost visible element child of main.doc
+     offset   fraction (0-1) of that block already scrolled past
+     progress scrollTop / max scrollTop: a fallback, and a ready-made "% read"
+     blocks   child count when saved; a mismatch means the page was re-rendered
+     savedAt  ms since epoch. The key is removed once the reader is back at the top. */
+  var key = "selene:notebook-position:" + file;
+  var doc = document.querySelector("main.doc");
+  var root = document.documentElement;
+  if (!doc) return;
+  var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
+  var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
+  var nearTop = function (y) { return y < innerHeight * 0.4; };
+  var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
+  var snapshot = function () {
+    var y = scrollY;
+    if (nearTop(y)) return null;
+    var kids = doc.children, lo = 0, hi = kids.length - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    var box = kids[lo].getBoundingClientRect();
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+  };
+  var target = function (v) {
+    var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
+    if (!el) return Math.round((v.progress || 0) * maxScroll());
+    var box = el.getBoundingClientRect();
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+  };
+
+  var saved = location.hash ? null : load();
+  var armed = !saved, user = false, timer = 0;
+  var save = function () { clearTimeout(timer); timer = 0; if (armed) store(snapshot()); };
+  addEventListener("scroll", function () { if (!armed) return; clearTimeout(timer); timer = setTimeout(function () { requestAnimationFrame(save); }, 250); }, { passive: true });
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
+  if (!saved) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* A reader who starts scrolling before the page settles keeps control. */
+  var took = function () { user = true; armed = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) { addEventListener(type, took, { passive: true, capture: true }); });
+
+  var notice = function () {
+    var box = document.createElement("div");
+    var text = document.createElement("span");
+    var dot = document.createElement("span");
+    var button = document.createElement("button");
+    var hide = 0;
+    box.className = "resume";
+    box.setAttribute("role", "status");
+    dot.setAttribute("aria-hidden", "true");
+    button.type = "button";
+    /* First in the tab order, so one Tab reaches it from anywhere. */
+    document.body.insertBefore(box, document.body.firstChild);
+    var dismiss = function () {
+      clearTimeout(hide);
+      removeEventListener("wheel", away, true); removeEventListener("touchstart", away, true); removeEventListener("keydown", onKey, true);
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 250);
+    };
+    var away = function (event) { if (!box.contains(event.target)) dismiss(); };
+    var onKey = function (event) { if (event.key === "Escape" || (!box.contains(event.target) && event.key !== "Tab" && event.key !== "Shift")) dismiss(); };
+    var later = function (ms) { clearTimeout(hide); hide = setTimeout(dismiss, ms); };
+    button.addEventListener("click", function () {
+      armed = false;
+      store(null);
+      go(0);
+      dismiss();
+      var title = doc.querySelector("h1");
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      setTimeout(function () { armed = true; }, 300);
+    });
+    box.addEventListener("focusin", function () { clearTimeout(hide); });
+    box.addEventListener("mouseenter", function () { clearTimeout(hide); });
+    box.addEventListener("focusout", function () { later(3000); });
+    box.addEventListener("mouseleave", function () { later(3000); });
+    addEventListener("wheel", away, { passive: true, capture: true });
+    addEventListener("touchstart", away, { passive: true, capture: true });
+    addEventListener("keydown", onKey, true);
+    /* Filled after insertion so the live region announces it. */
+    requestAnimationFrame(function () {
+      text.textContent = "Resumed where you left off";
+      dot.textContent = "·";
+      button.textContent = "Back to start";
+      box.append(text, dot, button);
+    });
+    later(6000);
+  };
+
+  var settled = Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : null,
+    document.readyState === "complete" ? null : new Promise(function (done) { addEventListener("load", done, { once: true }); setTimeout(done, 5000); })
+  ]);
+  settled.then(function () {
+    if (user) return;
+    var y = target(saved);
+    if (nearTop(y)) { armed = true; return; }
+    go(y);
+    notice();
+    armed = true;
+    /* Images and math that finish late can still move the anchor: put it back
+       once the layout stops changing, unless the reader has taken over. */
+    if (!("ResizeObserver" in window)) return;
+    var again = 0, watch = new ResizeObserver(function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (!user) go(target(saved)); }, 150);
+    });
+    watch.observe(doc);
+    setTimeout(function () { watch.disconnect(); }, 2500);
+  });
+})("porter_stemmer.ipynb")</script></body></html>

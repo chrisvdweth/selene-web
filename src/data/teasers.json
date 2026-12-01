@@ -19,6 +19,26 @@
    "A from-scratch Adam you can run"
   ]
  },
+ "ai_agents_building_ai_agent_from_scratch": {
+  "motif": "chain",
+  "hook": "See what an AI agent really is by building one without a framework.",
+  "summary": "Frameworks hide how agents work, which makes loops, wrong tool calls and forgotten context hard to debug. Build the agentic loop, memory and tools yourself around a plain LLM call.",
+  "learn": [
+   "The core components of an AI agent",
+   "Short-term and long-term memory for an agent",
+   "How the agentic loop chooses and calls tools"
+  ]
+ },
+ "ai_agents_building_plan_react_agent_from_scratch": {
+  "motif": "chain",
+  "hook": "Make an agent plan first, then reason and act step by step.",
+  "summary": "Implement a Plan-then-ReAct agent with no agent framework, only a call to a cloud LLM. Write the prompts, control flow, memory and tools yourself to see how planning changes what the agent does.",
+  "learn": [
+   "How Plan-then-ReAct differs from a plain ReAct loop",
+   "Turn a plan into reasoning and tool-use steps",
+   "Implement the agent's prompts, memory and tools"
+  ]
+ },
  "ai_agents_overview": {
   "motif": "stack",
   "hook": "Learn how to identify the main parts and uses of an AI agent.",
@@ -127,6 +147,46 @@
    "Pad and truncate sequences",
    "Equal-length batching as an alternative",
    "Prepare batches for CNNs and RNNs"
+  ]
+ },
+ "bert_basics": {
+  "motif": "stack",
+  "hook": "Find out how BERT gives each word a meaning that depends on its context.",
+  "summary": "BERT stacks Transformer encoders and is pre-trained by recovering hidden words and judging sentence order. See why these proxy tasks produce contextual word embeddings, unlike static ones.",
+  "learn": [
+   "Static versus contextual word embeddings",
+   "How masked language modelling and next sentence prediction work",
+   "How BERT's encoder stack builds representations"
+  ]
+ },
+ "bert_finetuning_classification": {
+  "motif": "bars",
+  "hook": "Adapt a pretrained BERT to decide if a review is positive or negative.",
+  "summary": "Instead of training from scratch, fine-tune BERT on a small labelled dataset for sentiment analysis. Follow every step from preparing the data to evaluating predictions.",
+  "learn": [
+   "Why fine-tuning beats training from scratch",
+   "Prepare text data for a BERT classifier",
+   "Fine-tune and evaluate a sentiment model"
+  ]
+ },
+ "bert_finetuning_ner": {
+  "motif": "tokens",
+  "hook": "Teach BERT to label every word as a person, place or organisation.",
+  "summary": "Fine-tune bert-base-cased on the CoNLL-2003 benchmark for named entity recognition, where every token gets its own label. Walk through data, sub-word alignment, training and predictions.",
+  "learn": [
+   "How sequence labelling differs from classification",
+   "Align word labels with BERT's sub-word tokens",
+   "Fine-tune and evaluate an NER model"
+  ]
+ },
+ "bert_training_from_scratch": {
+  "motif": "stack",
+  "hook": "Open the black box by pre-training a small BERT model yourself.",
+  "summary": "Turn a raw corpus into sentence pairs and masked inputs, build the token, segment and position IDs, then implement and train BERT on both pre-training objectives.",
+  "learn": [
+   "Prepare data for next sentence prediction",
+   "Apply the 80/10/10 masking for MLM",
+   "Implement and train the BERT architecture"
   ]
  },
  "bias_variance_ml_basics": {
@@ -737,6 +797,16 @@
    "Recap AdaGrad and EWMA",
    "The RMSProp algorithm",
    "Implementation and discussion"
+  ]
+ },
+ "sentence_bert_basics": {
+  "motif": "vectors",
+  "hook": "Learn how to turn whole sentences into vectors you can compare.",
+  "summary": "Semantic search, clustering and RAG all need texts with similar meaning to sit close together. See how Sentence-BERT adapts BERT to produce sentence embeddings that work well for this.",
+  "learn": [
+   "Sparse versus dense text embeddings",
+   "Why plain BERT gives poor sentence embeddings",
+   "How Sentence-BERT's design and training fix that"
   ]
  },
  "stemming_lemmatization_basics": {
