@@ -3,7 +3,8 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ProgressToggle from "../../../components/ProgressToggle";
 import TeaserArt from "../../../components/TeaserArt.astro";
 import { ArrowIcon } from "../../../components/Icon";
-import { categoryKey, requiredBy, topics, unlockedBy, type Topic } from "../../../lib/topics";
+import { byId, categoryKey, requiredBy, topics, unlockedBy, type Topic } from "../../../lib/topics";
+import { pathsForTopic, pathContext, pathTopicUrl } from "../../../lib/learning-paths";
 import { teaserFor } from "../../../lib/teasers";
 import { colabUrl, notebookUrl, originalSourceUrl, standaloneDownloadUrl } from "../../../lib/notebook-links";
 
@@ -19,6 +20,7 @@ const download = topic.standalone ? standaloneDownloadUrl(topic.standalone) : nu
 const source = originalSourceUrl(topic.notebook);
 const required = requiredBy(topic.id);
 const unlocked = unlockedBy(topic.id);
+const pathContexts = pathsForTopic(topic.id).map((path) => pathContext(topic.id, path.id)!);
 ---
 
 <BaseLayout title={`${topic.title} · SELENE`} description={`${teaser.hook} ${teaser.summary}`}>
@@ -68,14 +70,41 @@ const unlocked = unlockedBy(topic.id);
       </div>
     </section>
 
-    {(required.length > 0 || unlocked.length > 0) && (
+    {(required.length > 0 || unlocked.length > 0 || pathContexts.length > 0) && (
       <section class="teaser-context" aria-label="Where this fits">
-        {required.length > 0 && (
-          <div class="teaser-context-group teaser-context-before"><h2><ArrowIcon />Before</h2><ul>{required.map((t) => <li><a href={`/topics/${t.id}`}>{t.title}</a></li>)}</ul></div>
-        )}
-        {unlocked.length > 0 && (
-          <div class="teaser-context-group"><h2>Next<ArrowIcon /></h2><ul>{unlocked.map((t) => <li><a href={`/topics/${t.id}`}>{t.title}</a></li>)}</ul></div>
-        )}
+        {([
+          { heading: "Before", label: "Prerequisites", items: required, pathLabel: "Previous in your learning path", direction: "previous", empty: "No prerequisites mapped.", boundary: "First topic in this path" },
+          { heading: "After", label: "Topics this unlocks", items: unlocked, pathLabel: "Next in your learning path", direction: "next", empty: "No follow-on topics mapped.", boundary: "Last topic in this path" },
+        ] as const).map((side) => (
+          <div class:list={["teaser-context-group", { "teaser-context-before": side.direction === "previous" }]}>
+            <h2>{side.direction === "previous" && <ArrowIcon />}{side.heading}{side.direction === "next" && <ArrowIcon />}</h2>
+            <section class="context-section" aria-label={side.label}>
+              <h3>{side.label}</h3>
+              {side.items.length > 0 ? (
+                <ul>{side.items.map((t) => <li><a href={`/topics/${t.id}`}>{t.title}</a></li>)}</ul>
+              ) : <p class="context-empty">{side.empty}</p>}
+            </section>
+            {pathContexts.length > 0 && (
+              <section class="context-section" aria-label={side.pathLabel}>
+                <h3>{side.pathLabel}</h3>
+                <ul>{pathContexts.map((context) => {
+                  const adjacent = context[side.direction];
+                  return <li>{adjacent ? (
+                    <a class="context-path-link" href={pathTopicUrl(adjacent, context.path.id)}>
+                      <span>{byId[adjacent].title}</span>
+                      <span class="context-path-name">{context.path.title}</span>
+                    </a>
+                  ) : (
+                    <div class="context-path-boundary">
+                      <span>{side.boundary}</span>
+                      <span class="context-path-name">{context.path.title}</span>
+                    </div>
+                  )}</li>;
+                })}</ul>
+              </section>
+            )}
+          </div>
+        ))}
       </section>
     )}
   </article>
@@ -122,6 +151,14 @@ const unlocked = unlockedBy(topic.id);
   .teaser-context ul { display: grid; gap: .25rem; list-style: none; padding: 0; margin: 0; }
   .teaser-context a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding-block: .375rem; font-size: 1.125rem; font-weight: 500; line-height: 1.5; color: var(--ink); text-decoration: none; text-underline-offset: .2em; overflow-wrap: anywhere; }
   .teaser-context a:hover { color: var(--teaser-accent); text-decoration: underline; }
+  .context-section { min-width: 0; }
+  .context-section + .context-section { margin-top: .75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .context-section h3 { margin: .75rem 0 .375rem; font: 500 var(--t-meta)/1.5 var(--f-ui); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .context-section + .context-section h3 { margin-top: 0; }
+  .teaser-context .context-path-link { display: flex; flex-direction: column; align-items: flex-start; gap: .125rem; }
+  .context-path-name { font: 400 var(--t-ui)/1.5 var(--f-ui); color: var(--muted); }
+  .context-empty, .context-path-boundary { color: var(--muted); font: 400 var(--t-body)/1.5 var(--f-ui); }
+  .context-path-boundary { display: grid; gap: .125rem; padding-block: .375rem; }
   .teaser-divider { grid-column: 1 / -1; width: 100%; margin: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, var(--canvas)); }
   .teaser-learn { grid-column: 1 / -1; }
   .teaser-learn h2 { margin: 0 0 1.5rem; font: 600 var(--t-title)/1.3 var(--f-display); }
