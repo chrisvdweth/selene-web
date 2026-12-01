@@ -65,7 +65,15 @@ hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
    prefers-color-scheme fallback applies. Embedded frames are themed by the
    parent page, which sets data-theme after load and so is left alone here. */
 const themeInit = `try{var t=localStorage.getItem("selene-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
+// Sandboxed rich outputs cannot be measured directly by their parent.
+// Accept size reports only from this notebook's own output frames.
+const outputResize = `addEventListener("message",function(event){
+  if(event.data?.type!=="selene-output-size"||!Number.isFinite(event.data.height)||event.data.height<=0)return;
+  for(const frame of document.querySelectorAll("iframe.rich-output")){
+    if(frame.contentWindow===event.source){frame.style.height=Math.ceil(event.data.height)+2+"px";break}
+  }
+});`;
+const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
 
 /* Transparent PNG/SVG artwork is drawn for a light page, so it always sits on a light bluish panel. */
 const media = (inner) => `<span class="media">${inner}</span>`;
@@ -132,14 +140,28 @@ async function markdown(source) {
   }).join("");
 }
 
-const richStyle = "<style>img,video,svg,canvas{max-width:100%;height:auto}</style>";
+const richStyle = "<style>body{display:flow-root}img,video,svg,canvas{max-width:100%;height:auto}video{display:block;object-fit:contain}</style>";
+// Measure the body's natural height, not the viewport height, so outputs can
+// shrink as well as grow. Metadata and responsive width changes both resize it.
+const richResize = `<script>
+function reportSize(){
+  const body=document.body;
+  const style=getComputedStyle(body);
+  const height=body.getBoundingClientRect().height+parseFloat(style.marginTop)+parseFloat(style.marginBottom);
+  parent.postMessage({type:"selene-output-size",height},"*");
+}
+new ResizeObserver(reportSize).observe(document.body);
+addEventListener("load",reportSize);
+document.addEventListener("loadedmetadata",reportSize,true);
+reportSize();
+</script>`;
 function outputHtml(output) {
   const data = output.data ?? {};
   const text = (value) => Array.isArray(value) ? value.join("") : String(value ?? "");
   if (data["image/png"]) return media(`<img src="data:image/png;base64,${text(data["image/png"])}" alt="Notebook output">`);
   if (data["image/jpeg"]) return media(`<img src="data:image/jpeg;base64,${text(data["image/jpeg"])}" alt="Notebook output">`);
   if (data["image/svg+xml"]) return media(`<img src="data:image/svg+xml,${encodeURIComponent(text(data["image/svg+xml"]))}" alt="Notebook output">`);
-  if (data["text/html"]) return `<iframe class="rich-output" sandbox="allow-scripts" srcdoc="${escapeAttribute(richStyle + text(data["text/html"]))}" title="Notebook rich output"></iframe>`;
+  if (data["text/html"]) return `<iframe class="rich-output" sandbox="allow-scripts" srcdoc="${escapeAttribute(richStyle + text(data["text/html"]) + richResize)}" title="Notebook rich output"></iframe>`;
   if (output.output_type === "error") return `<pre class="output">${escapeHtml(text(output.traceback))}</pre>`;
   const value = output.text ?? data["text/plain"];
   return value ? `<pre class="output">${escapeHtml(text(value))}</pre>` : "";
