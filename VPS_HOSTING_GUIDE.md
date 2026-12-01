@@ -7,7 +7,7 @@ It deliberately does **not** install or run Caddy, Docker, Redis, Node, PM2, or 
 ## Architecture
 
 ```text
-push to main
+push to master
   -> GitHub Actions: check, test, build
   -> SSH/rsync: /var/www/selene-web/releases/<commit>/
   -> atomic symlink: /var/www/selene-web/current
@@ -50,7 +50,9 @@ The `deploy` account only owns `/var/www/selene-web`, so CI cannot modify existi
 
 This repository contains Cloudflare Pages Functions under `functions/`. Nginx serves static files and does not execute those functions.
 
-In particular, `src/lib/notebook-links.ts` currently makes `/download/<notebook>` links. Those links depend on `functions/download/[notebook].ts` and will return 404 when served only by Nginx. Before the first VPS deployment, replace that helper with direct, pinned upstream notebook URLs, or provide a separate backend for downloads.
+Run `node scripts/prepare-vps.mjs` after building to bundle the pinned standalone
+notebooks into `dist/download/`. The deployment workflow runs this automatically.
+Keep the existing Nginx `/download/` location that serves these as attachments.
 
 The `/admin` page is static; the Nginx configuration below replaces its Cloudflare authentication Function with HTTP Basic Authentication.
 
@@ -59,14 +61,14 @@ The `/admin` page is static; the Nginx configuration below replaces its Cloudfla
 Run this once on the VPS. It is safe alongside existing web sites:
 
 ```bash
-sudo install -d -o deploy -g deploy -m 755 /var/www/selene-web/releases
+sudo install -d -o deploy -g deploy -m 755 /var/www/selene-web /var/www/selene-web/releases
 ```
 
 If the `deploy` user has not already been created, create it without sudo access:
 
 ```bash
 sudo adduser --disabled-password --gecos "" deploy
-sudo install -d -o deploy -g deploy -m 755 /var/www/selene-web/releases
+sudo install -d -o deploy -g deploy -m 755 /var/www/selene-web /var/www/selene-web/releases
 ```
 
 There is no need to clone the source repository or install npm on the VPS. GitHub Actions checks out and builds the source; the server receives only static files.
@@ -87,7 +89,9 @@ In GitHub, open **repository Settings -> Secrets and variables -> Actions** and 
 | `VPS_HOST` | The VPS IP address or hostname |
 | `VPS_USER` | `deploy` |
 | `VPS_SSH_KEY` | The complete private-key contents of `selene-static-deploy` |
-| `SITE_URL` | `https://atlas.example.com` |
+| `VPS_KNOWN_HOSTS` | Verified host-key line; see VPS_CICD_SETUP.md |
+
+The workflow sets `SITE_URL` to `https://seleneweb.chrisvdw.net`.
 
 Never commit the private key to the repository.
 
@@ -188,79 +192,11 @@ Choose the HTTPS redirect when prompted. This command only changes the virtual h
 
 ## CI/CD workflow
 
-Add `.github/workflows/deploy-vps.yml`:
-
-```yaml
-name: Deploy static site to VPS
-
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: selene-static-production
-  cancel-in-progress: true
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    env:
-      SITE_URL: ${{ secrets.SITE_URL }}
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-      - run: npm run check
-      - run: npm test
-      - run: npm run build
-      - run: npm run verify:release
-
-      - name: Configure SSH
-        env:
-          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
-
-      - name: Upload and activate static release
-        env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-          RELEASE: ${{ github.sha }}
-        run: |
-          ssh -i ~/.ssh/id_ed25519 "$VPS_USER@$VPS_HOST" \
-            "mkdir -p /var/www/selene-web/releases/$RELEASE"
-
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/id_ed25519" \
-            dist/ \
-            "$VPS_USER@$VPS_HOST:/var/www/selene-web/releases/$RELEASE/"
-
-          ssh -i ~/.ssh/id_ed25519 "$VPS_USER@$VPS_HOST" \
-            "ln -sfn /var/www/selene-web/releases/$RELEASE /var/www/selene-web/current-new &&
-             mv -Tf /var/www/selene-web/current-new /var/www/selene-web/current"
-```
-
-Commit and push the workflow:
-
-```bash
-git add .github/workflows/deploy-vps.yml VPS_HOSTING_GUIDE.md
-git commit -m "docs: add safe shared-VPS hosting guide"
-git push origin main
-```
-
-Each successful push to `main` builds and tests the site on GitHub, uploads a complete new release, then atomically switches the `current` symlink. Nginx, Docker, Redis, and the other hosted sites are not restarted or modified.
+The workflow is now implemented in `.github/workflows/deploy-vps.yml`.
+For the existing public site, follow [VPS_CICD_SETUP.md](VPS_CICD_SETUP.md).
+It includes the one-time account permissions, pinned SSH host key, required
+GitHub secrets, downloads, activation, and verification steps. Do not recreate
+Nginx or HTTPS for the existing site.
 
 ## Roll back a bad static release
 
