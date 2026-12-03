@@ -255,7 +255,6 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
         <p className="map-focus" role="status">
           <span>
             Showing the path through <b>{nameOf.get(focus)}</b>
-            <span className="data"> · {path.size} notebooks</span>
           </span>
           <button type="button" className="button-primary" onClick={clearFocus}>
             Clear filtered path

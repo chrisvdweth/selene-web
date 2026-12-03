@@ -51,7 +51,7 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
     <aside class="editor-notes" aria-labelledby="sync-notes-heading">
       <p class="rule-label" id="sync-notes-heading">After you press Sync now</p>
       <ol>
-        <li>GitHub fetches and checks the content (about 5 to 10 minutes).</li>
+        <li>GitHub fetches and checks the content. This may take several minutes.</li>
         <li>If every check passes and something changed, it publishes to <code>master</code> and Cloudflare Pages redeploys (a few more minutes).</li>
         <li>If a check fails, nothing is published. A pull request is opened and the run shows as failed on GitHub.</li>
       </ol>
@@ -162,13 +162,12 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
 
       document.querySelector("#download")?.addEventListener("click", () => {
         const text = field.value;
-        const rows = text.trim().split(/\r?\n/).length - 1;
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
         link.download = "prerequisites.csv";
         link.click();
         URL.revokeObjectURL(link.href);
-        status.textContent = `Exported ${rows} link${rows === 1 ? "" : "s"}.`;
+        status.textContent = "Prerequisite links exported.";
       });
       document.querySelector("#download-learning-paths")?.addEventListener("click", () => {
         const field = document.querySelector("#learning-paths");

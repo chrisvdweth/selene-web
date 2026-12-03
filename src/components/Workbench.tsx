@@ -263,8 +263,8 @@ export default function Workbench({
   const followingCount = selected ? unlockedBy(selected.id).length : 0;
   const onPath = prerequisiteCount + followingCount > 0;
   const connectionPreview = [
-    prerequisiteCount ? `${prerequisiteCount} prerequisite${prerequisiteCount === 1 ? "" : "s"}` : "",
-    followingCount ? `${followingCount} follow-on topic${followingCount === 1 ? "" : "s"}` : "",
+    prerequisiteCount ? "Prerequisites" : "",
+    followingCount ? "Follow-on topics" : "",
   ].filter(Boolean).join(" · ") || "Browse related topics";
   const curated = selected ? curatedIds.has(selected.id) : false;
   const activeScope = SCOPES.find((s) => s.id === scope) ?? SCOPES[0];
@@ -290,7 +290,7 @@ export default function Workbench({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={`Filter ${topics.length} notebooks`}
+            placeholder="Filter notebooks"
             aria-describedby="topic-count"
           />
         </label>
@@ -314,7 +314,6 @@ export default function Workbench({
           <label className="topic-mobile-selector">
             <span className="topic-mobile-selector-label">
               <span>Choose a topic</span>
-              <span className="data" aria-hidden="true">{mobileTopics.length} available</span>
             </span>
             <span className="select">
               <SelectControl searchable searchPlaceholder="Search topics" label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
@@ -363,7 +362,7 @@ export default function Workbench({
               <p>
                 {category === "All"
                   ? "Try a shorter word — the filter reads titles, subjects and notebook openings."
-                  : `No ${category} notebook matches. Clear the category to search all ${topics.length}.`}
+                  : `No ${category} notebook matches. Clear the category to search all notebooks.`}
               </p>
               <ul>
                 {topics.slice(0, 3).map((topic) => (
@@ -432,7 +431,7 @@ export default function Workbench({
               <span className="connection-panel-title">Connections</span>
               {onPath && (
                 <span className="rule-links">
-                  <a className="link-control" href={`/graph?focus=${selected.id}`}>
+                  <a className="link-control map-link" href={`/graph?focus=${selected.id}`}>
                     <ArrowIcon />
                     Show on the map
                   </a>
