@@ -77,6 +77,9 @@ h2{margin:1.5rem 0 .75rem;font:400 1.5rem/1.3 system-ui,-apple-system,"Segoe UI"
 hr{margin:1.25rem 0;border:0;border-top:1px solid var(--rule)}
 .tk-kw{color:var(--tk-kw);font-weight:700}.tk-str{color:var(--tk-str)}.tk-num{color:var(--tk-num)}.tk-com{color:var(--tk-com);font-style:italic}.tk-op{color:var(--tk-op);font-weight:700}.tk-fn{color:var(--tk-fn)}
 @media(max-width:600px){.doc{padding:1rem 1rem 2.5rem}.doc p,.doc li{text-align:left}}.end-matter{margin-top:3rem}h1:focus{outline:none}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:52rem;height:2.75rem;margin:0 auto;padding:0 1rem;background:var(--canvas);border-bottom:1px solid var(--rule);font:500 .875rem/1 Inter,system-ui,sans-serif}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;padding:0 .5rem;color:var(--muted);background:none;border:0;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer}.bar a:hover,.bar button:hover{color:var(--ink)}.bar a:focus-visible,.bar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.bar svg{width:16px;height:16px;max-width:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.doc{min-height:calc(100vh - 2.75rem)}
 .resume{position:fixed;z-index:10;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 2rem);padding:.25rem .25rem .25rem .875rem;white-space:nowrap;background:var(--canvas);color:var(--muted);border:1px solid var(--rule);border-radius:999px;box-shadow:0 4px 16px rgb(12 16 32/.14);font:500 .8125rem/1.3 Inter,system-ui,sans-serif;transition:opacity .2s,transform .2s}
 .resume button{min-height:2rem;padding:0 .75rem;color:var(--ink);background:var(--inset);border:1px solid var(--rule);border-radius:999px;font:inherit;cursor:pointer}.resume button:hover{border-color:var(--muted)}.resume button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
@@ -108,6 +111,7 @@ function resumeReading(file) {
   if (!doc) return;
   var load = function () { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && v.v === 1 && typeof v.block === "number" ? v : null; } catch (e) { return null; } };
   var store = function (v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) {} };
+  var barH = function () { var b = document.querySelector(".bar"); return b ? b.offsetHeight : 0; };
   var maxScroll = function () { return Math.max(0, root.scrollHeight - innerHeight); };
   var nearTop = function (y) { return y < innerHeight * 0.4; };
   var go = function (y) { root.style.scrollBehavior = "auto"; scrollTo(0, y); root.style.scrollBehavior = ""; };
@@ -115,15 +119,15 @@ function resumeReading(file) {
     var y = scrollY;
     if (nearTop(y)) return null;
     var kids = doc.children, lo = 0, hi = kids.length - 1;
-    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= 0) lo = mid + 1; else hi = mid; }
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (kids[mid].getBoundingClientRect().bottom <= barH()) lo = mid + 1; else hi = mid; }
     var box = kids[lo].getBoundingClientRect();
-    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, -box.top / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
+    return { v: 1, block: lo, offset: box.height ? Math.round(Math.min(1, Math.max(0, (barH() - box.top) / box.height)) * 1e4) / 1e4 : 0, progress: maxScroll() ? Math.round(Math.min(1, y / maxScroll()) * 1e4) / 1e4 : 0, blocks: kids.length, savedAt: Date.now() };
   };
   var target = function (v) {
     var el = v.blocks === doc.children.length ? doc.children[v.block] : null;
     if (!el) return Math.round((v.progress || 0) * maxScroll());
     var box = el.getBoundingClientRect();
-    return Math.round(box.top + scrollY + (v.offset || 0) * box.height);
+    return Math.round(box.top + scrollY + (v.offset || 0) * box.height - barH());
   };
 
   var saved = location.hash ? null : load();
@@ -207,7 +211,27 @@ function resumeReading(file) {
     setTimeout(function () { watch.disconnect(); }, 2500);
   });
 }
-const page = (title, body, file) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body><main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main><script>(${resumeReading})(${JSON.stringify(file).replaceAll("<", "\\u003c")})</script></body></html>`;
+const bar = `<header class="bar"><a href="/topics" id="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back</a><button type="button" id="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M8 2.75a5.25 5.25 0 0 0 0 10.5z" fill="currentColor" stroke="none"/></svg></button></header>`;
+/* Back returns to wherever the reader came from inside the site; with no
+   in-site history (a shared link) it falls back to the topic list. */
+function barScript() {
+  var back = document.getElementById("back");
+  var button = document.getElementById("theme");
+  var root = document.documentElement;
+  var dark = function () { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  var sync = function () { button.setAttribute("aria-pressed", String(dark())); };
+  sync();
+  button.addEventListener("click", function () {
+    var next = dark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("selene-theme", next); } catch (e) {}
+    sync();
+  });
+  back.addEventListener("click", function (event) {
+    if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) { event.preventDefault(); history.back(); }
+  });
+}
+const page = (title, body, file) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · SELENE</title><script>${themeInit}\n${outputResize}</script><style>${sheet}</style></head><body>${bar}<main class="doc"><h1>${escapeHtml(title)}</h1>${body}</main><script>(${barScript})()</script><script>(${resumeReading})(${JSON.stringify(file).replaceAll("<", "\\u003c")})</script></body></html>`;
 
 /* Transparent PNG/SVG artwork is drawn for a light page, so it always sits on a light bluish panel. */
 const media = (inner) => `<span class="media">${inner}</span>`;
