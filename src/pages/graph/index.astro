@@ -25,7 +25,7 @@ const unmappedTiers: Tier[] = CATEGORIES.map((category) => ({
 
 <BaseLayout
   title="Prerequisite map · SELENE"
-  description="Every prerequisite link in SELENE on one map, with the notebooks not yet on a path listed beneath it."
+  description="View mapped prerequisite connections and topics without mapped connections."
 >
   <section class="page-head">
     <h1>Topic prerequisite map</h1>
@@ -33,7 +33,7 @@ const unmappedTiers: Tier[] = CATEGORIES.map((category) => ({
 
   <section class="map-region" aria-labelledby="map-heading">
     <p class="rule-label" id="map-heading">
-      Notebooks in learning paths
+      Topics with mapped connections
       <span class="data">{mapped.length}</span>
     </p>
     {

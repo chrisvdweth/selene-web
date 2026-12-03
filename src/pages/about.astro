@@ -8,17 +8,15 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
     <h1>About SELENE</h1>
     <p class="lead">
       SELENE provides free, self-paced ML tutorials through notebooks you can read and run.
-      Each topic shows its prerequisites and related topics to help you decide what to study next.
+      Where available, topic pages list prerequisites and related topics to help you decide what to study next.
     </p>
   </section>
 
   <div class="prose-layout">
     <article class="prose">
-      <h2>What is here</h2>
+      <h2>What you can do</h2>
       <p>
-        Use this site to find notebooks and follow learning paths. Every entry links the
-        rendered version you can read now, the source file you can download, and a Colab link that runs it without a
-        local install.
+        Use this site to find notebooks and follow learning paths. Read each notebook online, download it, or open it in Google Colab.
       </p>
 
       <h2>Collaboration</h2>
@@ -28,9 +26,9 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
         a student club focused on AI research and engineering.
       </p>
 
-      <h2>What is unfinished</h2>
+      <h2>Content still being added</h2>
       <p>
-        The summaries and prerequisite links are written by hand and are therefore incomplete. Where a
+        Summaries and prerequisite links are added manually. Some are still missing. Where a
         summary has not been written, the notebook's own opening lines stand in and are labelled as such. Some topics do not have mapped prerequisite links yet.
       </p>
       <p>
@@ -49,15 +47,13 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
       <dl>
         <dt>Light and dark</dt>
         <dd>
-          The control in the header follows your system preference until you override it, and the choice is remembered
-          in this browser only.
+          The site uses your system’s light or dark theme by default. Use the theme button to change it.
         </dd>
         <dt>Motion</dt>
-        <dd>If your system asks for reduced motion, transitions here are switched off rather than shortened.</dd>
+        <dd>Animations are disabled when reduced motion is enabled in your system settings.</dd>
         <dt>Keyboard</dt>
         <dd>
-          Every dependency diagram is a list of links. Tab moves between nodes, Enter opens one, and the same
-          relationships are written out underneath the diagram.
+          Use Tab to move between topics in a diagram and Enter to open the selected topic.
         </dd>
       </dl>
     </article>
@@ -82,7 +78,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
           <dd>{EDGE_COUNT}</dd>
         </div>
       </dl>
-      <p>Counted at build time from topics.csv and prerequisites.csv.</p>
+      <p>These statistics reflect the current website content.</p>
     </aside>
   </div>
 </BaseLayout>

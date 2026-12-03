@@ -44,9 +44,9 @@ const pathContexts = pathsForTopic(topic.id).map((path) => pathContext(topic.id,
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </summary>
             <div class="topic-options-list">
-              {colab && <a href={colab} target="_blank" rel="noopener noreferrer">Run in Colab</a>}
-              {download && <a href={download} download>Download .ipynb</a>}
-              <a href={source} target="_blank" rel="noopener noreferrer">View source</a>
+              {colab && <a href={colab} target="_blank" rel="noopener noreferrer">Open in Google Colab</a>}
+              {download && <a href={download} download>Download notebook (.ipynb)</a>}
+              <a href={source} target="_blank" rel="noopener noreferrer">View source on GitHub</a>
             </div>
           </details>
         </div>
@@ -77,7 +77,7 @@ const pathContexts = pathsForTopic(topic.id).map((path) => pathContext(topic.id,
       </div>}
       {([
           { heading: "Before", label: "Prerequisites", items: required, pathLabel: "Previous in your learning path", direction: "previous", empty: "No prerequisites mapped.", boundary: "First topic in this path" },
-          { heading: "After", label: "Topics this unlocks", items: unlocked, pathLabel: "Next in your learning path", direction: "next", empty: "No follow-on topics mapped.", boundary: "Last topic in this path" },
+          { heading: "After", label: "Topics that build on this", items: unlocked, pathLabel: "Next in your learning path", direction: "next", empty: "No follow-on topics mapped.", boundary: "Last topic in this path" },
         ] as const).map((side) => (
           <div class:list={["teaser-context-group", { "teaser-context-before": side.direction === "previous" }]}>
             <h2>{side.direction === "previous" && <ArrowIcon />}{side.heading}{side.direction === "next" && <ArrowIcon />}</h2>

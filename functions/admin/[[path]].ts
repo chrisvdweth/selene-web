@@ -73,7 +73,7 @@ export const handleSync = async (request: Request, env: AdminEnv, fetcher: typeo
     if (request.method === "POST") {
       const response = await fetcher(`${api}/dispatches`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: target.branch }) });
       if (response.status !== 204 && response.status !== 200) return json(502, { ok: false, configured: true, runsUrl: target.runsUrl, error: explainGitHubError(response.status) });
-      return json(202, { ok: true, configured: true, runsUrl: target.runsUrl, message: "Sync started. It usually takes 5 to 10 minutes, then Cloudflare Pages needs a few more minutes to deploy." });
+      return json(202, { ok: true, configured: true, runsUrl: target.runsUrl, message: "Sync started. Checking and publishing content may take several minutes." });
     }
     const response = await fetcher(`${api}/runs?per_page=1&branch=${encodeURIComponent(target.branch)}`, { headers });
     if (!response.ok) return json(502, { ok: false, configured: true, runsUrl: target.runsUrl, error: explainGitHubError(response.status) });

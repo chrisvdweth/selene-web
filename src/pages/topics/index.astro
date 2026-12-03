@@ -10,15 +10,15 @@ const sortedTopics = [...topics].sort((a, b) => a.title.localeCompare(b.title));
 /* Levels in teaching order, not alphabetical. */
 const LEVELS = ["Beginner", "Intermediate", "Advanced"].filter((level) => topics.some((t) => t.difficulty === level));
 
-/* A notebook is "on a path" if a prerequisite links it to anything, either way. */
+/* A notebook has mapped connections if it has prerequisites or follow-on topics. */
 const mapped = (id: string) => (topics.find((t) => t.id === id)?.prerequisites.length ?? 0) > 0 || unlockedBy(id).length > 0;
 
 /* `all` is the unfiltered option's wording, which doubles as the closed
    dropdown's label — so it has to name the facet, not just say "All". */
 const filters: { name: string; label: string; all: string; options: string[] }[] = [
-  { name: "category", label: "Limit to a category", all: "All categories", options: CATEGORIES },
-  { name: "level", label: "Limit to a level", all: "All levels", options: LEVELS },
-  { name: "path", label: "Limit by path", all: "Mapped and unmapped", options: ["On a path", "Not yet mapped"] },
+  { name: "category", label: "Category", all: "All categories", options: CATEGORIES },
+  { name: "level", label: "Difficulty", all: "All difficulties", options: LEVELS },
+  { name: "path", label: "Prerequisite connections", all: "All notebooks", options: ["With mapped connections", "Without mapped connections"] },
 ];
 ---
 
@@ -30,7 +30,7 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
   <div class="index-bar">
     <label class="field">
       <SearchIcon />
-      <span class="sr-only">Search notebooks by name, subject or level</span>
+      <span class="sr-only">Search notebooks by name, subject or difficulty</span>
       <input
         type="search"
         id="index-filter"
@@ -57,7 +57,7 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
         data-search={`${topic.title} ${topic.subtopic} ${topic.difficulty} ${topic.notebook}`.toLowerCase()}
         data-category={topic.category}
         data-level={topic.difficulty}
-        data-path={mapped(topic.id) ? "On a path" : "Not yet mapped"}
+        data-path={mapped(topic.id) ? "With mapped connections" : "Without mapped connections"}
       >
         <a class="index-row" href={`/topics/${topic.id}`}>
           <span>
@@ -74,8 +74,8 @@ const filters: { name: string; label: string; all: string; options: string[] }[]
   </ul>
 
   <section class="index-empty" id="index-empty" hidden>
-    <h2>No notebook matches that</h2>
-    <p>Try a shorter word, or widen the filters above.</p>
+    <h2>No notebooks found</h2>
+    <p>Try another search term or clear the filters.</p>
     <div class="actions">
       <button class="button-ghost" id="index-reset" type="button">Clear search and filters</button>
     </div>

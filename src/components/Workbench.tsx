@@ -47,25 +47,25 @@ export const SCOPES: {
   {
     id: "local",
     route: "show",
-    label: "Local",
+    label: "Direct connections",
     panel: "Local dependencies",
     caption: (title) => `Local dependencies of ${title}: what it requires, and what it unlocks`,
-    title: "What this topic requires",
+    title: "Prerequisites and follow-on topics",
     lead: "Direct prerequisites appear above the selected topic. Topics that require it appear below.",
   },
   {
     id: "chain",
     route: "mastery",
-    label: "Prerequisite chain",
+    label: "All prerequisites",
     panel: "The whole prerequisite chain",
     caption: (title) => `The whole prerequisite chain leading to ${title}, furthest back first`,
     title: "All prerequisites for this topic",
-    lead: "All direct and indirect prerequisites for the selected topic, shown in the recommended study order.",
+    lead: "All direct and indirect prerequisites for the selected topic, ordered by their prerequisite relationships.",
   },
   {
     id: "unlocks",
     route: "unlocks",
-    label: "Unlock chain",
+    label: "Follow-on topics",
     panel: "The whole unlock chain",
     caption: (title) => `The whole unlock chain leading on from ${title}, nearest first`,
     title: "What to learn next",
@@ -78,7 +78,7 @@ export const SCOPES: {
     panel: "Other notebooks in the same category",
     caption: (title) => `Notebooks in the same category as ${title}, not linked to it by a prerequisite`,
     title: "Other notebooks in the same category",
-    lead: "Notebooks in this category that have no prerequisite relationship with the selected topic. Use these to explore related material outside a learner path.",
+    lead: "Notebooks in this category that have no prerequisite relationship with the selected topic. Use these to explore related material outside a learning path.",
   },
 ];
 
@@ -294,7 +294,7 @@ export default function Workbench({
             aria-describedby="topic-count"
           />
         </label>
-        <div className="seg" role="group" aria-label="Limit to a category">
+        <div className="seg" role="group" aria-label="Category">
           {["All", ...CATEGORIES].map((item) => (
             <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
               {item}
@@ -399,10 +399,10 @@ export default function Workbench({
                   className="data excerpt-tag"
                   tabIndex={0}
                   role="note"
-                  aria-label="Opening lines quoted from the notebook itself. A written summary for this notebook is still outstanding."
-                  data-tip="Opening lines quoted from the notebook itself. A written summary for this notebook is still outstanding."
+                  aria-label="Opening lines quoted from the notebook itself. A separate summary has not been added yet."
+                  data-tip="Opening lines quoted from the notebook itself. A separate summary has not been added yet."
                 >
-                  excerpt
+                  Notebook excerpt
                 </span>
               )}
             </p>
@@ -415,7 +415,7 @@ export default function Workbench({
                 setTopicCompleted(selected.id, !completed.has(selected.id));
                 setCompleted(completedTopics());
               }}>
-                {completed.has(selected.id) ? "Mark as not completed" : "Mark as completed"}
+                {completed.has(selected.id) ? "Mark as incomplete" : "Mark as completed"}
               </button>
             </div>
           </article>
