@@ -88,17 +88,17 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
 
   return (
     <div className={switcher && ready ? "path-switcher" : "path-list"}>
-      {switcher && ready && <aside className="path-sidebar" aria-label="Choose a learner path">
+      {switcher && ready && <aside className="path-sidebar" aria-label="Choose a learning path">
         <label className="path-mobile-selector">
           <span>Choose a learning path</span>
           <span className="select">
-            <SelectControl label="Choose a learning path" value={activePath ?? ""}
+            <SelectControl searchable searchPlaceholder="Search learning paths" label="Choose a learning path" value={activePath ?? ""}
               onChange={(event) => choosePath(event.target.value)} aria-controls={activePath ?? "path-empty"}
-              placeholder="Select a learning path" options={paths.map((path) => ({ value: path.id, label: path.title }))} />
+              placeholder="Select a learning path" options={paths.map((path) => ({ value: path.id, label: path.title, searchText: path.description }))} />
           </span>
         </label>
         <span className="sr-only" role="status">{announcement}</span>
-        <div className="path-sidebar-heading"><h2>Learner paths</h2><span className="data">{paths.length}</span></div>
+        <div className="path-sidebar-heading"><h2>Learning paths</h2><span className="data">{paths.length}</span></div>
         <div className="path-index">
           {paths.map((path) => {
             const state = progress.get(path.id)!;
@@ -113,7 +113,7 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
         </div>
       </aside>}
       {switcher && ready && !activePath && <section className="learning-path path-empty" id="path-empty" aria-labelledby="path-empty-heading">
-        <h2 id="path-empty-heading">Select a learner path to explore</h2>
+        <h2 id="path-empty-heading">Choose a learning path</h2>
         <p>Choose a path to see its stages, lessons, and your progress.</p>
       </section>}
       {paths.map((path) => {
@@ -132,7 +132,7 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
                 {state.completed} / {state.lessons.length} complete
               </p>
               {ready && destination && <a className={resumeId ? "button-primary button-hero" : "button-ghost"} href={pathTopicUrl(destination, path.id)}>
-                {resumeId ? "Resume path" : "Review path"}
+                {resumeId ? (state.completed === 0 ? "Start learning" : "Continue learning") : "Review learning path"}
                 {resumeId && <ArrowIcon />}
               </a>}
             </div>

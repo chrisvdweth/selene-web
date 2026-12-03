@@ -14,5 +14,5 @@ export default function ProgressToggle({ topicId }: { topicId: string }) {
     const next = !complete;
     setComplete(next);
     setTopicCompleted(topicId, next);
-  }}>{complete ? "Mark as not completed" : "Mark as completed"}</button>;
+  }}>{complete ? "Mark as incomplete" : "Mark as completed"}</button>;
 }

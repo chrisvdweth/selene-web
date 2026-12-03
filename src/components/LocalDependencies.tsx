@@ -11,9 +11,9 @@ import { requiredBy, unlockedBy, type Topic } from "../lib/topics";
 
 export function localTiers(subject: Topic, keep: (t: Topic) => boolean = () => true): Tier[] {
   return [
-    { label: "Requires", items: requiredBy(subject.id).filter(keep), kind: "required" },
+    { label: "Prerequisites", items: requiredBy(subject.id).filter(keep), kind: "required" },
     { label: "Selected topic", items: [subject], kind: "subject" },
-    { label: "Unlocks", items: unlockedBy(subject.id).filter(keep), kind: "unlocked" },
+    { label: "Follow-on topics", items: unlockedBy(subject.id).filter(keep), kind: "unlocked" },
   ];
 }
 
@@ -35,7 +35,7 @@ export default function LocalDependencies({
     <DependencyDiagram
       tiers={tiers ?? localTiers(subject)}
       idPrefix={idPrefix}
-      caption={caption ?? `Local dependencies of ${subject.title}: what it requires, and what it unlocks`}
+      caption={caption ?? `Direct connections for ${subject.title}: prerequisites and follow-on topics`}
       grouped
       onSelect={onSelect}
     />

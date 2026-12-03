@@ -58,10 +58,10 @@ export const handleSync = async (request: Request, env: AdminEnv, fetcher: typeo
     return new Response("Method not allowed.", { status: 405, headers: { Allow: "GET, POST", "Cache-Control": "no-store" } });
   }
   if (request.method === "POST" && !isSameOriginRequest(request)) {
-    return json(403, { ok: false, error: "Cross-site request refused. Use the Sync now button on /admin." });
+    return json(403, { ok: false, error: "Cross-site request refused. Use the Update now button on /admin." });
   }
   if (!env.GITHUB_SYNC_TOKEN) {
-    return json(503, { ok: false, configured: false, runsUrl: target.runsUrl, error: "Sync is not configured: add the GITHUB_SYNC_TOKEN secret in Cloudflare Pages (see README, \"Updating content\"). You can still run the workflow from GitHub Actions." });
+    return json(503, { ok: false, configured: false, runsUrl: target.runsUrl, error: "Content updates are not configured: add the GITHUB_SYNC_TOKEN secret in Cloudflare Pages (see README, \"Updating content\"). You can still run the workflow from GitHub Actions." });
   }
   if (!/^[\w.-]+\/[\w.-]+$/.test(target.repository)) {
     return json(503, { ok: false, configured: false, runsUrl: target.runsUrl, error: `GITHUB_REPOSITORY "${target.repository}" is not in owner/name form.` });
@@ -73,7 +73,7 @@ export const handleSync = async (request: Request, env: AdminEnv, fetcher: typeo
     if (request.method === "POST") {
       const response = await fetcher(`${api}/dispatches`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: target.branch }) });
       if (response.status !== 204 && response.status !== 200) return json(502, { ok: false, configured: true, runsUrl: target.runsUrl, error: explainGitHubError(response.status) });
-      return json(202, { ok: true, configured: true, runsUrl: target.runsUrl, message: "Sync started. It usually takes 5 to 10 minutes, then Cloudflare Pages needs a few more minutes to deploy." });
+      return json(202, { ok: true, configured: true, runsUrl: target.runsUrl, message: "Update started. Checking and publishing content may take several minutes." });
     }
     const response = await fetcher(`${api}/runs?per_page=1&branch=${encodeURIComponent(target.branch)}`, { headers });
     if (!response.ok) return json(502, { ok: false, configured: true, runsUrl: target.runsUrl, error: explainGitHubError(response.status) });

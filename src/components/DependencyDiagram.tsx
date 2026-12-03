@@ -533,7 +533,7 @@ export default function DependencyDiagram({
                     onSelect(node.topic);
                   }}
                 >
-                  <title>{`${node.topic.title} — ${meta}. ${isComplete ? "Completed. " : ""}${onSelect ? "Select this topic." : "Open the notebook dossier."}`}</title>
+                  <title>{`${node.topic.title} — ${meta}. ${isComplete ? "Completed. " : ""}${onSelect ? "Select this topic." : "View topic overview."}`}</title>
                   <rect className="node-frame" x={node.x} y={node.y} width={node.w} height={NODE_H} />
                   {isComplete && <path className="node-complete-mark" d={`M${node.x + node.w - 22} ${node.y + 14}l3 3 5-6`} />}
                   <text className="node-title" x={node.x + 12} y={node.y + 24}>
@@ -565,9 +565,9 @@ export default function DependencyDiagram({
               <path className="wire wire-active" d="M0 4h14" />
               <path className="arrow-head arrow-head-active" d="M15 1 21 4 15 7z" />
             </svg>
-            enables
+            is a prerequisite for
           </span>
-          {showLinks && <span>← requires · → unlocks</span>}
+          {showLinks && <span>← Prerequisites · → Follow-on topics</span>}
         </p>
       )}
     </div>

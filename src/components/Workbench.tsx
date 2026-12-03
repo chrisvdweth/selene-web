@@ -47,29 +47,29 @@ export const SCOPES: {
   {
     id: "local",
     route: "show",
-    label: "Local",
-    panel: "Local dependencies",
-    caption: (title) => `Local dependencies of ${title}: what it requires, and what it unlocks`,
-    title: "What this topic requires",
-    lead: "Direct prerequisites above, everything it unlocks below. One step in each direction — enough to decide what to open next.",
+    label: "Direct connections",
+    panel: "Prerequisites and follow-on topics",
+    caption: (title) => `Direct connections for ${title}: prerequisites and follow-on topics`,
+    title: "Prerequisites and follow-on topics",
+    lead: "Direct prerequisites appear above the selected topic. Topics that require it appear below.",
   },
   {
     id: "chain",
     route: "mastery",
-    label: "Prerequisite chain",
-    panel: "The whole prerequisite chain",
-    caption: (title) => `The whole prerequisite chain leading to ${title}, furthest back first`,
-    title: "The whole run-up",
-    lead: "Every notebook that has to come first, ordered by how far back it sits. Work down the tiers to reach the selected topic.",
+    label: "All prerequisites",
+    panel: "All prerequisites",
+    caption: (title) => `All prerequisites for ${title}, ordered by prerequisite relationships`,
+    title: "All prerequisites for this topic",
+    lead: "All direct and indirect prerequisites for the selected topic, ordered by their prerequisite relationships.",
   },
   {
     id: "unlocks",
     route: "unlocks",
-    label: "Unlock chain",
-    panel: "The whole unlock chain",
-    caption: (title) => `The whole unlock chain leading on from ${title}, nearest first`,
-    title: "Where this leads",
-    lead: "Every notebook this topic opens up, ordered by how far on it sits. Work down the tiers to see what finishing this makes possible.",
+    label: "Follow-on topics",
+    panel: "Follow-on topics",
+    caption: (title) => `All follow-on topics for ${title}, nearest first`,
+    title: "What to learn next",
+    lead: "Topics that depend directly or indirectly on the selected topic, starting with its immediate follow-on topics.",
   },
   {
     id: "nearby",
@@ -78,7 +78,7 @@ export const SCOPES: {
     panel: "Other notebooks in the same category",
     caption: (title) => `Notebooks in the same category as ${title}, not linked to it by a prerequisite`,
     title: "Other notebooks in the same category",
-    lead: "Notebooks in this category that have no prerequisite relationship with the selected topic. Use these to explore related material outside a learner path.",
+    lead: "Notebooks in this category that have no prerequisite relationship with the selected topic. Use these to explore related material outside a learning path.",
   },
 ];
 
@@ -135,7 +135,7 @@ function tiersFor(scope: Scope, subject: Topic, keep: (t: Topic) => boolean): Ti
 
   if (scope === "chain") {
     const above = chainTiers(depthsFrom(subject.id, requiredBy), keep, "required", (level) =>
-      level === 1 ? "Requires" : `Requires (${level} steps back)`
+      level === 1 ? "Prerequisites" : `Prerequisites (${level} steps back)`
     );
     /* Furthest back first, so the read stays top to bottom. */
     return [...above.reverse(), subjectTier];
@@ -143,7 +143,7 @@ function tiersFor(scope: Scope, subject: Topic, keep: (t: Topic) => boolean): Ti
 
   if (scope === "unlocks") {
     const below = chainTiers(depthsFrom(subject.id, unlockedBy), keep, "unlocked", (level) =>
-      level === 1 ? "Unlocks" : `Unlocks (${level} steps on)`
+      level === 1 ? "Follow-on topics" : `Follow-on topics (${level} steps ahead)`
     );
     return [subjectTier, ...below];
   }
@@ -239,6 +239,10 @@ export default function Workbench({
   );
 
   const shown = useMemo(() => topics.filter(matches), [matches]);
+  // Mobile search lives inside its picker; desktop keeps its independent index search.
+  const mobileTopics = useMemo(() => topics
+    .filter((topic) => category === "All" || topic.category === category)
+    .sort((a, b) => a.category.localeCompare(b.category)), [category]);
 
   const grouped = useMemo(() => {
     const groups = new Map<string, Topic[]>();
@@ -259,8 +263,8 @@ export default function Workbench({
   const followingCount = selected ? unlockedBy(selected.id).length : 0;
   const onPath = prerequisiteCount + followingCount > 0;
   const connectionPreview = [
-    prerequisiteCount ? `${prerequisiteCount} prerequisite${prerequisiteCount === 1 ? "" : "s"}` : "",
-    followingCount ? `${followingCount} follow-on topic${followingCount === 1 ? "" : "s"}` : "",
+    prerequisiteCount ? "Prerequisites" : "",
+    followingCount ? "Follow-on topics" : "",
   ].filter(Boolean).join(" · ") || "Browse related topics";
   const curated = selected ? curatedIds.has(selected.id) : false;
   const activeScope = SCOPES.find((s) => s.id === scope) ?? SCOPES[0];
@@ -279,18 +283,18 @@ export default function Workbench({
     )}
     <section className="topic-browser" aria-label="Topic browser">
       <div className="topic-browser-bar">
-        <label className="field">
+        <label className="field topic-desktop-search">
           <SearchIcon />
           <span className="sr-only">Filter notebooks by name or subject</span>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={`Filter ${topics.length} notebooks`}
+            placeholder="Filter notebooks"
             aria-describedby="topic-count"
           />
         </label>
-        <div className="seg" role="group" aria-label="Limit to a category">
+        <div className="seg" role="group" aria-label="Category">
           {["All", ...CATEGORIES].map((item) => (
             <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
               {item}
@@ -307,13 +311,12 @@ export default function Workbench({
               {shown.length} / {topics.length}
             </span>
           </p>
-          {shown.length > 0 && <label className="topic-mobile-selector">
+          <label className="topic-mobile-selector">
             <span className="topic-mobile-selector-label">
               <span>Choose a topic</span>
-              <span className="data" aria-hidden="true">{shown.length} available</span>
             </span>
             <span className="select">
-              <SelectControl label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
+              <SelectControl searchable searchPlaceholder="Search topics" label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
                 placeholder="Select a topic"
                 onChange={(event) => {
                   const topic = byId[event.target.value];
@@ -322,12 +325,12 @@ export default function Workbench({
                   setTopicAnnouncement(`${topic.title} selected. Topic details updated below.`);
                 }}
                 options={[
-                  ...(selected && !shown.some((topic) => topic.id === selected.id)
-                    ? [{ value: selected.id, label: selected.title, group: "Current selection (outside filters)" }] : []),
-                  ...grouped.flatMap(([group, items]) => items.map((topic) => ({ value: topic.id, label: topic.title, group }))),
+                  ...(selected && !mobileTopics.some((topic) => topic.id === selected.id)
+                    ? [{ value: selected.id, label: selected.title, group: "Current selection (outside filters)", searchText: `${selected.subtopic} ${selected.intro}` }] : []),
+                  ...mobileTopics.map((topic) => ({ value: topic.id, label: topic.title, group: topic.category, searchText: `${topic.subtopic} ${topic.intro}` })),
                 ]} />
             </span>
-          </label>}
+          </label>
           <span className="sr-only" role="status">{topicAnnouncement}</span>
           {shown.length ? (
             <div className="index-scroll">
@@ -354,12 +357,12 @@ export default function Workbench({
               ))}
             </div>
           ) : (
-            <div className="empty">
+            <div className="empty topic-index-empty">
               <h3>Nothing matches “{query.trim()}”</h3>
               <p>
                 {category === "All"
                   ? "Try a shorter word — the filter reads titles, subjects and notebook openings."
-                  : `No ${category} notebook matches. Clear the category to search all ${topics.length}.`}
+                  : `No ${category} notebook matches. Clear the category to search all notebooks.`}
               </p>
               <ul>
                 {topics.slice(0, 3).map((topic) => (
@@ -396,10 +399,10 @@ export default function Workbench({
                   className="data excerpt-tag"
                   tabIndex={0}
                   role="note"
-                  aria-label="Opening lines quoted from the notebook itself. A written summary for this notebook is still outstanding."
-                  data-tip="Opening lines quoted from the notebook itself. A written summary for this notebook is still outstanding."
+                  aria-label="Opening lines quoted from the notebook itself. A separate summary has not been added yet."
+                  data-tip="Opening lines quoted from the notebook itself. A separate summary has not been added yet."
                 >
-                  excerpt
+                  Notebook excerpt
                 </span>
               )}
             </p>
@@ -412,7 +415,7 @@ export default function Workbench({
                 setTopicCompleted(selected.id, !completed.has(selected.id));
                 setCompleted(completedTopics());
               }}>
-                {completed.has(selected.id) ? "Mark as not completed" : "Mark as completed"}
+                {completed.has(selected.id) ? "Mark as incomplete" : "Mark as completed"}
               </button>
             </div>
           </article>
@@ -428,7 +431,7 @@ export default function Workbench({
               <span className="connection-panel-title">Connections</span>
               {onPath && (
                 <span className="rule-links">
-                  <a className="link-control" href={`/graph?focus=${selected.id}`}>
+                  <a className="link-control map-link" href={`/graph?focus=${selected.id}`}>
                     <ArrowIcon />
                     Show on the map
                   </a>

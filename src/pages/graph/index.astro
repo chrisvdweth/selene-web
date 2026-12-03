@@ -25,15 +25,15 @@ const unmappedTiers: Tier[] = CATEGORIES.map((category) => ({
 
 <BaseLayout
   title="Prerequisite map · SELENE"
-  description="Every prerequisite link in SELENE on one map, with the notebooks not yet on a path listed beneath it."
+  description="View mapped prerequisite connections and topics without mapped connections."
 >
   <section class="page-head">
-    <h1>All prerequisite links</h1>
+    <h1>Topic prerequisite map</h1>
   </section>
 
   <section class="map-region" aria-labelledby="map-heading">
     <p class="rule-label" id="map-heading">
-      Notebooks in learning paths
+      Topics with mapped connections
       <span class="data">{mapped.length}</span>
     </p>
     {
@@ -41,8 +41,8 @@ const unmappedTiers: Tier[] = CATEGORIES.map((category) => ({
         <MapGraph topics={mapped} client:visible />
       ) : (
         <div class="diagram-note">
-          <h3>No path is mapped yet</h3>
-          <p>Prerequisite links are written by hand. Once the first one lands, the map starts here.</p>
+          <h3>No prerequisite links added yet</h3>
+          <p>Prerequisite links are added manually. The map will appear when links have been added.</p>
         </div>
       )
     }
@@ -50,7 +50,7 @@ const unmappedTiers: Tier[] = CATEGORIES.map((category) => ({
 
   <section class="map-region" aria-labelledby="unmapped-heading">
     <p class="rule-label" id="unmapped-heading">
-      Not yet on the map
+      Topics without mapped connections
       <span class="data">{unmapped.length}</span>
     </p>
 

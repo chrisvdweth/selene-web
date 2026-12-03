@@ -254,11 +254,10 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
       {focus && path && (
         <p className="map-focus" role="status">
           <span>
-            Showing the path through <b>{nameOf.get(focus)}</b>
-            <span className="data"> · {path.size} notebooks</span>
+            Showing connections for <b>{nameOf.get(focus)}</b>
           </span>
           <button type="button" className="button-primary" onClick={clearFocus}>
-            Clear filtered path
+            Show full map
           </button>
         </p>
       )}
@@ -331,7 +330,7 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
                 onFocus={() => setHot(node.topic.id)}
                 onBlur={() => setHot(null)}
               >
-                <title>{`${node.topic.title} — ${node.topic.difficulty} · ${node.topic.category}. Open the notebook dossier.`}</title>
+                <title>{`${node.topic.title} — ${node.topic.difficulty} · ${node.topic.category}. View topic overview.`}</title>
                 <rect className="node-frame" x={node.x} y={node.y} width={NODE_W} height={NODE_H} />
                 <text className="node-title" x={node.x + 12} y={node.y + 24}>
                   {clip(node.topic.title, titleBudget)}
@@ -360,9 +359,9 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
             <path className="wire wire-active" d="M0 4h14" />
             <path className="arrow-head arrow-head-active" d="M15 1 21 4 15 7z" />
           </svg>
-          enables
+          is a prerequisite for
         </span>
-        <span>← requires</span>
+        <span>← Prerequisites</span>
       </p>
     </div>
   );

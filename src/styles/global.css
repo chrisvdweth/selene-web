@@ -1299,7 +1299,7 @@ p {
 
 /* Legible as a control at rest: an icon in the accent, ink text, and a faint
    underline. Hover only strengthens what is already there. */
-.rule-label .rule-links .link-control {
+.link-control.map-link {
   gap: var(--s1);
   min-height: 0;
   font-weight: 500;
@@ -1308,12 +1308,12 @@ p {
   box-shadow: inset 0 -1px 0 var(--rule-strong);
 }
 
-.rule-label .rule-links .link-control svg {
+.link-control.map-link svg {
   flex: 0 0 auto;
   color: var(--blue-ink);
 }
 
-.rule-label .rule-links .link-control:hover {
+.link-control.map-link:hover {
   color: var(--blue-ink);
   box-shadow: inset 0 -1px 0 var(--blue-ink);
 }
@@ -2054,7 +2054,7 @@ p {
 .custom-select-caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .custom-select-trigger svg { flex: none; }
 .custom-select-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
-.custom-select-popup { position: fixed; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; padding: .375rem; border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: 400 var(--t-body)/1.5 var(--f-ui); }
+.custom-select-popup { position: fixed; z-index: 1000; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain; padding: .375rem; border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: 400 var(--t-body)/1.5 var(--f-ui); }
 .custom-select-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 44px; padding: .5rem .75rem; border-radius: var(--r-control); overflow-wrap: anywhere; cursor: pointer; }
 .custom-select-option svg { flex: none; }
 .custom-select-option.is-active { background: var(--inset); }
@@ -2063,4 +2063,15 @@ p {
 .custom-select-group { padding: .75rem .75rem .25rem; color: var(--muted); font: 500 var(--t-meta)/1.5 var(--f-ui); text-transform: uppercase; letter-spacing: .06em; }
 @media(max-width:760px) {
   .path-mobile-selector .custom-select-trigger, .topic-mobile-selector .custom-select-trigger, .connection-view .custom-select-trigger { min-height: 48px; font-size: var(--t-body); }
+}
+
+.custom-select-options { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.custom-select-editable { position: relative; width: 100%; min-width: 0; }
+.select .custom-select-editable input { padding-right: 2.5rem; cursor: text; text-overflow: ellipsis; }
+.custom-select-editable input::placeholder { color: var(--muted); opacity: 1; }
+.custom-select-chevron { position: absolute; right: var(--s3); top: 50%; margin-top: -8px; pointer-events: none; }
+.custom-select-editable input[aria-expanded="true"] + .custom-select-chevron { transform: rotate(180deg); }
+.custom-select-empty { padding: var(--s3); color: var(--muted); }
+@media(max-width:760px) {
+  .topic-browser .topic-desktop-search, .topic-browser-index .topic-index-empty { display: none; }
 }
