@@ -239,6 +239,10 @@ export default function Workbench({
   );
 
   const shown = useMemo(() => topics.filter(matches), [matches]);
+  // Mobile search lives inside its picker; desktop keeps its independent index search.
+  const mobileTopics = useMemo(() => topics
+    .filter((topic) => category === "All" || topic.category === category)
+    .sort((a, b) => a.category.localeCompare(b.category)), [category]);
 
   const grouped = useMemo(() => {
     const groups = new Map<string, Topic[]>();
@@ -279,7 +283,7 @@ export default function Workbench({
     )}
     <section className="topic-browser" aria-label="Topic browser">
       <div className="topic-browser-bar">
-        <label className="field">
+        <label className="field topic-desktop-search">
           <SearchIcon />
           <span className="sr-only">Filter notebooks by name or subject</span>
           <input
@@ -307,13 +311,13 @@ export default function Workbench({
               {shown.length} / {topics.length}
             </span>
           </p>
-          {shown.length > 0 && <label className="topic-mobile-selector">
+          <label className="topic-mobile-selector">
             <span className="topic-mobile-selector-label">
               <span>Choose a topic</span>
-              <span className="data" aria-hidden="true">{shown.length} available</span>
+              <span className="data" aria-hidden="true">{mobileTopics.length} available</span>
             </span>
             <span className="select">
-              <SelectControl label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
+              <SelectControl searchable searchPlaceholder="Search topics" label="Choose a topic" value={selected?.id ?? ""} aria-describedby="topic-count"
                 placeholder="Select a topic"
                 onChange={(event) => {
                   const topic = byId[event.target.value];
@@ -322,12 +326,12 @@ export default function Workbench({
                   setTopicAnnouncement(`${topic.title} selected. Topic details updated below.`);
                 }}
                 options={[
-                  ...(selected && !shown.some((topic) => topic.id === selected.id)
-                    ? [{ value: selected.id, label: selected.title, group: "Current selection (outside filters)" }] : []),
-                  ...grouped.flatMap(([group, items]) => items.map((topic) => ({ value: topic.id, label: topic.title, group }))),
+                  ...(selected && !mobileTopics.some((topic) => topic.id === selected.id)
+                    ? [{ value: selected.id, label: selected.title, group: "Current selection (outside filters)", searchText: `${selected.subtopic} ${selected.intro}` }] : []),
+                  ...mobileTopics.map((topic) => ({ value: topic.id, label: topic.title, group: topic.category, searchText: `${topic.subtopic} ${topic.intro}` })),
                 ]} />
             </span>
-          </label>}
+          </label>
           <span className="sr-only" role="status">{topicAnnouncement}</span>
           {shown.length ? (
             <div className="index-scroll">
@@ -354,7 +358,7 @@ export default function Workbench({
               ))}
             </div>
           ) : (
-            <div className="empty">
+            <div className="empty topic-index-empty">
               <h3>Nothing matches “{query.trim()}”</h3>
               <p>
                 {category === "All"

@@ -92,9 +92,9 @@ export default function LearningPaths({ switcher = false }: LearningPathsProps) 
         <label className="path-mobile-selector">
           <span>Choose a learning path</span>
           <span className="select">
-            <SelectControl label="Choose a learning path" value={activePath ?? ""}
+            <SelectControl searchable searchPlaceholder="Search learning paths" label="Choose a learning path" value={activePath ?? ""}
               onChange={(event) => choosePath(event.target.value)} aria-controls={activePath ?? "path-empty"}
-              placeholder="Select a learning path" options={paths.map((path) => ({ value: path.id, label: path.title }))} />
+              placeholder="Select a learning path" options={paths.map((path) => ({ value: path.id, label: path.title, searchText: path.description }))} />
           </span>
         </label>
         <span className="sr-only" role="status">{announcement}</span>
