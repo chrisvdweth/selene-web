@@ -18,7 +18,7 @@ const mapped = (id: string) => (topics.find((t) => t.id === id)?.prerequisites.l
 const filters: { name: string; label: string; all: string; options: string[] }[] = [
   { name: "category", label: "Category", all: "All categories", options: CATEGORIES },
   { name: "level", label: "Difficulty", all: "All difficulties", options: LEVELS },
-  { name: "path", label: "Prerequisite connections", all: "All notebooks", options: ["With mapped connections", "Without mapped connections"] },
+  { name: "path", label: "Prerequisite connections", all: "Any connection status", options: ["With mapped connections", "Without mapped connections"] },
 ];
 ---
 

@@ -25,7 +25,7 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
   <section class="editor" aria-labelledby="sync-heading">
     <div>
       <h2 id="sync-heading">Update website content</h2>
-      <p class="field-hint">What this deployment was built from. A sync pulls the latest notebooks and the Google Sheet, runs every check, and redeploys the site if anything changed.</p>
+      <p class="field-hint">What this deployment was built from. An update pulls the latest notebooks and the Google Sheet, runs every check, and redeploys the site if anything changed.</p>
       <div class="readout">
         <div><b><a href={`https://github.com/${provenance.repository}/tree/${provenance.commit}/notebooks`}>{provenance.commit.slice(0, 7)}</a></b><span>notebook commit ({provenance.entries.length} notebooks)</span></div>
         <div><b>{sheetFetched}</b><span>sheet version first fetched</span></div>
@@ -41,21 +41,21 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
         </details>
       )}
       <div class="actions">
-        <button class="button-primary" id="sync-now" type="button">Sync now</button>
-        <a class="button-ghost" href={runsUrl} target="_blank" rel="noopener">Sync history on GitHub</a>
+        <button class="button-primary" id="sync-now" type="button">Update now</button>
+        <a class="button-ghost" href={runsUrl} target="_blank" rel="noopener">Update history on GitHub</a>
         <p class="editor-status" id="sync-status" role="status"></p>
       </div>
       <p class="field-hint" id="sync-latest"></p>
     </div>
 
     <aside class="editor-notes" aria-labelledby="sync-notes-heading">
-      <p class="rule-label" id="sync-notes-heading">After you press Sync now</p>
+      <p class="rule-label" id="sync-notes-heading">After you press Update now</p>
       <ol>
         <li>GitHub fetches and checks the content. This may take several minutes.</li>
         <li>If every check passes and something changed, it publishes to <code>master</code> and Cloudflare Pages redeploys (a few more minutes).</li>
         <li>If a check fails, nothing is published. A pull request is opened and the run shows as failed on GitHub.</li>
       </ol>
-      <p class="field-hint">The figures on the left update once the new deployment is live. The topic map still reads <code>prerequisites.csv</code>; the sheet snapshot is recorded for review until the map switches to it.</p>
+      <p class="field-hint">The figures on the left update once the new deployment is live. Prerequisite connections currently come from <code>prerequisites.csv</code>. The Google Sheet snapshot is saved for review.</p>
     </aside>
   </section>
 
@@ -98,8 +98,8 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
     <aside class="editor-notes" aria-labelledby="workflow-heading">
       <p class="rule-label" id="workflow-heading">How to update prerequisite links</p>
       <ol>
-        <li>Add or remove lines above. Only the textarea changes; the published map is untouched.</li>
-        <li>Download the file. It replaces <code>src/data/prerequisites.csv</code> in the repository.</li>
+        <li>Add or remove lines above. Editing this field does not update the live website.</li>
+        <li>Download the edited file, then use it to replace <code>src/data/prerequisites.csv</code> in the repository.</li>
         <li>Commit it. Topics and every dependency view read from that file on the next build.</li>
       </ol>
       <p class="field-hint">
@@ -123,10 +123,10 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
       const syncStatus = document.querySelector("#sync-status");
       const syncLatest = document.querySelector("#sync-latest");
       const describeRun = (run) => {
-        if (!run) return "No sync has run yet.";
+        if (!run) return "No update has run yet.";
         const when = new Date(run.createdAt).toLocaleString();
         const result = run.status === "completed" ? run.conclusion : run.status.replace("_", " ");
-        return `Latest sync: ${result} (started ${when}).`;
+        return `Latest update: ${result} (started ${when}).`;
       };
       const refreshLatest = async () => {
         try {
@@ -135,21 +135,21 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
           syncLatest.textContent = body.ok ? describeRun(body.latestRun) : body.error;
           return body;
         } catch {
-          syncLatest.textContent = "Update status is unavailable in this preview. Check the update history on GitHub.";
+          syncLatest.textContent = "Update status is unavailable. Check the update history on GitHub.";
           return null;
         }
       };
       refreshLatest();
       syncButton?.addEventListener("click", async () => {
         syncButton.disabled = true;
-        syncStatus.textContent = "Starting sync...";
+        syncStatus.textContent = "Starting update…";
         try {
           const response = await fetch("/admin/sync", { method: "POST", credentials: "same-origin", headers: { "X-Selene-Admin": "sync", Accept: "application/json" } });
           const body = await response.json();
           syncStatus.textContent = body.ok ? body.message : body.error;
           if (body.ok) setTimeout(refreshLatest, 8000);
         } catch {
-          syncStatus.textContent = "Could not start the sync. Use the Sync history link to run it from GitHub.";
+          syncStatus.textContent = "Could not start the update. Use the Update history link to run it from GitHub.";
         } finally {
           setTimeout(() => { syncButton.disabled = false; }, 15000);
         }

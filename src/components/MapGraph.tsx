@@ -254,10 +254,10 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
       {focus && path && (
         <p className="map-focus" role="status">
           <span>
-            Showing the path through <b>{nameOf.get(focus)}</b>
+            Showing connections for <b>{nameOf.get(focus)}</b>
           </span>
           <button type="button" className="button-primary" onClick={clearFocus}>
-            Clear filtered path
+            Show full map
           </button>
         </p>
       )}
@@ -359,9 +359,9 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
             <path className="wire wire-active" d="M0 4h14" />
             <path className="arrow-head arrow-head-active" d="M15 1 21 4 15 7z" />
           </svg>
-          enables
+          is a prerequisite for
         </span>
-        <span>← requires</span>
+        <span>← Prerequisites</span>
       </p>
     </div>
   );

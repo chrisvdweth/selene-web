@@ -48,8 +48,8 @@ export const SCOPES: {
     id: "local",
     route: "show",
     label: "Direct connections",
-    panel: "Local dependencies",
-    caption: (title) => `Local dependencies of ${title}: what it requires, and what it unlocks`,
+    panel: "Prerequisites and follow-on topics",
+    caption: (title) => `Direct connections for ${title}: prerequisites and follow-on topics`,
     title: "Prerequisites and follow-on topics",
     lead: "Direct prerequisites appear above the selected topic. Topics that require it appear below.",
   },
@@ -57,8 +57,8 @@ export const SCOPES: {
     id: "chain",
     route: "mastery",
     label: "All prerequisites",
-    panel: "The whole prerequisite chain",
-    caption: (title) => `The whole prerequisite chain leading to ${title}, furthest back first`,
+    panel: "All prerequisites",
+    caption: (title) => `All prerequisites for ${title}, ordered by prerequisite relationships`,
     title: "All prerequisites for this topic",
     lead: "All direct and indirect prerequisites for the selected topic, ordered by their prerequisite relationships.",
   },
@@ -66,8 +66,8 @@ export const SCOPES: {
     id: "unlocks",
     route: "unlocks",
     label: "Follow-on topics",
-    panel: "The whole unlock chain",
-    caption: (title) => `The whole unlock chain leading on from ${title}, nearest first`,
+    panel: "Follow-on topics",
+    caption: (title) => `All follow-on topics for ${title}, nearest first`,
     title: "What to learn next",
     lead: "Topics that depend directly or indirectly on the selected topic, starting with its immediate follow-on topics.",
   },
@@ -135,7 +135,7 @@ function tiersFor(scope: Scope, subject: Topic, keep: (t: Topic) => boolean): Ti
 
   if (scope === "chain") {
     const above = chainTiers(depthsFrom(subject.id, requiredBy), keep, "required", (level) =>
-      level === 1 ? "Requires" : `Requires (${level} steps back)`
+      level === 1 ? "Prerequisites" : `Prerequisites (${level} steps back)`
     );
     /* Furthest back first, so the read stays top to bottom. */
     return [...above.reverse(), subjectTier];
@@ -143,7 +143,7 @@ function tiersFor(scope: Scope, subject: Topic, keep: (t: Topic) => boolean): Ti
 
   if (scope === "unlocks") {
     const below = chainTiers(depthsFrom(subject.id, unlockedBy), keep, "unlocked", (level) =>
-      level === 1 ? "Unlocks" : `Unlocks (${level} steps on)`
+      level === 1 ? "Follow-on topics" : `Follow-on topics (${level} steps ahead)`
     );
     return [subjectTier, ...below];
   }

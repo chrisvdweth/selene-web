@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
+import contentSource from "../data/content-sync.json";
+
+const issueUrl = `https://github.com/${contentSource.repository}/issues/new`;
 ---
 
 <BaseLayout title="About · SELENE" description="What SELENE is, how the map is maintained, and how to send feedback.">
@@ -16,7 +19,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
     <article class="prose">
       <h2>What you can do</h2>
       <p>
-        Use this site to find notebooks and follow learning paths. Read each notebook online, download it, or open it in Google Colab.
+        Use this site to find notebooks and follow learning paths. Read notebooks online. Download and Google Colab options are available where supported.
       </p>
 
       <h2>Collaboration</h2>
@@ -28,8 +31,8 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
 
       <h2>Content still being added</h2>
       <p>
-        Summaries and prerequisite links are added manually. Some are still missing. Where a
-        summary has not been written, the notebook's own opening lines stand in and are labelled as such. Some topics do not have mapped prerequisite links yet.
+        Some topic-browser previews use an excerpt from the notebook introduction.
+        Prerequisite links are added manually, and some topics do not have mapped connections yet.
       </p>
       <p>
         Topic connection views show the prerequisites and follow-on topics for the selected notebook.
@@ -40,6 +43,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
         Found a broken path, a mislabelled category, or a topic that should exist? Raise it on the project issue tracker.
       </p>
       <div class="actions">
+        <a class="button-ghost" href={issueUrl} target="_blank" rel="noopener noreferrer" aria-label="Report an issue on GitHub (opens in a new tab)">Report an issue</a>
         <a class="button-ghost" href="/topics">Browse every notebook</a>
       </div>
 
@@ -70,7 +74,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
           <dd>{CATEGORIES.length}</dd>
         </div>
         <div>
-          <dt>Summaries written by hand</dt>
+          <dt>Topics with custom preview summaries</dt>
           <dd>{curatedIds.size}</dd>
         </div>
         <div>

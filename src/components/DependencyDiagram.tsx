@@ -565,9 +565,9 @@ export default function DependencyDiagram({
               <path className="wire wire-active" d="M0 4h14" />
               <path className="arrow-head arrow-head-active" d="M15 1 21 4 15 7z" />
             </svg>
-            enables
+            is a prerequisite for
           </span>
-          {showLinks && <span>← requires · → unlocks</span>}
+          {showLinks && <span>← Prerequisites · → Follow-on topics</span>}
         </p>
       )}
     </div>
