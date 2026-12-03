@@ -97,15 +97,14 @@ const sheetFetched = new Date(sheet.fetchedAt).toISOString().replace("T", " ").s
     </div>
 
     <aside class="editor-notes" aria-labelledby="workflow-heading">
-      <p class="rule-label" id="workflow-heading">The round trip</p>
+      <p class="rule-label" id="workflow-heading">How to update prerequisite links</p>
       <ol>
         <li>Add or remove lines above. Only the textarea changes; the published map is untouched.</li>
         <li>Download the file. It replaces <code>src/data/prerequisites.csv</code> in the repository.</li>
         <li>Commit it. Topics and every dependency view read from that file on the next build.</li>
       </ol>
       <p class="field-hint">
-        A link only appears in the diagrams once the topic's <code>prerequisites</code> column in
-        <code>topics.csv</code> agrees with it, which is why most of the corpus still shows no path.
+        Some notebooks do not yet have mapped prerequisite links.
       </p>
     </aside>
   </div>

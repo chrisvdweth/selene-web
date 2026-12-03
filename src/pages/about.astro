@@ -5,10 +5,10 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
 
 <BaseLayout title="About · SELENE" description="What SELENE is, how the map is maintained, and how to send feedback.">
   <section class="page-head">
-    <h1>A calmer way to learn complex systems</h1>
+    <h1>About SELENE</h1>
     <p class="lead">
-      SELENE is an open, self-paced way to learn AI from notebooks that actually run. It makes prerequisites visible
-      without pretending learning is linear.
+      SELENE provides free, self-paced ML tutorials through notebooks you can read and run.
+      Each topic shows its prerequisites and related topics to help you decide what to study next.
     </p>
   </section>
 
@@ -16,7 +16,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
     <article class="prose">
       <h2>What is here</h2>
       <p>
-        The notebooks are the material; this site is an index and a set of paths through them. Every entry links the
+        Use this site to find notebooks and follow learning paths. Every entry links the
         rendered version you can read now, the source file you can download, and a Colab link that runs it without a
         local install.
       </p>
@@ -31,12 +31,10 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
       <h2>What is unfinished</h2>
       <p>
         The summaries and prerequisite links are written by hand and are therefore incomplete. Where a
-        summary has not been written, the notebook's own opening lines stand in and are labelled as such. Where no path
-        has been mapped, the topic says so rather than inventing a connection.
+        summary has not been written, the notebook's own opening lines stand in and are labelled as such. Some topics do not have mapped prerequisite links yet.
       </p>
       <p>
-        That is the reason the dependency views are small. A local view of what a topic needs is useful; a diagram of
-        every notebook at once is a picture of the corpus, not of your next step.
+        Topic connection views show the prerequisites and follow-on topics for the selected notebook.
       </p>
 
       <h2 id="feedback">Feedback</h2>
@@ -65,7 +63,7 @@ import { CATEGORIES, EDGE_COUNT, curatedIds, topics } from "../lib/topics";
     </article>
 
     <aside class="prose-aside" aria-labelledby="figures">
-      <h2 class="rule-label" id="figures">The corpus in figures</h2>
+      <h2 class="rule-label" id="figures">Library statistics</h2>
       <dl>
         <div>
           <dt>Notebooks indexed</dt>

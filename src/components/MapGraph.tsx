@@ -330,7 +330,7 @@ export default function MapGraph({ topics, levelLabel = (l) => (l === 0 ? "Start
                 onFocus={() => setHot(node.topic.id)}
                 onBlur={() => setHot(null)}
               >
-                <title>{`${node.topic.title} — ${node.topic.difficulty} · ${node.topic.category}. Open the notebook dossier.`}</title>
+                <title>{`${node.topic.title} — ${node.topic.difficulty} · ${node.topic.category}. View topic overview.`}</title>
                 <rect className="node-frame" x={node.x} y={node.y} width={NODE_W} height={NODE_H} />
                 <text className="node-title" x={node.x + 12} y={node.y + 24}>
                   {clip(node.topic.title, titleBudget)}

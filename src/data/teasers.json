@@ -21,8 +21,8 @@
  },
  "ai_agents_building_ai_agent_from_scratch": {
   "motif": "chain",
-  "hook": "See what an AI agent really is by building one without a framework.",
-  "summary": "Frameworks hide how agents work, which makes loops, wrong tool calls and forgotten context hard to debug. Build the agentic loop, memory and tools yourself around a plain LLM call.",
+  "hook": "Build an AI agent with a language model, memory, and tools, without an agent framework.",
+  "summary": "Implement the agent's control loop, memory, and tool calls directly so you can inspect and debug its behaviour.",
   "learn": [
    "The core components of an AI agent",
    "Short-term and long-term memory for an agent",
@@ -106,7 +106,7 @@
   "learn": [
    "Scaled dot-product attention step by step",
    "Self attention versus cross attention",
-   "Why several heads beat one"
+   "How multiple attention heads process different relationships"
   ]
  },
  "backpropagation_basic_examples": {
@@ -126,7 +126,7 @@
   "learn": [
    "Single input and single output",
    "Multiple inputs and outputs",
-   "A general recipe for gradients"
+   "Calculating gradients for multiple inputs and outputs"
   ]
  },
  "backpropagation_through_time_basics": {
@@ -171,7 +171,7 @@
  },
  "bert_finetuning_ner": {
   "motif": "tokens",
-  "hook": "Teach BERT to label every word as a person, place or organisation.",
+  "hook": "Fine-tune BERT to identify people, places, and organisations in text.",
   "summary": "Fine-tune bert-base-cased on the CoNLL-2003 benchmark for named entity recognition, where every token gets its own label. Walk through data, sub-word alignment, training and predictions.",
   "learn": [
    "How sequence labelling differs from classification",
@@ -181,7 +181,7 @@
  },
  "bert_training_from_scratch": {
   "motif": "stack",
-  "hook": "Open the black box by pre-training a small BERT model yourself.",
+  "hook": "Build and pre-train a small BERT model from scratch.",
   "summary": "Turn a raw corpus into sentence pairs and masked inputs, build the token, segment and position IDs, then implement and train BERT on both pre-training objectives.",
   "learn": [
    "Prepare data for next sentence prediction",
@@ -354,7 +354,7 @@
   "hook": "Learn how to use momentum in model training.",
   "summary": "Explore how using information from past updates can reduce oscillation and influence training speed. Compare standard momentum, moving-average momentum, and Nesterov momentum, which calculates an update using a look-ahead position.",
   "learn": [
-   "Why plain gradient descent struggles",
+   "Limitations of standard gradient descent",
    "Polyak and EWMA momentum",
    "Nesterov's look-ahead"
   ]

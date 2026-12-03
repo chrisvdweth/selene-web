@@ -51,7 +51,7 @@ export const SCOPES: {
     panel: "Local dependencies",
     caption: (title) => `Local dependencies of ${title}: what it requires, and what it unlocks`,
     title: "What this topic requires",
-    lead: "Direct prerequisites above, everything it unlocks below. One step in each direction — enough to decide what to open next.",
+    lead: "Direct prerequisites appear above the selected topic. Topics that require it appear below.",
   },
   {
     id: "chain",
@@ -59,8 +59,8 @@ export const SCOPES: {
     label: "Prerequisite chain",
     panel: "The whole prerequisite chain",
     caption: (title) => `The whole prerequisite chain leading to ${title}, furthest back first`,
-    title: "The whole run-up",
-    lead: "Every notebook that has to come first, ordered by how far back it sits. Work down the tiers to reach the selected topic.",
+    title: "All prerequisites for this topic",
+    lead: "All direct and indirect prerequisites for the selected topic, shown in the recommended study order.",
   },
   {
     id: "unlocks",
@@ -68,8 +68,8 @@ export const SCOPES: {
     label: "Unlock chain",
     panel: "The whole unlock chain",
     caption: (title) => `The whole unlock chain leading on from ${title}, nearest first`,
-    title: "Where this leads",
-    lead: "Every notebook this topic opens up, ordered by how far on it sits. Work down the tiers to see what finishing this makes possible.",
+    title: "What to learn next",
+    lead: "Topics that depend directly or indirectly on the selected topic, starting with its immediate follow-on topics.",
   },
   {
     id: "nearby",
