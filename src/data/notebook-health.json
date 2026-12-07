@@ -1,6 +1,6 @@
 {
   "repository": "chrisvdweth/selene",
-  "commit": "474653716b1df5af8237274ea5944a4de7a1cc17",
+  "commit": "6f2f861a52c233bfee61a6a978244be4c4a9bcd7",
   "files": [
     {
       "notebook": "adagrad_optimizer.ipynb",
@@ -651,6 +651,14 @@
       "reused": true
     },
     {
+      "notebook": "sentence_bert_training_from_scratch.ipynb",
+      "status": "passed",
+      "errors": [],
+      "warnings": [],
+      "sha256": "c2df7c3ce820559c13233d8b770874304f6da1ab30fe991b513b84f20562ffec",
+      "reused": false
+    },
+    {
       "notebook": "stemming_lemmatization_basics.ipynb",
       "status": "passed",
       "errors": [],
@@ -772,7 +780,7 @@
     }
   ],
   "summary": {
-    "passed": 96,
+    "passed": 97,
     "warning": 0,
     "failed": 0,
     "reused": 96

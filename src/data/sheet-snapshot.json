@@ -3,7 +3,7 @@
   "source": {
     "host": "script.googleusercontent.com"
   },
-  "fetchedAt": "2026-12-01T04:27:33.574Z",
+  "fetchedAt": "2026-12-07T13:38:05.424Z",
   "contentHash": "sha256:763f9d5f2b63a7d08abedb005c3181f220515d0c4e8211aa4ec9be8e76ffa8e6",
   "counts": {
     "notebooks": 96,
@@ -23,7 +23,8 @@
     "Notebook \"gradient_descent_basics\": possible typo, NAME word \"desecent\" vs ID word \"descent\" (NAME is \"Gradient Desecent (Basics)\").",
     "Notebook \"gradient_descent_momentum\": possible typo, NAME word \"desecent\" vs ID word \"descent\" (NAME is \"Gradient Desecent with Momentum\").",
     "Notebook \"ai_agents_building_plan_react_agent_from_scratch\": possible typo, NAME word \"bulding\" vs ID word \"building\" (NAME is \"Bulding a Plan-then-ReAct AI Agent from Scratch\").",
-    "Topic \"attenion_mechanism\": possible typo, NAME word \"attention\" vs ID word \"attenion\" (NAME is \"Attention\")."
+    "Topic \"attenion_mechanism\": possible typo, NAME word \"attention\" vs ID word \"attenion\" (NAME is \"Attention\").",
+    "Notebook \"sentence_bert_training_from_scratch\" is in the GitHub notebooks snapshot but not in the sheet."
   ],
   "notebooks": [
     {

@@ -810,6 +810,16 @@
     "prerequisites": []
   },
   {
+    "id": "sentence-bert-training-from-scratch",
+    "title": "Sentence Bert Training From Scratch",
+    "category": "Foundations",
+    "subtopic": "Machine learning",
+    "difficulty": "Advanced",
+    "intro": "Training Sentence-BERT from Scratch Text embeddings power semantic search, recommendation, clustering, duplicate detection, and retrieval-augmented generation, all of which rely on mapping text to vectors so that…",
+    "notebook": "sentence_bert_training_from_scratch.ipynb",
+    "prerequisites": []
+  },
+  {
     "id": "stemming-lemmatization-basics",
     "title": "Stemming Lemmatization Basics",
     "category": "Language AI",

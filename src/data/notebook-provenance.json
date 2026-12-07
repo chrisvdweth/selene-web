@@ -1,7 +1,7 @@
 {
   "repository": "chrisvdweth/selene",
   "branch": "master",
-  "commit": "474653716b1df5af8237274ea5944a4de7a1cc17",
+  "commit": "6f2f861a52c233bfee61a6a978244be4c4a9bcd7",
   "entries": [
     {
       "notebook": "adagrad_optimizer.ipynb",
@@ -407,6 +407,11 @@
       "notebook": "sentence_bert_basics.ipynb",
       "standalone": "sentence_bert_basics_standalone.ipynb",
       "sha256": "b2e0c448995993238c015c9ee02bdd9ae702f9291faba1cc828acf43a2730d3d"
+    },
+    {
+      "notebook": "sentence_bert_training_from_scratch.ipynb",
+      "standalone": "sentence_bert_training_from_scratch_standalone.ipynb",
+      "sha256": "c2df7c3ce820559c13233d8b770874304f6da1ab30fe991b513b84f20562ffec"
     },
     {
       "notebook": "stemming_lemmatization_basics.ipynb",
