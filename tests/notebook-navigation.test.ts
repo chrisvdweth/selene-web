@@ -19,7 +19,9 @@ describe("direct notebook navigation", () => {
   it("keeps notebook pages free of the site navigation toolbar", () => {
     for (const topic of topics) {
       const html = readFileSync(`public${notebookUrl(topic.notebook)}`, "utf8");
-      expect(html).not.toContain("notebook-toolbar");
+      // Jupyter's bundled CSS mentions its own notebook-toolbar classes;
+      // only an actual site toolbar element would change the notebook shell.
+      expect(html).not.toMatch(/<[^>]+class=["'][^"']*\bnotebook-toolbar\b/);
     }
     expect(readFileSync("scripts/render-notebooks.mjs", "utf8")).not.toContain("notebook-toolbar");
   });
