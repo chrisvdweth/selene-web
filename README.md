@@ -1,6 +1,6 @@
 # SELENE Web
 
-SELENE is a static-first learning atlas for open AI education. It indexes the upstream [SELENE notebooks](https://github.com/chrisvdweth/selene/tree/master/notebooks), renders safe reading pages, visualizes curated prerequisite paths, and directs learners to runnable standalone downloads and Colab notebooks.
+SELENE is a static-first learning atlas for open AI education. It indexes the upstream [SELENE notebooks](https://github.com/chrisvdweth/selene/tree/master/notebooks), publishes their reference reading pages, visualizes curated prerequisite paths, and directs learners to runnable standalone downloads and Colab notebooks.
 
 ## Local development
 
@@ -12,7 +12,7 @@ npm run dev
 
 ## Notebook synchronization
 
-The only source is `https://github.com/chrisvdweth/selene/tree/master/notebooks`.
+Notebook files come from `chrisvdweth/selene` on `master`; reading pages come from the same repository's published `gh-pages` exports. These branches are updated independently and their revisions are recorded separately.
 
 ```bash
 npm run notebooks:fetch                 # resolve master to a pinned SHA and download originals
@@ -25,7 +25,7 @@ npm run sheet:fetch -- --check          # validate the live sheet without writin
 npm run content:sync                    # notebooks:sync, then sheet:fetch (what the automation runs)
 ```
 
-`src/data/notebook-provenance.json` records the resolved commit, checksums, and original-to-standalone mapping. Commit `src/data/notebook-health.json` together with each synchronized snapshot so clean CI builds can reuse its checked results. `.cache/notebooks/` is disposable; generated HTML is committed and reviewed. A failed fetch preserves the previous snapshot.
+`src/data/notebook-provenance.json` records both resolved commits, checksums, and the original-to-standalone mapping. Reference media is copied from the pinned notebook commit into the release. Reference exports use MathJax and RequireJS from cdnjs, so their scripts and fonts require a connection to that service. Published exports contain upstream HTML and JavaScript and must be reviewed as trusted content. Commit `src/data/notebook-health.json` together with each synchronized snapshot so clean CI builds can reuse its checked results. `.cache/notebooks/` is disposable; generated HTML is committed and reviewed. A failed fetch preserves the previous snapshot.
 
 Downloads and Colab use upstream `notebooks/standalone`. Colab URLs follow:
 
