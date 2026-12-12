@@ -480,6 +480,16 @@
     "prerequisites": []
   },
   {
+    "id": "llm-post-training-overview",
+    "title": "Llm Post Training Overview",
+    "category": "Language AI",
+    "subtopic": "Language systems",
+    "difficulty": "Beginner",
+    "intro": "LLM Post-Training — An Overview Pretrained LLMs encode a remarkable amount of language and knowledge in their weights, but that alone does not make them useful for a given task. A model trained only to predict the next…",
+    "notebook": "llm_post_training_overview.ipynb",
+    "prerequisites": []
+  },
+  {
     "id": "llm-resource-efficiency-overview",
     "title": "Llm Resource Efficiency Overview",
     "category": "Language AI",
@@ -807,6 +817,16 @@
     "difficulty": "Beginner",
     "intro": "Sentence-BERT (SBERT) — Basics Much of modern language technology rests on a simple question: how can a machine tell that two pieces of text mean similar things? Semantic search, question answering, recommendation…",
     "notebook": "sentence_bert_basics.ipynb",
+    "prerequisites": []
+  },
+  {
+    "id": "sentence-bert-training-from-scratch",
+    "title": "Sentence Bert Training From Scratch",
+    "category": "Foundations",
+    "subtopic": "Machine learning",
+    "difficulty": "Advanced",
+    "intro": "Training Sentence-BERT from Scratch Text embeddings power semantic search, recommendation, clustering, duplicate detection, and retrieval-augmented generation, all of which rely on mapping text to vectors so that…",
+    "notebook": "sentence_bert_training_from_scratch.ipynb",
     "prerequisites": []
   },
   {

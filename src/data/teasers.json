@@ -479,6 +479,16 @@
    "Working with responses"
   ]
  },
+ "llm_post_training_overview": {
+  "motif": "stack",
+  "hook": "Explore how language models are adapted after pretraining.",
+  "summary": "Compare post-training objectives and techniques for instruction following, preferences, reasoning, and specialization.",
+  "learn": [
+   "Why pretrained models need post-training",
+   "How supervised fine-tuning and preference learning work",
+   "How verifiable rewards and efficient adaptation fit into training"
+  ]
+ },
  "llm_resource_efficiency_overview": {
   "motif": "stack",
   "hook": "Learn how to compare ways to reduce language model resource use.",
@@ -807,6 +817,16 @@
    "Sparse versus dense text embeddings",
    "Why plain BERT gives poor sentence embeddings",
    "How Sentence-BERT's design and training fix that"
+  ]
+ },
+ "sentence_bert_training_from_scratch": {
+  "motif": "vectors",
+  "hook": "Train a Sentence-BERT model for semantic similarity.",
+  "summary": "Build a sentence embedding model from a pretrained BERT encoder, compare training losses, and evaluate it on semantic similarity.",
+  "learn": [
+   "Build sentence embeddings with a pretrained encoder",
+   "Train with classification, triplet, ranking, and regression losses",
+   "Evaluate sentence similarity with Spearman correlation"
   ]
  },
  "stemming_lemmatization_basics": {

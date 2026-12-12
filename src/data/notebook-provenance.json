@@ -1,7 +1,410 @@
 {
   "repository": "chrisvdweth/selene",
   "branch": "master",
-  "commit": "474653716b1df5af8237274ea5944a4de7a1cc17",
+  "commit": "ae0d7d1a5b0e69d887948252923f8ac49656f846",
+  "htmlCommit": "43a9a2f420171d4bd7a054f5c0310d882b10ee58",
+  "htmlEntries": [
+    {
+      "html": ".ipynb_checkpoints/convolutional_neural_networks_basics-checkpoint.html",
+      "sha256": "a4e7620e50a4dbc173ff27191fdca1d77cc02a6017b9ab5b81a081350e4f0e72"
+    },
+    {
+      "html": "adagrad_optimizer.html",
+      "sha256": "50a911d31d64475c4c0dfb47616f5a540bcd1379270ee5251fab19e8b9b4d69c"
+    },
+    {
+      "html": "adam_optimizer.html",
+      "sha256": "60106e99114a87544503627d712e583663101f500ccd2801d3eed98d31a230f8"
+    },
+    {
+      "html": "ai_agents_building_ai_agent_from_scratch.html",
+      "sha256": "791da7f9d66ac6327fd50c1c8aa83eb2ff66491515cbffde1a9c7c2cc4ec40dc"
+    },
+    {
+      "html": "ai_agents_building_plan_react_agent_from_scratch.html",
+      "sha256": "31ccfd4b277f2c7cb245499f7564273638dd68f580944af0c19d59744f3e88e6"
+    },
+    {
+      "html": "ai_agents_overview.html",
+      "sha256": "cd50b03b2aa7627cb908c01f5b66b7629829b2ea9ef13ef5ef464047033f5c6e"
+    },
+    {
+      "html": "ann_from_scratch_numpy_only.html",
+      "sha256": "dfd64526eddc641bb0972e07cc2ee3608e0d329888940335e48291a3b41e3a0a"
+    },
+    {
+      "html": "apriori_algorithm_arm.html",
+      "sha256": "b4fbf9123f3e822d86022b3eda8fac98f42e7613bb0999dd605a955cbfe565cc"
+    },
+    {
+      "html": "artificial_neural_networks_basics.html",
+      "sha256": "910e055f0940db270394c44403b0d49db724a7454cf317a019fd408e6acbb21d"
+    },
+    {
+      "html": "association_rule_mining_overview.html",
+      "sha256": "dbadde27475a491747860e8ccd15817ffda729fceac3abc32489c88bee5a6dca"
+    },
+    {
+      "html": "attention_kv_caching.html",
+      "sha256": "387fb07eb7c5be3f1fbe4d968d2c2d6ff745303e127056cd0583100fcceecde6"
+    },
+    {
+      "html": "attention_mha_basics.html",
+      "sha256": "487369d1755e4eda878c021ef6d82d907d556f522b268e5331bf30a47efbdd4b"
+    },
+    {
+      "html": "backpropagation_basic_examples.html",
+      "sha256": "5a91477d247fb41e431738b2c0a105664b1e51f788288c76e208af4204816223"
+    },
+    {
+      "html": "backpropagation_generalization.html",
+      "sha256": "116364b0c1afaee2bf59326810800ba35072bfb823cbff833bec99535e666752"
+    },
+    {
+      "html": "backpropagation_through_time_basics.html",
+      "sha256": "c124a440f3443325a611b85f04902e991d38c0eb17f2e6e785bae259495e370e"
+    },
+    {
+      "html": "batch_processing_sequence_tasks.html",
+      "sha256": "ec2b4764a803c3204c5d42f3379766742e66d63dfb93921239109cc20d4ac9e8"
+    },
+    {
+      "html": "bert_basics.html",
+      "sha256": "ff9aa70d4ea2bbd2dbd9d5c2327d40a967044c9dac56d6625856762bd8d3f10c"
+    },
+    {
+      "html": "bert_finetuning_classification.html",
+      "sha256": "e9eb1b19cbf9f34a248e77807221d36198f17d909d5b9fb2e8790f1c18005a26"
+    },
+    {
+      "html": "bert_finetuning_ner.html",
+      "sha256": "b4db00701b9aba272b874a027544353c24f5e687e3ee66163595994eb9326d26"
+    },
+    {
+      "html": "bert_training_from_scratch.html",
+      "sha256": "2b0fc37c403818da4413ccc3353f7cc7001e6041e5c43226e117d6f31e94e6e6"
+    },
+    {
+      "html": "bias_variance_ml_basics.html",
+      "sha256": "0c0bad04a1289848f29be668a7bd362e30e907414ee561ae13258810c631522f"
+    },
+    {
+      "html": "bias_variance_ml_decomposition.html",
+      "sha256": "e66cadfdcf192b1eb92774c1ee9dc66203e75dfd557c7ee05fd49f9d6fc3d2cd"
+    },
+    {
+      "html": "boosting_machine_learning_overview.html",
+      "sha256": "8aba8bae341842d61231364eb73573a09a0b766f4303b3be98483c7f980144f9"
+    },
+    {
+      "html": "byte_pair_encoding_tokenization.html",
+      "sha256": "fbd28a1b7ab3303d030caaaefbb50c550a54a8a2171379e2f8df9245f7ccb67b"
+    },
+    {
+      "html": "clustering_agnes_basics.html",
+      "sha256": "1acdfbe54d4149ebf7932238ce53664ec4dd5238aa471c3ec4926311901332b5"
+    },
+    {
+      "html": "clustering_dbscan_basics.html",
+      "sha256": "c17dccd6c3f3559fbd4710711c31f64708f01dfe6a8be510076b74f8e24f2c83"
+    },
+    {
+      "html": "clustering_kmeans_basics.html",
+      "sha256": "8a2029c319d4d50b35ee750e66cac200d20ee6c5ea03cd4036e43f956d3699d6"
+    },
+    {
+      "html": "convolutional_neural_networks_basics.html",
+      "sha256": "66fcba50c03499aa8894c62a46c29f1567caf55882b2cb9e177a62d599308218"
+    },
+    {
+      "html": "convolutional_neural_networks_tutorial_cifar10.html",
+      "sha256": "292078d11cb10312e9bbd812aefb348b43d8f8708f7c41dd51e1b508ed0c3d2f"
+    },
+    {
+      "html": "curse_of_dimensionality.html",
+      "sha256": "dca37bab1ae0dbd5674b2f171352fb57976ce6f9db31f1baf26a960f234bbce4"
+    },
+    {
+      "html": "data_normalization_overview.html",
+      "sha256": "71c53b4b7b6aa6aca5f213124c08a3a91497103437d1be95da2c4f1f625b3825"
+    },
+    {
+      "html": "decision_trees_basics.html",
+      "sha256": "136c355cf020e34adb17c9b5c59e8f30a05f53682be2389885a6b81e421afc24"
+    },
+    {
+      "html": "decision_trees_cart.html",
+      "sha256": "e3efa68a649aaffad840131332f53ae899c6f1f90d618fca25ac3f869c23f004"
+    },
+    {
+      "html": "decision_trees_from_scratch.html",
+      "sha256": "c3f412ac65c1123778808d847c0d1b773a237090b62f5a2f15d50820eca7cb14"
+    },
+    {
+      "html": "dimensionality_reduction_techniques_overview.html",
+      "sha256": "1cfc28a0c680614c47a83f4530673e2f13d12c64e4d880533d71ea4b57eb4bb7"
+    },
+    {
+      "html": "gradient_descent_basics.html",
+      "sha256": "ae0ee92a3a1724ed305d0e39c0bc20959aaf26fc309140ced6f9b9b62247dbb8"
+    },
+    {
+      "html": "gradient_descent_momentum.html",
+      "sha256": "6fd3073445d2e02805e17a5ecdd1bd5f0652ee50f74232d84e726a2a1377aaf9"
+    },
+    {
+      "html": "handwritten_digit_recognition_ann.html",
+      "sha256": "51b8b31f693745ebb5331e296657756fe2a3bddc820d9253f61c16fa67b09ba8"
+    },
+    {
+      "html": "knowledge_distillation_logit_distillation.html",
+      "sha256": "906cab3ccdcbf2f0df4c236659e063ad3c4fc2de8704cc1e1d5ebe611e2e7514"
+    },
+    {
+      "html": "language_models_basics.html",
+      "sha256": "438f3d192dba27fe4fad7a1bc098314ca313b89f478b7c9cf4ab0dffd0e349f7"
+    },
+    {
+      "html": "linear_discriminant_analysis_basics.html",
+      "sha256": "5022a705fd30e82e9b679155454ab3f14caca25625e074e026e760e5eb05859c"
+    },
+    {
+      "html": "linear_regression_assumptions_caveats.html",
+      "sha256": "cd50a6db23bbae43e3462d8b91db736ca04e7196870400111a4efb4f99232568"
+    },
+    {
+      "html": "linear_regression_basics.html",
+      "sha256": "87e9357f5d9938faf353614c41ee4d3c47c362cf2ffdbd90066b9ccc31c5bb9f"
+    },
+    {
+      "html": "linear_regression_math.html",
+      "sha256": "6dca50b993ea932272709d73d445f9e18a03235ee4bdbb01ee3dcbc1603ca70f"
+    },
+    {
+      "html": "llm_building_gptstyle_llm_from_scratch.html",
+      "sha256": "6e9bc72b9bbc0e8af3070581cb93e482729e0a6da0edeba287250f655db7a5c9"
+    },
+    {
+      "html": "llm_local_inference_pretrained_models.html",
+      "sha256": "e77d21e19d941ef451ae509898057cf53daa4aac0d0864d77b2370184545dc98"
+    },
+    {
+      "html": "llm_model_fine_tuning_overview.html",
+      "sha256": "45f9a9a6482964fd8fdbfa430f5dfbb950a3bb4535dd78ebb242c91f87b9a265"
+    },
+    {
+      "html": "llm_model_finetuning_lora_hf_kidsqa.html",
+      "sha256": "9bc35fb97f44cc63caaf6bd19713a2924fcdd7213408048dec203f2b75216df7"
+    },
+    {
+      "html": "llm_openai_api_basics.html",
+      "sha256": "83c3430ebeff69169ea47439f9ba539a17179961c24574733c6a797f343fb6c8"
+    },
+    {
+      "html": "llm_post_training_overview.html",
+      "sha256": "185adb231f8cbedfae8cea504e375a33bca5d93b448b8d7e0252f225c941678b"
+    },
+    {
+      "html": "llm_resource_efficiency_overview.html",
+      "sha256": "6a0ede45718fa8881cc6cdaa50f955c5b0be48aba9dc3b0f857c80bdce043ae4"
+    },
+    {
+      "html": "llm_training_data_preparation_basics.html",
+      "sha256": "99c4aa995526c12d8851bf4ffc9e03efc4a7f6d1113cabf189f3c496be360521"
+    },
+    {
+      "html": "llm_training_data_preparation_batching.html",
+      "sha256": "59ea0e2f60d0bd6e7b933b2f3cde4672fd25605b341da2f0d4830aec99757659"
+    },
+    {
+      "html": "logistic_regression_basics.html",
+      "sha256": "5cc1f1ed890e280e37170a2da53a72edd49d9cc0c4638608c1ac1300ec455d12"
+    },
+    {
+      "html": "logistic_regression_math.html",
+      "sha256": "75cdc16e10cbd8f05fcafcc828314d969ac22d66990d3ba1af52024eff1aa4ea"
+    },
+    {
+      "html": "machine_translation_transformers.html",
+      "sha256": "08883732567d95c680a40667b4652900ba36d62dd0defe4e8ba16170d94fb3d5"
+    },
+    {
+      "html": "masking_sequence_models.html",
+      "sha256": "b65c6153484d01a26d1d326615c75c17ab7b1be7f819a50637156e510dcf5fda"
+    },
+    {
+      "html": "mixture_of_experts_basics.html",
+      "sha256": "62f4f21cd7b1d0c3f2fd57e26f88c4a1fde1625e86018cec8bd17c605e6fd6bf"
+    },
+    {
+      "html": "mlp_language_model.html",
+      "sha256": "b26a20ed7e6f0c23b8a462bb659c517f75c8b838ff99ec6f9e7090b16bc82b87"
+    },
+    {
+      "html": "multinomial_naive_bayes_basics.html",
+      "sha256": "3b9e7c5b5982fe813d67d741cb52bd2260a1d4b25a4bd47e3fd00e48bf77263c"
+    },
+    {
+      "html": "neural_network_quantization_overview.html",
+      "sha256": "4bfc0cfdc7e03ad1bbe8b1ee38c5a8b904b7b53f06f1eb5ac25b6453485f1dd2"
+    },
+    {
+      "html": "neural_network_quantization_ptq.html",
+      "sha256": "d56d29e00da5115e2bcffa047052f013c1f06702bd94b2d4903567d3b4262059"
+    },
+    {
+      "html": "ngram_language_models.html",
+      "sha256": "48ec34b91c0769b5ffa1fa90d5aef8fbb512e246d098b3207af880b60e6b2426"
+    },
+    {
+      "html": "nn_activation_functions_basics.html",
+      "sha256": "2211365eb795200e4e1aae0345051ccc1d7cc903bbdc400c7707ad4134e3286f"
+    },
+    {
+      "html": "nn_dropout.html",
+      "sha256": "81e78c8127bc20c87280645f0f9c9cc459df7cacf5f9fc87bfc939e7a9661261"
+    },
+    {
+      "html": "nn_layer_normalization.html",
+      "sha256": "5523a8df13054b273bcf71c736dfd5a0f731d880a45927482fb429090a391966"
+    },
+    {
+      "html": "nn_linear_layer.html",
+      "sha256": "3f57972ba33ce69e2a8dfb5e5c74946c9e4801260c01a4c53c74098fe3dfdbcc"
+    },
+    {
+      "html": "nn_residual_connections.html",
+      "sha256": "97fc17f71278c311454207ef3868f3369791b91490cd41ea2cb437f7420ee32e"
+    },
+    {
+      "html": "nn_residual_connections_basics.html",
+      "sha256": "09b6d85d014b022ab891fef91359ef3f684b55c4938d1c4692a0d197804dcd59"
+    },
+    {
+      "html": "nn_softmax.html",
+      "sha256": "8d324eca0a95aa3056f80a9c444af6e6f1775b355d7bece4bceff57aa65f59a0"
+    },
+    {
+      "html": "numpy_basic_tutorial.html",
+      "sha256": "82c8925bb670a92d8ee124c30e3dc9288e130a8bbd8c0ad943a6636f590f3630"
+    },
+    {
+      "html": "part_of_speech_tagging_basics.html",
+      "sha256": "5a24f7599770b508bb05f02325586a3b6cc6da09634c8ed49149e7a92ab52f09"
+    },
+    {
+      "html": "porter_stemmer.html",
+      "sha256": "edda55f92068254dd2af6332cabf5fcbe15ca810986ad471970763aed7af5a05"
+    },
+    {
+      "html": "positional_encodings_original_transformer.html",
+      "sha256": "95e0553540b976fbb8539884f808e7f2ef48e3297c71a3781f618c5591c2b51a"
+    },
+    {
+      "html": "positional_encodings_overview.html",
+      "sha256": "8ce295629bc67b84b90f430225ae2747efe26178bc69cf476ca7b0713c5f5c99"
+    },
+    {
+      "html": "positional_encodings_rope_basics.html",
+      "sha256": "f3055f447b98b0d395dc6544b931681c8c5576e3beffd25cd17daf4b834881d9"
+    },
+    {
+      "html": "principal_component_analysis_basics.html",
+      "sha256": "86171f6d34d8d5f512326f6c2bb0007a737bea08c2d6217091463734ff1f3d27"
+    },
+    {
+      "html": "random_forests_basics.html",
+      "sha256": "7fd3d652f680beeba675d41bdca264c96fba281cc66ae2b188bc19ac12f1c66b"
+    },
+    {
+      "html": "recurrent_neural_networks_basics.html",
+      "sha256": "beba10a8784a1777ef3f44ed6efa9a9bb02409ee17909e02b24c04564930b68c"
+    },
+    {
+      "html": "recurrent_neural_networks_language_model.html",
+      "sha256": "7f164d50936d5b713834305dfea221be5954a55e6a15a351c679f6ef227ab885"
+    },
+    {
+      "html": "retrieval_augmented_generation_rag_basic_example.html",
+      "sha256": "83da826d0506f19403ffe5d8f928fc728ac5e8d1fa8aac876881ab149ccbe542"
+    },
+    {
+      "html": "retrieval_augmented_generation_rag_basics.html",
+      "sha256": "29359a796a9fa5ad949a2deda861252591d39659e5fdc17297f38549ff6525b3"
+    },
+    {
+      "html": "rmsprop_optimizer.html",
+      "sha256": "1dbd797ce582a306c14c929919c259bd025b1b0ace873bd58f4585869c40a17b"
+    },
+    {
+      "html": "sentence_bert_basics.html",
+      "sha256": "4b18c65ba623fc522a18788c8a2adf47aa2f8d13f81bf7baab0c46d0747849ff"
+    },
+    {
+      "html": "sentence_bert_training_from_scratch.html",
+      "sha256": "9252b5a32449f71e61d3ea325ca91e1e7500cb082b05c6c9e7ea9ed2aed2a45c"
+    },
+    {
+      "html": "stemming_lemmatization_basics.html",
+      "sha256": "38b2d66a8369fc0fde0686e2048664335f9bf02ae86a4bb8279697aab5b2a4c9"
+    },
+    {
+      "html": "text_classification_rnn.html",
+      "sha256": "cf58d04536e17e5ea1d9af8a505a438c72c307ad079088720d807ef418812ed4"
+    },
+    {
+      "html": "text_normalization_basics.html",
+      "sha256": "b432fb06d37192cc846edd6bcc3739f05337aed0bd457f2b527267d75a65e0cc"
+    },
+    {
+      "html": "text_token_indexing.html",
+      "sha256": "04dd105d544d6b3f8d31eac3973c57b8be124bb97179f29ed49bc4c302c8a334"
+    },
+    {
+      "html": "text_tokenization_basics.html",
+      "sha256": "bb4488f19bf9bf9cdb49d98cecf2e2de26f46431d79b9706f13f91599c0a8c91"
+    },
+    {
+      "html": "time_series_analysis_overview.html",
+      "sha256": "be4d83995faf4620667fc07bfa3caa7fbd209e6caf241325508d5f528da152ee"
+    },
+    {
+      "html": "transformers_basic_architecture.html",
+      "sha256": "12968d239f4a9c880eca23d788f0d5738622547b4b9b7882639b94232e8c4cd3"
+    },
+    {
+      "html": "tsa_autoregressive_models_basics.html",
+      "sha256": "86059b37bfdfebd44a676b8280208a0a71fc544fa1c8a395553d65df1b2b829f"
+    },
+    {
+      "html": "tsa_moving_average_models_basics.html",
+      "sha256": "9896f06a22bdfc699da82779f375f34b77596c1bcb8b13e8ddf9e5e2d88287f0"
+    },
+    {
+      "html": "vector_space_model_basics.html",
+      "sha256": "5b0918667497c308b5fbedf50900da58c00b0db4f8f08908db17897c033606e3"
+    },
+    {
+      "html": "word2vec_basics.html",
+      "sha256": "57f2cbc5a50e2c1d95b84309c85c1da2c77afd6043c1a26ed5083969c5a976c9"
+    },
+    {
+      "html": "word2vec_training_from_scratch.html",
+      "sha256": "5c4dc89a76eb40508a5c17b17cb71a2faef35418a3772935402a3fc28eb9451c"
+    },
+    {
+      "html": "word_text_embeddings_overview.html",
+      "sha256": "4a81acd5cc7e8cf02fe8cc26dd7b9d11c18081b25da290bc4f9343719180ff0e"
+    },
+    {
+      "html": "word_tokenizer_implementation.html",
+      "sha256": "7dd06a91bcbe94e32da2533d6207dd5755a13011eec5ccd3ef5c7539031a0fca"
+    },
+    {
+      "html": "wordpiece_tokenization.html",
+      "sha256": "a5168d466b76b0fe5ac425f63345f87265999947e94172c24ebea1929e87bf54"
+    }
+  ],
   "entries": [
     {
       "notebook": "adagrad_optimizer.ipynb",
@@ -244,6 +647,11 @@
       "sha256": "5098fae942d38d8c30594a4aa367ddf249768f78e128a41080dc77158a169678"
     },
     {
+      "notebook": "llm_post_training_overview.ipynb",
+      "standalone": "llm_post_training_overview_standalone.ipynb",
+      "sha256": "7aeb50d404480ecc8d880cfc6a32dfc288764ebeccc0383a34e9100e0dcd7299"
+    },
+    {
       "notebook": "llm_resource_efficiency_overview.ipynb",
       "standalone": "llm_resource_efficiency_overview_standalone.ipynb",
       "sha256": "aca3df36aec9a03929c1f48a369e3e81e0705b16571bf2e056cfe7468c72d94c"
@@ -407,6 +815,11 @@
       "notebook": "sentence_bert_basics.ipynb",
       "standalone": "sentence_bert_basics_standalone.ipynb",
       "sha256": "b2e0c448995993238c015c9ee02bdd9ae702f9291faba1cc828acf43a2730d3d"
+    },
+    {
+      "notebook": "sentence_bert_training_from_scratch.ipynb",
+      "standalone": "sentence_bert_training_from_scratch_standalone.ipynb",
+      "sha256": "c2df7c3ce820559c13233d8b770874304f6da1ab30fe991b513b84f20562ffec"
     },
     {
       "notebook": "stemming_lemmatization_basics.ipynb",
