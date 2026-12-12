@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SearchIcon } from "../components/Icon";
+---
+<BaseLayout title="Search notebooks · SELENE" description="Find concepts across SELENE notebooks.">
+  <section class="search-page" aria-labelledby="search-title">
+    <div class="page-head">
+      <h1 id="search-title">Search notebooks</h1>
+      <p class="lead">Find a concept and go straight to the notebook that teaches it.</p>
+    </div>
+    <form class="search-form" action="/search" role="search">
+      <label class="field search-field">
+        <SearchIcon />
+        <span class="sr-only">Search notebook titles and content</span>
+        <input name="q" type="search" placeholder="Try neural networks or gradient descent" autocomplete="off" />
+      </label>
+      <button class="button-primary" type="submit">Search</button>
+    </form>
+    <p class="search-status" id="search-status" role="status">Search titles and explanatory text across all notebooks.</p>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+    <noscript><p>Search requires JavaScript. You can still <a href="/topics">browse all notebooks</a>.</p></noscript>
+  </section>
+  <script>
+    import { searchNotebooks, type SearchEntry } from "../lib/search";
+    const form = document.querySelector<HTMLFormElement>(".search-form")!;
+    const input = form.querySelector<HTMLInputElement>("input")!;
+    const status = document.querySelector<HTMLElement>("#search-status")!;
+    const results = document.querySelector<HTMLUListElement>("#search-results")!;
+    let index: Promise<SearchEntry[]> | undefined;
+    let sequence = 0;
+    const run = async () => {
+      const query = input.value.trim();
+      const current = ++sequence;
+      results.replaceChildren();
+      if (!query) { status.textContent = "Search titles and explanatory text across all notebooks."; return; }
+      status.textContent = "Searching notebooks…";
+      try {
+        index ??= fetch("/search-index.json").then((response) => {
+          if (!response.ok) throw new Error("Search index unavailable");
+          return response.json() as Promise<SearchEntry[]>;
+        }).catch((error) => { index = undefined; throw error; });
+        const matches = searchNotebooks(await index, query);
+        if (current !== sequence) return;
+        status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? "notebook" : "notebooks"} found` : "No notebooks found. Try different words.";
+        for (const { entry, excerpt } of matches) {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = entry.url;
+          const title = document.createElement("strong"); title.textContent = entry.title;
+          const meta = document.createElement("span"); meta.className = "search-result-meta"; meta.textContent = [entry.category, entry.subtopic, entry.difficulty].filter(Boolean).join(" · ");
+          const summary = document.createElement("span"); summary.className = "search-result-excerpt"; summary.textContent = excerpt;
+          link.append(title, meta, summary); item.append(link); results.append(item);
+        }
+      } catch {
+        if (current === sequence) status.textContent = "Search is unavailable. Check your connection and try again.";
+      }
+    };
+    const syncUrl = () => {
+      const url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set("q", input.value.trim()); else url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+    };
+    input.value = new URL(location.href).searchParams.get("q") ?? "";
+    form.addEventListener("submit", (event) => { event.preventDefault(); syncUrl(); void run(); });
+    input.addEventListener("input", () => { syncUrl(); void run(); });
+    window.addEventListener("popstate", () => { input.value = new URL(location.href).searchParams.get("q") ?? ""; void run(); });
+    void run();
+  </script>
+</BaseLayout>

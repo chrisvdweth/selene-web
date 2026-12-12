@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { SITE } from "../config/site";
-import { MenuIcon, ThemeIcon } from "../components/Icon";
+import { MenuIcon, SearchIcon, ThemeIcon } from "../components/Icon";
 
 const { title = SITE.name, description = SITE.description } = Astro.props;
 const path = Astro.url.pathname;
@@ -64,6 +64,8 @@ const routes = [
             ))
           }
         </nav>
+
+        <a class="icon-button header-search" href="/search" aria-label="Search notebooks" title="Search notebooks"><SearchIcon /></a>
 
         <button class="icon-button" id="theme" type="button" aria-pressed="false" aria-label="Use dark theme">
           <ThemeIcon />
