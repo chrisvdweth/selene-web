@@ -180,7 +180,7 @@ const controlsStyle = `<style>
 .resume button{min-height:2rem;padding:0 .75rem;color:#151925;background:#f1f3f9;border:1px solid #dce1ea;border-radius:999px;cursor:pointer}.resume.is-hidden{opacity:0;transform:translate(-50%,.5rem)}@media(prefers-reduced-motion:reduce){.resume{transition:none}}
 html[data-theme=dark],html[data-theme=dark] body{background:#101010!important}
 html[data-theme=dark] main,html[data-theme=dark] .selene-controls{filter:invert(1) hue-rotate(180deg)}
-html[data-theme=dark] main img,html[data-theme=dark] main video,html[data-theme=dark] main canvas,html[data-theme=dark] main svg{background-color:#fff;filter:invert(1) hue-rotate(180deg)}
+html[data-theme=dark] main img,html[data-theme=dark] main video,html[data-theme=dark] main canvas,html[data-theme=dark] main svg{box-sizing:border-box;max-width:100%;padding:12px;background-color:#fff;filter:invert(1) hue-rotate(180deg)}
 html[data-theme=dark] .resume{background:#1b1b1b;color:#dedede;border-color:#555;box-shadow:0 4px 16px rgb(0 0 0/.4)}
 html[data-theme=dark] .resume button{color:#f5f5f5;background:#333;border-color:#666}
 html[data-theme=dark] .resume button:focus-visible{outline-color:#fff}
