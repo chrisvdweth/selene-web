@@ -185,6 +185,33 @@ const themeInit = `<script>try{var t=localStorage.getItem("selene-theme");if(t==
 // under the site's CSP. Supply the same reference settings as an object before
 // loading MathJax instead, so equations work without allowing unsafe-eval.
 const mathConfig = `<script>window.MathJax={TeX:{equationNumbers:{autoNumber:"AMS",useLabelIds:true}},tex2jax:{inlineMath:[["$","$"],["\\\\(","\\\\)"]],displayMath:[["$$","$$"],["\\\\[","\\\\]"]],processEscapes:true,processEnvironments:true},displayAlign:"center",messageStyle:"none",CommonHTML:{linebreaks:{automatic:true}}};</script>`;
+// Move the repository-wide notice without moving any notebook-specific content.
+function arrangeNotice(html) {
+  html = html.replace(/<p\b[^>]*>\s*(<img\b[^>]*>)\s*<\/p>/gi, (paragraph, image) =>
+    withoutLogo(image).trim() ? paragraph : ""
+  ).replace(logoImage, "");
+
+  const notice = /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?content generated with the assistance of ai(?:(?!<\/p>)[\s\S])*?<\/p>/i.exec(html);
+  if (!notice) return html;
+  const start = html.lastIndexOf('<div class="jp-Cell ', notice.index);
+  if (start < 0) throw new Error("Notebook disclaimer is outside a cell");
+  const tags = /<\/?div\b[^>]*>/gi;
+  tags.lastIndex = start;
+  let depth = 0, end = -1, tag;
+  while ((tag = tags.exec(html))) {
+    depth += /^<\//.test(tag[0]) ? -1 : 1;
+    if (depth === 0) { end = tags.lastIndex; break; }
+  }
+  if (end < notice.index + notice[0].length) throw new Error("Could not find the disclaimer cell end");
+  const cell = html.slice(start, end);
+  const rest = cell.replace(notice[0], "");
+  const empty = !/<(?:img|video|audio|iframe|canvas|svg|script)\b/i.test(rest) && !rest.replace(/<[^>]*>/g, "").trim();
+  const moved = empty ? cell : `<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell"><div class="jp-Cell-inputWrapper"><div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">${notice[0]}</div></div></div></div>`;
+  html = html.slice(0, start) + (empty ? "" : rest) + html.slice(end);
+  if (!html.includes("</main>")) throw new Error("Notebook has no main element for the disclaimer");
+  return html.replace("</main>", `${moved}\n</main>`);
+}
+
 const assets = new Map();
 const assetUrl = /https:\/\/raw\.githubusercontent\.com\/chrisvdweth\/selene\/(?:refs\/heads\/master|master)\/notebooks\/(images\/[^"'\s<>?#]+)/g;
 async function localize(html) {
@@ -206,7 +233,7 @@ for (const { html: name, sha256 } of provenance.htmlEntries) {
   if (createHash("sha256").update(content).digest("hex") !== sha256) throw new Error(`Reference export checksum mismatch: ${name}`);
   if (!content.includes("</head>") || !/<body\b[^>]*>/i.test(content) || !content.includes("</body>")) throw new Error(`Invalid reference export: ${name}`);
   const notebook = name.replace(/\.html$/, ".ipynb");
-  const rendered = (await localize(content))
+  const rendered = (await localize(arrangeNotice(content)))
     .replace(/<script type="text\/x-mathjax-config">[\s\S]*?<\/script>/g, "")
     .replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/mathjax\/[^\"]+"[^>]*>/i, (tag) => mathConfig + tag)
     .replace("</head>", `${themeInit}${controlsStyle}</head>`)

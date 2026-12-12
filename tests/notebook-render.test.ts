@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import provenance from "../src/data/notebook-provenance.json";
 
@@ -25,13 +26,27 @@ describe("reference notebook exports", () => {
     }
   });
 
-  it("renders the CNN animations, matrix, original headings and logo", () => {
+  it("renders the CNN animations, matrix and original headings", () => {
     const html = read("convolutional_neural_networks_basics.html");
     expect(html.match(/<video\s/g)).toHaveLength(9);
     expect(html).toContain("\\begin{bmatrix} 4 &amp; 5 &amp; 3");
-    expect(html).toContain('alt="SELENE Logo"');
     expect(html).toContain('id="Convolutional-Neural-Networks-%E2%80%94-An-Introduction"');
-    expect(html.indexOf("Disclaimer:")).toBeLessThan(html.indexOf("Convolutional Neural Networks — An Introduction"));
+  });
+
+  it.each(provenance.htmlEntries)("$html places the repository disclaimer last and removes its logo", ({ html: name }) => {
+    const html = read(name);
+    const notice = "content generated with the assistance of AI";
+    const logo = createHash("sha256").update("images/logo/selene-logo-640.png").digest("hex");
+    expect(html.match(new RegExp(notice, "g"))).toHaveLength(1);
+    expect(html.indexOf(notice)).toBeGreaterThan(html.lastIndexOf('class="jp-Cell jp-'));
+    expect(html.indexOf(notice)).toBeLessThan(html.indexOf("</main>"));
+    expect(html).not.toContain('alt="SELENE Logo"');
+    expect(html).not.toContain(`/notebooks/assets/${logo}.png`);
+  });
+
+  it("keeps notebook-specific disclaimers in place", () => {
+    const html = read("linear_regression_basics.html");
+    expect(html.indexOf("To keep this example here very basic")).toBeLessThan(html.indexOf("Anyway, let's get started"));
   });
 
   it("preserves reference HTML tables and LaTeX outputs in other notebooks", () => {
